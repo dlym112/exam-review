@@ -1,0 +1,363 @@
+{
+  "version": 2,
+  "generated_at": "2026-12-21T12:39:56.101Z",
+  "courses": [
+    {
+      "course": {
+        "id": "signals-and-systems",
+        "name": "信号与系统",
+        "subtitle": "电子工程学院 · 期末全面复习",
+        "exam_profile": {
+          "mode": "comprehensive",
+          "label": "全面掌握型",
+          "focus": [
+            "信号分类与基本运算",
+            "基本信号（尤其是冲激与阶跃函数）的性质",
+            "系统五大性质判定（线性/时不变/因果/稳定/记忆）",
+            "核心公式与典型计算推导"
+          ],
+          "deemphasize": [
+            "全部 MATLAB 编程与仿真语法细节"
+          ],
+          "exclude_rules": [
+            {
+              "id": "exclude_matlab",
+              "label": "排除全部 MATLAB 内容",
+              "pattern": "MATLAB|Simulink|ezplot|heaviside|dirac\\s*\\(|stem\\s*\\(|subplot\\s*\\(|syms\\s+|fplot|代码实现|程序实现|命令实现|\\.m文件",
+              "section_header_pattern": "MATLAB实现|MATLAB计算|MATLAB分析|MATLAB求解|基于MATLAB",
+              "min_matches": 1,
+              "case_insensitive": true,
+              "reason": "课程考试不考察 MATLAB 编程与仿真部分（仅保留分析举例例题）"
+            }
+          ],
+          "teacher_hints": "目前未缩减理论考纲，按全面掌握准备；但整个《信号与系统》课程的 MATLAB 相关内容均不考察（例如 Class7 中仅保留分析举例例题）。后续老师划重点后可直接更新此配置并重排 S/A/B 分层。",
+          "gemini_persona": "请结合工科《信号与系统》期末考试要求，给出严谨清晰的数学推导与直观物理解释，重点点出易错陷阱。不要包含任何 MATLAB 代码或仿真实现。"
+        },
+        "source_paths": {
+          "slides": "../信号与系统",
+          "textbook": "",
+          "exercises": ""
+        },
+        "chapters": [
+          {
+            "id": "ch01",
+            "title": "第1章：信号与系统的基本概念",
+            "file": "chapters/ch01.json",
+            "md_file": "chapters/ch01.md",
+            "sources": [
+              "Class1：绪论及信号的定义.pdf",
+              "Class2：信号的分类与系统的定义.pdf",
+              "Class3：系统的分类与应用.pdf",
+              "Class4：连续时间基本信号.pdf",
+              "Class5：连续时间信号基本运算和离散信号.pdf",
+              "Class6：离散信号的基本运算和信号基本分解.pdf",
+              "Class7：分析举例和MATLAB实现.pdf（仅保留分析举例，排除 MATLAB）"
+            ],
+            "status": "ready",
+            "pdf_url": "pdfs/signals-and-systems-ch01.pdf"
+          }
+        ]
+      },
+      "chapters": {
+        "ch01": {
+          "id": "ch01",
+          "course_id": "signals-and-systems",
+          "title": "第1章：信号与系统的基本概念（含信号时域基础与分析举例）",
+          "note": "本章节汇总了课件 Class1~Class7 的全部非 MATLAB 核心考点与例题（对应课程大纲中「信号和系统的基本概念」与「信号的时域分析基础」）。Class3 p58 提示后续可导入课本习题 1.17、1.18、1.27、1.28、1.30。",
+          "knowledge_points": [
+            {
+              "id": "ss_ch01_kp01",
+              "title": "信号的分类（确定/随机、连续/离散、周期/非周期）",
+              "tier": "S",
+              "tags": [
+                "概念",
+                "判定",
+                "易错"
+              ],
+              "source_ref": "Class2 p3-p22; Class5 p48",
+              "priority_reason": "基础必考概念，尤其「离散正弦/虚指数序列不一定周期」在 Class5 p48 被课件单独高亮对比，极易出选择/判断题。",
+              "summary": "掌握确定 vs 随机、连续 $x(t)$ vs 离散 $x[k]$ 的定义；**重点牢记周期判定差异**：连续正弦/余弦/虚指数恒为周期信号，但离散正弦/余弦/虚指数序列只有当 $\\frac{\\Omega_0}{2\\pi}$ 为有理数时才周期。",
+              "details_md": "1. **确定信号 vs 随机信号**：是否存在确定的时间函数表达式或规律描述。\n2. **连续时间信号 vs 离散时间信号**：自变量 $t$ 是否连续取值（离散序列本课程记作 $x[k]$，仅在整数点 $k\\in\\mathbb{Z}$ 有定义）。\n3. **周期信号与非周期信号**：\n   - 连续周期信号：存在最小正实数 $T$ 使 $x(t+T)=x(t)$ 对所有 $t$ 成立。两个周期信号之和的周期为 $T_1, T_2$ 的最小公倍数（前提是 $T_1/T_2$ 为有理数）。\n   - 离散周期序列：存在最小正整数 $N$ 使 $x[k+N]=x[k]$ 对所有 $k$ 成立。\n   - **高频陷阱（Class5 p48）**：\n     - 连续：$e^{j\\omega_0 t}, \\cos(\\omega_0 t)$ 恒为周期信号，$T = \\frac{2\\pi}{\\omega_0}$。\n     - 离散：$e^{j\\Omega_0 k}, \\cos(\\Omega_0 k)$ 为周期序列 $\\iff \\frac{\\Omega_0}{2\\pi} = \\frac{m}{N} \\in \\mathbb{Q}$（$m,N$ 互质正整数），基波周期为 $N$。",
+              "derivation_md": "若离散序列 $x[k] = \\cos(\\Omega_0 k)$ 周期为 $N$，需对任意 $k$ 满足 $\\Omega_0(k+N) = \\Omega_0 k + 2\\pi m$（$m\\in\\mathbb{Z}$），即 $\\Omega_0 N = 2\\pi m \\Rightarrow \\frac{\\Omega_0}{2\\pi} = \\frac{m}{N}$ 必须为有理数。\n例如 $\\cos(2k)$ 中 $\\frac{2}{2\\pi}=\\frac{1}{\\pi}$ 是无理数，故**非周期**！",
+              "key_formulas": [
+                {
+                  "label": "离散正弦/复指数周期条件",
+                  "latex_md": "$$\\frac{\\Omega_0}{2\\pi} = \\frac{m}{N} \\in \\mathbb{Q} \\quad (\\gcd(m,N)=1,\\ N\\text{为基波周期})$$",
+                  "note": "仅离散序列需要检验有理数条件；连续信号恒周期。"
+                }
+              ]
+            },
+            {
+              "id": "ss_ch01_kp02",
+              "title": "能量信号与功率信号的定义与判定",
+              "tier": "A",
+              "tags": [
+                "概念",
+                "计算",
+                "公式"
+              ],
+              "source_ref": "Class2 p23-p34",
+              "priority_reason": "Class2 花了 12 页系统讲解，常结合基本信号（矩形脉冲、衰减指数、正弦、直流、阶跃）考察分类与能量/功率计算。",
+              "summary": "归一化能量 $E$ 有限（$0 < E < \\infty \\Rightarrow P = 0$）为**能量信号**；平均功率 $P$ 有限非零（$0 < P < \\infty \\Rightarrow E = \\infty$）为**功率信号**；二者互斥，但也存在非能量非功率信号（如 $e^{t}, r(t)$）。",
+              "details_md": "| 信号类型 | 连续时间定义 | 离散时间定义 | 典型例子 |\n|---|---|---|---|\n| 能量信号 ($0<E<\\infty, P=0$) | $E=\\int_{-\\infty}^{\\infty}|x(t)|^2\\mathrm{d}t$ | $E=\\sum_{k=-\\infty}^{\\infty}|x[k]|^2$ | 有限时长有界脉冲、$e^{-at}u(t)\\,(a>0)$ |\n| 功率信号 ($0<P<\\infty, E=\\infty$) | $P=\\lim_{T\\to\\infty}\\frac{1}{T}\\int_{-T/2}^{T/2}|x(t)|^2\\mathrm{d}t$ | $P=\\lim_{N\\to\\infty}\\frac{1}{2N+1}\\sum_{k=-N}^{N}|x[k]|^2$ | 直流信号、周期信号、$u(t)$ ($P=1/2$) |\n| 非能量非功率 | $E=\\infty$ 且 $P=\\infty$ | $E=\\infty$ 且 $P=\\infty$ | $t u(t)$、$e^{at}u(t)\\,(a>0)$ |",
+              "derivation_md": "对周期为 $T_0$ 的连续周期信号，平均功率只需在一个周期内计算：\n$$P = \\frac{1}{T_0}\\int_{t_0}^{t_0+T_0} |x(t)|^2\\mathrm{d}t$$\n例如 $x(t)=A\\cos(\\omega_0 t + \\varphi)$ 的平均功率为 $P=\\frac{A^2}{2}$；复指数 $x(t)=A e^{j\\omega_0 t}$ 的平均功率为 $P=A^2$。",
+              "key_formulas": [
+                {
+                  "label": "能量与功率定义",
+                  "latex_md": "$$E=\\int_{-\\infty}^{\\infty}|x(t)|^2\\mathrm{d}t,\\quad P=\\lim_{T\\to\\infty}\\frac{1}{T}\\int_{-T/2}^{T/2}|x(t)|^2\\mathrm{d}t$$",
+                  "note": "周期正弦波 $A\\cos(\\omega_0 t+\\varphi)$ 功率为 $A^2/2$；阶跃 $u(t)$ 功率为 $1/2$。"
+                }
+              ]
+            },
+            {
+              "id": "ss_ch01_kp03",
+              "title": "系统的五大核心性质判定（线性/时不变/因果/稳定/记忆）",
+              "tier": "S",
+              "tags": [
+                "概念",
+                "方法",
+                "必考",
+                "易错"
+              ],
+              "source_ref": "Class3 p3-p58",
+              "priority_reason": "Class3 p58 明确要求「给定一个系统，要求会判断系统的记忆性、时不变性、线性、因果性和稳定性」，并指定了 5 道课后题（1.17, 1.18, 1.27, 1.28, 1.30），属于期末绝对高频大题/填空题！",
+              "summary": "拿到系统输入输出关系 $y=T[x]$ 后，按固定套路逐条验证：**线性**（齐次+可加）、**时不变**（先移输入再过系统 ?= 先过系统再移输出）、**因果**（输出不依赖未来输入）、**稳定**（BIBO 有界输入产生有界输出）、**无记忆**（输出只依赖当前时刻输入）。",
+              "details_md": "1. **线性（Linearity）**：同时满足**齐次性** $T[ax]=aT[x]$ 与**可加性** $T[x_1+x_2]=T[x_1]+T[x_2]$，即叠加原理 $T[a x_1 + b x_2]=a T[x_1]+b T[x_2]$。\n   - **秒杀易错**：凡是带**常数偏置**（如 $y(t)=2x(t)+3$）、**非线性项**（$x^2(t), \\sin(x(t)), |x(t)|$）、或**零输入不为零**的，都是**非线性**！\n2. **时不变性（Time-Invariance）**：若 $y(t)=T[x(t)]$，则必有 $T[x(t-t_0)] = y(t-t_0)$。\n   - **标准检验两步法**：\n     - 第一步（先移再过系统）：将表达式中所有 $x(\\cdot)$ 的自变量整体换成 $\\cdot - t_0$，得 $y_1(t)$；\n     - 第二步（先过系统再移）：将输出表达式 $y(t)$ 中**所有出现的 $t$** 统一换成 $t-t_0$，得 $y_2(t)$；\n     - 比较 $y_1(t)$ 与 $y_2(t)$ 是否恒相等。\n   - **秒杀易错**：系数显含时间 $t$（如 $t\\cdot x(t)$）、或自变量被缩放/翻转（如 $x(2t), x(-t)$）通常是**时变**！\n3. **因果性（Causality）**：任意时刻 $t_0$ 的输出 $y(t_0)$ 只取决于 $t \\le t_0$ 的输入（不能用到未来值 $x(t_0+1), x(-t)$ 当 $t<0$ 等）。\n   - **陷阱**：$y(t)=x(2t)$ 当 $t=1$ 时用到 $x(2)$（未来），故非因果；$y(t)=x(-t)$ 当 $t=-1$ 时用到 $x(1)$（未来），故非因果。\n4. **稳定性（BIBO Stability）**：对任意有界输入 $|x(t)| \\le M_x < \\infty$，输出恒有界 $|y(t)| \\le M_y < \\infty$。\n   - 常见不稳定：$y(t)=t\\cdot x(t)$、理想积分器 $y(t)=\\int_{-\\infty}^{t} x(\\tau)\\mathrm{d}\\tau$（取 $x(t)=u(t)$ 则 $y(t)=t u(t)\\to\\infty$）。\n5. **无记忆性（Memoryless）**：输出 $y(t_0)$ 仅取决于同一时刻输入 $x(t_0)$（无延时、无超前、无微分、无积分）。\n6. **可逆性（Invertibility，A级了解）**：输入与输出一一对应，能由输出唯一恢复输入（如 $y(t)=x^2(t)$ 不可逆，丢失正负号）。",
+              "derivation_md": "经典组合陷阱示例：$y(t) = x(2t - 1)$ 的时不变性检验：\n- 先移再过系统：设 $x_1(t)=x(t-t_0)$，则 $y_1(t)=x_1(2t-1)=x(2t-1-t_0)$。\n- 先过系统再移：$y_2(t)=y(t-t_0)=x(2(t-t_0)-1)=x(2t-2t_0-1)$。\n- 因为 $y_1(t)\\ne y_2(t)$，所以该系统是**时变系统**。\n\n再如因果性检验 $y(t)=x(t/2)$：当 $t=-2$ 时 $y(-2)=x(-1)$，而 $-1 > -2$（未来输入），故**非因果**！",
+              "key_formulas": [
+                {
+                  "label": "线性（叠加原理）",
+                  "latex_md": "$$T[ax_1(t)+bx_2(t)] = aT[x_1(t)]+bT[x_2(t)]$$",
+                  "note": "先检验零输入是否为零：$x\\equiv 0 \\Rightarrow y\\equiv 0$（必要条件）。"
+                },
+                {
+                  "label": "时不变检验准则",
+                  "latex_md": "$$T[x(t-t_0)] \\stackrel{?}{=} y(t-t_0)$$",
+                  "note": "凡自变量发生翻转/缩放或显含 $t$ 系数，极大概率时变。"
+                }
+              ]
+            },
+            {
+              "id": "ss_ch01_kp04",
+              "title": "连续时间奇异信号：阶跃 u(t)、冲激 δ(t)、斜坡 r(t) 与冲激偶",
+              "tier": "S",
+              "tags": [
+                "公式",
+                "计算",
+                "必考",
+                "易错"
+              ],
+              "source_ref": "Class4 p24-p47",
+              "priority_reason": "Class4 用了近一半篇幅讲解奇异信号并在 p46-47 配了 6 道连续计算例题，是后续微分方程、卷积、拉氏变换的共同地基。",
+              "summary": "熟练掌握 $r(t), u(t), \\delta(t), \\delta'(t)$ 的微积分链式关系，以及 $\\delta(t)$ 的三大王牌计算性质：**筛选性**（注意积分上下限！）、**展缩性** $\\delta(at+b)=\\frac{1}{|a|}\\delta(t+b/a)$、**偶函数性** $\\delta(-t)=\\delta(t)$。",
+              "details_md": "1. **四种奇异信号的微积分链**：\n   $$r(t) \\xrightarrow{\\frac{\\mathrm{d}}{\\mathrm{d}t}} u(t) \\xrightarrow{\\frac{\\mathrm{d}}{\\mathrm{d}t}} \\delta(t) \\xrightarrow{\\frac{\\mathrm{d}}{\\mathrm{d}t}} \\delta'(t)$$\n   - 单位斜坡：$r(t) = t\\,u(t)$。\n   - 单位阶跃：$u(t) = \\begin{cases}1, & t>0 \\\\ 0, & t<0\\end{cases}$（$t=0$ 处跃变 1）。\n   - **间断点求导口诀（Class7 p6-p7）**：冲激信号可表示信号间断点处的导数，**强度值 = 右极限 − 左极限（跳跃值）**。\n2. **单位冲激 $\\delta(t)$ 的四大高频性质**：\n   - **抽样/取样（相乘）**：$f(t)\\delta(t-t_0) = f(t_0)\\delta(t-t_0)$（前提 $f(t)$ 在 $t_0$ 连续）。\n   - **筛选（积分）**：$\\int_{a}^{b} f(t)\\delta(t-t_0)\\mathrm{d}t = \\begin{cases}f(t_0), & a < t_0 < b \\\\ 0, & t_0\\notin[a,b]\\end{cases}$。\n   - **尺度展缩（高频必考！）**：\n     $$\\delta(at+b) = \\frac{1}{|a|}\\,\\delta\\!\\left(t+\\frac{b}{a}\\right) \\quad (a\\ne 0)$$\n     *绝对不能忘记外面的绝对值 $\\frac{1}{|a|}$！*\n   - **奇偶性**：$\\delta(t)$ 是偶函数，$\\delta'(t)$ 是奇函数。\n3. **冲激偶 $\\delta'(t)$ 的筛选性质**：\n   $$\\int_{-\\infty}^{\\infty} f(t)\\delta'(t-t_0)\\mathrm{d}t = -f'(t_0)$$",
+              "derivation_md": "**展缩性质证明**（利用换元法与积分定义）：\n设 $a > 0$，令 $\\tau = at + b$，则 $t = \\frac{\\tau - b}{a},\\ \\mathrm{d}t = \\frac{\\mathrm{d}\\tau}{a}$：\n$$\\int_{-\\infty}^{\\infty} f(t)\\delta(at+b)\\mathrm{d}t = \\int_{-\\infty}^{\\infty} f\\!\\left(\\frac{\\tau-b}{a}\\right)\\delta(\\tau)\\frac{\\mathrm{d}\\tau}{a} = \\frac{1}{a}f\\!\\left(-\\frac{b}{a}\\right)$$\n当 $a < 0$ 时换元会使积分上下限颠倒，产生一个负号，合起来就是 $\\frac{1}{|a|}$。\n\n**冲激偶筛选证明**（分部积分）：\n$$\\int_{-\\infty}^{\\infty} f(t)\\delta'(t-t_0)\\mathrm{d}t = \\Big[f(t)\\delta(t-t_0)\\Big]_{-\\infty}^{\\infty} - \\int_{-\\infty}^{\\infty} f'(t)\\delta(t-t_0)\\mathrm{d}t = -f'(t_0)$$",
+              "key_formulas": [
+                {
+                  "label": "冲激展缩公式",
+                  "latex_md": "$$\\delta(at+b) = \\frac{1}{|a|}\\,\\delta\\!\\left(t+\\frac{b}{a}\\right)\\quad(a\\ne 0)$$",
+                  "note": "第一步永远先把 $t$ 的系数提出来，别忘了分母绝对值 $|a|$！"
+                },
+                {
+                  "label": "冲激筛选与积分区间检查",
+                  "latex_md": "$$\\int_a^b f(t)\\delta(t-t_0)\\mathrm{d}t = \\begin{cases}f(t_0), & t_0\\in(a,b)\\\\0,&t_0\\notin[a,b]\\end{cases}$$",
+                  "note": "做题必查冲激点 $t_0$ 是否落在积分区间 $(a,b)$ 内！"
+                },
+                {
+                  "label": "冲激偶筛选",
+                  "latex_md": "$$\\int_{-\\infty}^{\\infty} f(t)\\delta'(t-t_0)\\mathrm{d}t = -f'(t_0)$$",
+                  "note": "注意前面的负号。"
+                }
+              ]
+            },
+            {
+              "id": "ss_ch01_kp05",
+              "title": "常规连续基本信号（指数、复指数与抽样信号 Sa(t)）",
+              "tier": "A",
+              "tags": [
+                "概念",
+                "公式"
+              ],
+              "source_ref": "Class4 p10-p22",
+              "priority_reason": "复指数信号与欧拉公式、抽样信号 $\\mathrm{Sa}(t)$ 的定义和过零点在后续傅里叶分析中会反复出现。",
+              "summary": "熟悉直流、正弦、实指数 $Ae^{at}$、复指数 $Ae^{(\\sigma+j\\omega_0)t}$（欧拉公式展开为增幅/衰减正弦）以及抽样信号 $\\mathrm{Sa}(t)=\\frac{\\sin t}{t}$ 的波形特征与过零点。",
+              "details_md": "1. **实指数信号** $x(t)=Ae^{at}$：$a>0$ 指数增长，$a<0$ 指数衰减，$a=0$ 直流。\n2. **虚指数与正弦的关系（欧拉公式）**：\n   $$e^{j\\omega_0 t} = \\cos(\\omega_0 t) + j\\sin(\\omega_0 t), \\qquad \\cos(\\omega_0 t) = \\frac{e^{j\\omega_0 t}+e^{-j\\omega_0 t}}{2}$$\n3. **复指数信号** $x(t)=Ae^{(\\sigma+j\\omega_0)t} = Ae^{\\sigma t}[\\cos(\\omega_0 t)+j\\sin(\\omega_0 t)]$：实部/虚部的包络由 $Ae^{\\sigma t}$ 决定（$\\sigma<0$ 衰减振荡，$\\sigma>0$ 增幅振荡）。\n4. **抽样信号** $\\mathrm{Sa}(t) = \\frac{\\sin t}{t}$：\n   - 偶函数，$\\mathrm{Sa}(0) = 1$；\n   - 过零点在 $t = \\pm n\\pi\\ (n=1,2,3,\\dots)$；\n   - 无穷积分：$\\int_{-\\infty}^{\\infty}\\mathrm{Sa}(t)\\mathrm{d}t = \\pi$。",
+              "derivation_md": "",
+              "key_formulas": [
+                {
+                  "label": "欧拉公式与抽样信号",
+                  "latex_md": "$$e^{j\\omega_0 t}=\\cos(\\omega_0 t)+j\\sin(\\omega_0 t),\\qquad \\mathrm{Sa}(t)=\\frac{\\sin t}{t}$$",
+                  "note": "注意 $\\mathrm{Sa}(t)$ 与工程中的 $\\mathrm{sinc}(t)=\\frac{\\sin(\\pi t)}{\\pi t}$ 差一个 $\\pi$ 因子。"
+                }
+              ]
+            },
+            {
+              "id": "ss_ch01_kp06",
+              "title": "信号的基本运算（平移、翻转、展缩组合陷阱与端点法）",
+              "tier": "S",
+              "tags": [
+                "方法",
+                "计算",
+                "必考",
+                "易错"
+              ],
+              "source_ref": "Class5 p6-p34; Class6 p3-p14; Class7 p3-p22",
+              "priority_reason": "Class5 专门给出「端点函数值不变法」，Class7 的 [例1]/[例2]/[例3] 全都围绕连续/离散复合变换与差分/求导展开，是期中期末最稳拿分的计算题。",
+              "summary": "复合变换 $x(at+b)$ 最稳妥的做法是：**把变换拆成先移后缩再翻（对 $t$ 操作），或者直接用「端点函数值不变法」解方程 $a t_{\\text{新}} + b = t_{\\text{旧}}$**。离散序列缩放 $x[2k]$ 只做**抽取（丢掉非整数下标值）**，插值则需另行定义。",
+              "details_md": "1. **连续信号复合变换 $x(t) \\to x(at+b)$ 三种等价安全做法**：\n   - **标准顺序（最推荐，不易错）**：始终只对当前变量 $t$ 做替换：\n     1. **平移**：$x(t) \\xrightarrow{t\\to t+b} x(t+b)$（$b>0$ 左移，$b<0$ 右移）；\n     2. **展缩**：$x(t+b) \\xrightarrow{t\\to |a|t} x(|a|t+b)$（$|a|>1$ 压缩，$|a|<1$ 扩展）；\n     3. **翻转**（若 $a<0$）：$x(|a|t+b) \\xrightarrow{t\\to -t} x(at+b)$。\n   - **另一种顺序（Class7 p10 写法）**：先压/扩 $t\\to 2t$，再翻 $t\\to -t$，最后写为 $x[-2(t+2)]$ 并对 $t$ 左移 2（$t\\to t+2$）。\n   - **端点函数值不变法（Class5 p17 / Class7 p22 — 最强防错武器！）**：\n     若已知 $x(a_1 t + b_1)$ 的特征点 $t_1$，求 $x(a_2 t + b_2)$ 中对应特征点 $t_2$，直接令括号内相等：\n     $$a_1 t_1 + b_1 = a_2 t_2 + b_2 \\implies t_2 = \\frac{a_1 t_1 + b_1 - b_2}{a_2}$$\n2. **离散序列运算易错点（Class6 p6-p13）**：\n   - **尺度变换**：如 $x[2k]$ 只保留原序列偶数下标的样点（压缩抽取，信息可能丢失！）；如 $x[k/2]$ 仅在 $k$ 为偶数时有值（奇数点一般填 0 或未定义）。\n   - **后向差分**：$\\nabla x[k] = x[k] - x[k-1]$（相当于连续信号的求导）。",
+              "derivation_md": "**为什么直接写成「先缩放后平移 $b$」会错？**\n因为 $x(t) \\xrightarrow{\\text{压缩2倍}} x(2t) \\xrightarrow{\\text{左移4}} x(2(t+4))=x(2t+8) \\ne x(2t+4)$！\n正确做法是提取公因子 $x(2t+4)=x\\big(2(t+2)\\big)$，即压缩 2 倍后只左移 **2** 而不是 4。用「端点函数值不变法」可 100% 避免这种失误。",
+              "key_formulas": [
+                {
+                  "label": "端点函数值不变法",
+                  "latex_md": "$$a_1 t_1 + b_1 = a_2 t_2 + b_2 \\implies t_2 = \\frac{a_1 t_1 + b_1 - b_2}{a_2}$$",
+                  "note": "已知 $x(2t+2)$ 求 $x(4-2t)$ 等复合题直接套公式秒出！"
+                },
+                {
+                  "label": "离散后向差分",
+                  "latex_md": "$$\\nabla x[k] = x[k] - x[k-1]$$",
+                  "note": "Class7 [例2](3) 直接考察。"
+                }
+              ]
+            },
+            {
+              "id": "ss_ch01_kp07",
+              "title": "离散时间基本信号（脉冲序列 δ[k]、阶跃 u[k]、矩形与指数序列）",
+              "tier": "A",
+              "tags": [
+                "概念",
+                "公式"
+              ],
+              "source_ref": "Class5 p36-p60",
+              "priority_reason": "离散冲激 $\\delta[k]$ 与连续 $\\delta(t)$ 性质有关键区别（无面积/无展缩系数），常与差分/求和结合考察。",
+              "summary": "单位脉冲序列 $\\delta[k]$ 是普通函数（在 $k=0$ 取值 1，其余为 0），满足筛选求和 $\\sum_{k=-\\infty}^{\\infty}x[k]\\delta[k-k_0]=x[k_0]$ 以及 $\\delta[k]=u[k]-u[k-1]$。",
+              "details_md": "1. **单位脉冲序列**：$\\delta[k]=\\begin{cases}1,&k=0\\\\0,&k\\ne 0\\end{cases}$；任意序列都可写成冲激序列加权和：$x[k]=\\sum_{m=-\\infty}^{\\infty} x[m]\\delta[k-m]$。\n2. **单位阶跃序列**：$u[k]=\\begin{cases}1,&k\\ge 0\\\\0,&k<0\\end{cases}$。\n3. **相互关系**：\n   $$\\delta[k] = u[k] - u[k-1], \\qquad u[k] = \\sum_{m=-\\infty}^{k} \\delta[m]$$\n4. **实指数序列** $x[k]=C a^k$：注意 $a<0$ 时序列会正负交替振荡（连续实指数无此现象）。",
+              "derivation_md": "",
+              "key_formulas": [
+                {
+                  "label": "离散脉冲与阶跃关系",
+                  "latex_md": "$$\\delta[k]=u[k]-u[k-1],\\qquad x[k]=\\sum_{m=-\\infty}^{\\infty}x[m]\\delta[k-m]$$",
+                  "note": "任何有限长离散序列都可直接逐点写成 $\\delta[k-m]$ 之和。"
+                }
+              ]
+            },
+            {
+              "id": "ss_ch01_kp08",
+              "title": "信号的基本分解（直流/交流、奇/偶分解、实/虚、冲激线性组合）",
+              "tier": "A",
+              "tags": [
+                "公式",
+                "方法"
+              ],
+              "source_ref": "Class6 p16-p36",
+              "priority_reason": "奇偶分解和冲激分解是后续傅里叶级数对称性与卷积积分推导的基础工具。",
+              "summary": "任意实信号均可唯一分解为偶分量与奇分量之和：$x(t)=x_e(t)+x_o(t)$；任意信号均可表示为冲激信号（或脉冲序列）的线性组合，为 LTI 系统响应求解做铺垫。",
+              "details_md": "1. **奇偶分解（高频公式）**：\n   $$x_e(t) = \\frac{1}{2}\\big[x(t)+x(-t)\\big], \\qquad x_o(t) = \\frac{1}{2}\\big[x(t)-x(-t)\\big]$$\n   （离散形式完全类似：$x_e[k]=\\frac{1}{2}(x[k]+x[-k]),\\ x_o[k]=\\frac{1}{2}(x[k]-x[-k])$。）\n2. **冲激分解（筛选性重写）**：\n   - 连续：$x(t) = \\int_{-\\infty}^{\\infty} x(\\tau)\\delta(t-\\tau)\\mathrm{d}\\tau$\n   - 离散：$x[k] = \\sum_{m=-\\infty}^{\\infty} x[m]\\delta[k-m]$\n3. **直流/交流分解**：直流分量取时间平均值，交流分量为原信号减去直流分量。\n4. **实部/虚部分解**：$x(t) = \\mathrm{Re}[x(t)] + j\\,\\mathrm{Im}[x(t)]$。",
+              "derivation_md": "",
+              "key_formulas": [
+                {
+                  "label": "奇偶分量分解公式",
+                  "latex_md": "$$x_e(t)=\\frac{x(t)+x(-t)}{2},\\qquad x_o(t)=\\frac{x(t)-x(-t)}{2}$$",
+                  "note": "偶信号在 $t=0$ 可非零；奇信号必有 $x_o(0)=0$。"
+                }
+              ]
+            },
+            {
+              "id": "ss_ch01_kp09",
+              "title": "课程绪论与信号系统四大应用领域（背景了解）",
+              "tier": "B",
+              "tags": [
+                "背景",
+                "概念"
+              ],
+              "source_ref": "Class1 p1-p39; Class3 p59-p70",
+              "priority_reason": "属于课程导学和工程背景科普（通信、控制、信号处理、生物医学），一般不直接出期末计算或简答题，折叠供速览即可。",
+              "summary": "信号是携带信息的物理量（函数），系统是对信号进行加工处理的物理装置或算法；课程主线按「时域 → 频域（傅里叶） → 复频域（拉普拉斯/Z） → 状态变量」展开。",
+              "details_md": "1. **考核构成（Class1 p18）**：总成绩 = 期末笔试 50%（闭卷） + 平时 50%（出勤 + 平时作业 + 分组总结汇报）。\n2. **应用领域**：通信（调制解调、信道均衡）、自动控制（反馈系统）、信号处理（滤波、语音图像）、生物医学（心电/脑电分析）。",
+              "derivation_md": "",
+              "key_formulas": []
+            }
+          ],
+          "exercises": [
+            {
+              "id": "ss_ch01_ex01",
+              "source_type": "slide_example",
+              "source_label": "Class4 p46-47 例题：冲激函数计算（6 小题）",
+              "relevance": "suspected_exam",
+              "linked_kp_ids": [
+                "ss_ch01_kp04"
+              ],
+              "question_md": "计算下列各式：\n1. $\\displaystyle\\int_{-\\infty}^{+\\infty} \\sin(t)\\cdot \\delta\\!\\left(t-\\frac{\\pi}{4}\\right)\\mathrm{d}t$\n2. $\\displaystyle\\int_{-2}^{+3} e^{-5t}\\cdot \\delta(t-1)\\mathrm{d}t$\n3. $\\displaystyle\\int_{-4}^{+6} e^{-2t}\\cdot \\delta(t+8)\\mathrm{d}t$\n4. $\\displaystyle\\int_{-\\infty}^{+\\infty} e^{-t}\\cdot \\delta(2-2t)\\mathrm{d}t$\n5. $\\displaystyle\\int_{-2}^{+2} (t^2+3t)\\cdot \\delta\\!\\left(\\frac{t}{3}-1\\right)\\mathrm{d}t$\n6. $\\displaystyle e^{-4t}\\cdot \\delta(2+2t)$",
+              "hint_md": "先用展缩公式 $\\delta(at+b)=\\frac{1}{|a|}\\delta(t+b/a)$ 把系数化成 1，再检查冲激点 $t_0$ 是否落在积分区间内！",
+              "solution_md": "1. $t_0=\\frac{\\pi}{4}\\in(-\\infty,+\\infty)$，结果 $= \\sin\\!\\left(\\frac{\\pi}{4}\\right) = \\dfrac{\\sqrt{2}}{2}$。\n2. $t_0=1\\in(-2,3)$，结果 $= e^{-5\\times 1} = \\dfrac{1}{e^5}$。\n3. $t_0=-8\\notin[-4,6]$，结果 $= 0$。\n4. 先展缩：$\\delta(2-2t)=\\delta(-2(t-1))=\\frac{1}{|-2|}\\delta(t-1)=\\frac{1}{2}\\delta(t-1)$，$t_0=1$ 在区间内，结果 $= \\dfrac{1}{2e}$。\n5. 先展缩：$\\delta\\!\\left(\\frac{t}{3}-1\\right)=\\delta\\!\\left(\\frac{1}{3}(t-3)\\right)=3\\delta(t-3)$。**陷阱！** 冲激点 $t_0=3\\notin[-2,2]$，所以结果 $= 0$！\n6. 先展缩：$\\delta(2+2t)=\\frac{1}{2}\\delta(t+1)$，再代值：$e^{-4(-1)}\\cdot\\frac{1}{2}\\delta(t+1) = \\dfrac{1}{2}e^{4}\\delta(t+1)$。"
+            },
+            {
+              "id": "ss_ch01_ex02",
+              "source_type": "slide_example",
+              "source_label": "Class7 [例1] 连续信号表达、求导与复合变换",
+              "relevance": "suspected_exam",
+              "linked_kp_ids": [
+                "ss_ch01_kp04",
+                "ss_ch01_kp06"
+              ],
+              "question_md": "已知连续信号 $x(t)$ 的波形描述如下（来自 Class7 p3）：\n- $t<-2$ 和 $t>2$ 时，$x(t)=0$；\n- $-2<t<0$ 时，为连接 $(-2,1)$ 与 $(0,-1)$ 的直线段（斜率为 $-1$）；\n- $0<t<1$ 时，恒为 $-1$；\n- $1<t<2$ 时，恒为 $+1$。\n\n求：\n1. 试用单位阶跃信号 $u(t)$ 和单位斜坡信号 $r(t)$ 表示 $x(t)$；\n2. 写出导数 $x'(t)$ 的表达式；\n3. 说明画出 $x(-2t-4)$ 波形的变换步骤及各关键端点的新位置。",
+              "hint_md": "分段写时从左到右逐点“累加”跃变和斜率变化；求导时 $r'(t)=u(t), u'(t)=\\delta(t)$；画 $x(-2t-4)$ 时先写为 $x[-2(t+2)]$。",
+              "solution_md": "1. **分段叠加法**：\n   - $t=-2$：幅值跃升 $+1$，斜率从 $0$ 变为 $-1$ $\\Rightarrow +u(t+2)-r(t+2)$；\n   - $t=0$：斜率从 $-1$ 变回 $0$ $\\Rightarrow +r(t)$；\n   - $t=1$：幅值从 $-1$ 跃升到 $+1$（跳跃 $+2$） $\\Rightarrow +2u(t-1)$；\n   - $t=2$：幅值从 $+1$ 跌回 $0$（跳跃 $-1$） $\\Rightarrow -u(t-2)$。\n   综上：\n   $$x(t) = u(t+2) - r(t+2) + r(t) + 2u(t-1) - u(t-2)$$\n2. **逐项求导**（间断点处产生强度等于跳跃值的冲激）：\n   $$x'(t) = \\delta(t+2) - u(t+2) + u(t) + 2\\delta(t-1) - \\delta(t-2)$$\n3. **复合变换步骤**（Class7 p10）：\n   $$x(t) \\xrightarrow{\\text{压缩2倍}\\ (t\\to 2t)} x(2t) \\xrightarrow{\\text{翻转}\\ (t\\to -t)} x(-2t) \\xrightarrow{\\text{左移2}\\ (t\\to t+2)} x[-2(t+2)]$$\n   也可直接用 $-2t_{\\text{新}}-4=t_{\\text{旧}} \\Rightarrow t_{\\text{新}}=-\\frac{t_{\\text{旧}}+4}{2}$：\n   原关键点 $t_{\\text{旧}}=-2,-1,0,1,2$ 依次映射到 $t_{\\text{新}}=-1,-1.5,-2,-2.5,-3$（整体分布在 $[-3,-1]$，原 $x(2)$ 移到 $t=-3$，原 $x(-2)$ 移到 $t=-1$）。"
+            },
+            {
+              "id": "ss_ch01_ex03",
+              "source_type": "slide_example",
+              "source_label": "Class7 [例2] 离散序列表示、差分与压缩抽取",
+              "relevance": "core_match",
+              "linked_kp_ids": [
+                "ss_ch01_kp06",
+                "ss_ch01_kp07"
+              ],
+              "question_md": "已知离散序列 $x[k]$ 仅在 $k=1,2,3,4$ 处非零，取值分别为 $x[1]=1,\\ x[2]=2,\\ x[3]=3,\\ x[4]=4$（其余 $k$ 均为 0，来自 Class7 p11）。\n\n求：\n1. 用单位脉冲序列 $\\delta[k]$ 表示 $x[k]$；\n2. 用单位阶跃序列 $u[k]$ 表示 $x[k]$；\n3. 求后向差分 $\\nabla x[k] = x[k] - x[k-1]$；\n4. 写出离散序列 $x[2k-1]$ 的所有非零样点。",
+              "hint_md": "注意离散序列 $x[2k-1]$ 中 $2k-1$ 只能取奇数，因此 $x[2]$ 和 $x[4]$ 会被抽取丢失！",
+              "solution_md": "1. **脉冲序列表示**：\n   $$x[k] = \\delta[k-1] + 2\\delta[k-2] + 3\\delta[k-3] + 4\\delta[k-4]$$\n2. **阶跃序列表示**：利用 $\\delta[k-m]=u[k-m]-u[k-m-1]$ 合并：\n   $$x[k] = k\\big(u[k-1]-u[k-5]\\big) = u[k-1]+u[k-2]+u[k-3]+u[k-4]-4u[k-5]$$\n3. **后向差分** $\\nabla x[k]=x[k]-x[k-1]$：\n   - $k=1$: $1-0=1$\n   - $k=2$: $2-1=1$\n   - $k=3$: $3-2=1$\n   - $k=4$: $4-3=1$\n   - $k=5$: $0-4=-4$\n   - 其余为 $0$，即 $\\nabla x[k] = \\delta[k-1]+\\delta[k-2]+\\delta[k-3]+\\delta[k-4]-4\\delta[k-5]$。\n4. **复合变换 $x[2k-1]$**（Class7 p19）：先右移 1 得 $x[k-1]$（分布在 $k=2,3,4,5$），再压缩 2 倍（只留偶数 $k$ 对应的原位置，即 $k=1\\to x[1]=1,\\ k=2\\to x[3]=3$）：\n   - $k=1$ 时 $x[2(1)-1]=x[1]=1$\n   - $k=2$ 时 $x[2(2)-1]=x[3]=3$\n   - 其余 $k$ 全为 $0$！"
+            },
+            {
+              "id": "ss_ch01_ex04",
+              "source_type": "slide_example",
+              "source_label": "Class7 [例3] 端点函数值不变法：由 x(2t+2) 求 x(4-2t)",
+              "relevance": "suspected_exam",
+              "linked_kp_ids": [
+                "ss_ch01_kp06"
+              ],
+              "question_md": "已知信号 $x(2t+2)$ 在 $t\\in[0,2]$ 上恒为 $1$，在 $t\\in[2,4]$ 上从 $1$ 线性下降到 $0$，其余时刻为 $0$（来自 Class7 p20）。\n\n试用「端点函数值不变法」求出 $x(4-2t)$ 的波形区间与各转折点。",
+              "hint_md": "列出三个关键点 $t_1=0, 2, 4$，分别令 $2t_1+2 = -2t_2+4$ 解出新的横坐标 $t_2$。",
+              "solution_md": "使用**端点函数值不变法**（Class7 p22）：令 $2t_1 + 2 = 4 - 2t_2 \\implies t_2 = \\dfrac{2t_1+2-4}{-2} = 1 - t_1$。\n\n逐点代入：\n- 原起点 $t_1=0$（值 $x(2)=1$） $\\longrightarrow t_2 = 1 - 0 = 1$\n- 原转折点 $t_1=2$（值 $x(6)=1$） $\\longrightarrow t_2 = 1 - 2 = -1$\n- 原终点 $t_1=4$（值 $x(10)=0$） $\\longrightarrow t_2 = 1 - 4 = -3$\n\n因此 $x(4-2t)$ 的非零区间为 $[-3, 1]$：\n- $t\\in[-3,-1]$ 上从 $0$ 线性上升到 $1$；\n- $t\\in[-1,1]$ 上恒为 $1$；\n- 其余时刻为 $0$。"
+            },
+            {
+              "id": "ss_ch01_ex05",
+              "source_type": "non_textbook",
+              "source_label": "自测典型题：系统五大性质综合判定",
+              "relevance": "suspected_exam",
+              "linked_kp_ids": [
+                "ss_ch01_kp03"
+              ],
+              "question_md": "判断下列两个连续时间系统的**线性、时不变性、因果性、稳定性、无记忆性**：\n1. $y(t) = t\\,x(t)$\n2. $y(t) = x(2t) + 1$",
+              "hint_md": "严格按 5 项性质逐一举反例或写验证式；特别留意常数项对线性的影响、显含 $t$ 对时不变与稳定性的影响。",
+              "solution_md": "1. **$y(t) = t\\,x(t)$**：\n   - **线性**：是（$t[ax_1(t)+bx_2(t)] = a\\,t x_1(t) + b\\,t x_2(t)$）。\n   - **时不变**：否（$T[x(t-t_0)]=t\\,x(t-t_0) \\ne (t-t_0)x(t-t_0)=y(t-t_0)$），故**时变**。\n   - **因果**：是（$y(t)$ 仅依赖当前时刻 $x(t)$）。\n   - **稳定**：否（取有界输入 $x(t)=1$，则 $y(t)=t\\to\\infty$），故**不稳定**。\n   - **无记忆**：是（输出只取决于同一时刻输入）。\n2. **$y(t) = x(2t) + 1$**：\n   - **线性**：否（当 $x\\equiv 0$ 时 $y=1\\ne 0$，含常数偏置），故**非线性**。\n   - **时不变**：否（$T[x(t-t_0)]=x(2t-t_0)+1 \\ne x(2(t-t_0))+1=y(t-t_0)$），故**时变**。\n   - **因果**：否（$t=1$ 时 $y(1)=x(2)+1$ 依赖未来输入），故**非因果**。\n   - **稳定**：是（若 $|x(t)|\\le M$，则 $|y(t)|\\le M+1<\\infty$）。\n   - **无记忆**：否（$y(t)$ 依赖 $2t$ 时刻输入，而非 $t$ 时刻），故**有记忆**。"
+            }
+          ],
+          "excluded_audit": [
+            {
+              "file": "Class7：分析举例和MATLAB实现.pdf",
+              "pages": "24-53",
+              "reason": "课程排除规则（exclude_matlab）：MATLAB 编程产生基本信号与实现基本运算部分",
+              "note": "第 24 页为纯图片过渡页（经视觉核验确认内容为「※ 利用MATLAB产生基本信号 / ※ 利用MATLAB实现基本运算」）；第 25-53 页已由 extract_pdf.py 自动识别并排除。"
+            },
+            {
+              "file": "Class4 p2/p8, Class5 p2/p5/p35/p61, Class6 p2/p15, Class7 p2/p23",
+              "pages": "目录/过渡页",
+              "reason": "课程排除规则（exclude_matlab）：章目录页含「MATLAB实现」标题条目",
+              "note": "均为目录重复过渡页，不包含正文知识点或例题，排除后不影响任何考点完整性。"
+            }
+          ],
+          "pdf_url": "pdfs/signals-and-systems-ch01.pdf"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>期末复习伴侣 · Exam Review</title>
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btnToggleSidebar" class="icon-btn" type="button" aria-label="展开或收起目录" title="目录">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="brand-title">复习伴侣</span>
+        <select id="courseSelect" class="course-select" aria-label="选择课程"></select>
+      </div>
+
+      <div class="topbar-right">
+        <a id="topPdfBtn" class="btn btn-primary btn-sm hidden" href="#" target="_blank" rel="noopener">
+          📥 下载手写 PDF
+        </a>
+        <button id="btnTheme" class="icon-btn" type="button" aria-label="切换明暗主题" title="切换主题">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Sidebar Drawer -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">视图</div>
+          <nav class="nav-list" id="viewNav">
+            <button class="nav-item active" data-view="notes" type="button">
+              <span class="nav-icon">📘</span><span>分层讲义</span>
+            </button>
+            <button class="nav-item" data-view="exercises" type="button">
+              <span class="nav-icon">✍️</span><span>习题与解析</span>
+              <span id="starExBadge" class="pill-count hidden">0</span>
+            </button>
+            <button class="nav-item" data-view="cheatsheet" type="button">
+              <span class="nav-icon">⚡</span><span>考前速查</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">章节与手写 PDF</div>
+          <div id="chapterList" class="chapter-list"></div>
+        </div>
+
+        <div class="sidebar-section sidebar-footer">
+          <div class="footer-tip">💡 手写批注与演算请在专业笔记软件中打开各章 PDF；本页星标仅保存在当前设备。</div>
+          <div id="bundleMeta" class="bundle-meta"></div>
+        </div>
+      </aside>
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+      <!-- Main Content Area -->
+      <main class="main-content" id="mainContent">
+        <section id="profileBanner" class="profile-banner"></section>
+        <section id="viewContainer" class="view-container">
+          <div class="loading-state">正在加载课程数据...</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Gemini Prompt Modal -->
+  <div id="geminiModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="geminiModalTitle">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="geminiModalTitle">问 Gemini 网页端</h3>
+          <p class="modal-subtitle">自动带上课程考察画像、老师情报与排除约束，复制后直接粘贴给 Gemini</p>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="true" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="template-tabs" id="geminiTemplates">
+          <button type="button" class="chip active" data-tpl="concept">概念直觉解释</button>
+          <button type="button" class="chip" data-tpl="derivation">公式推导拆解</button>
+          <button type="button" class="chip" data-tpl="mistake">错题逐步辅导</button>
+          <button type="button" class="chip" data-tpl="practice">举一反三出题</button>
+        </div>
+
+        <div class="field-group">
+          <label for="geminiCustomInput">补充你的卡壳点或具体追问（可选）</label>
+          <textarea id="geminiCustomInput" rows="2" placeholder="例如：我总搞混先平移还是先展缩，或者这一步积分上下限怎么来的？"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="geminiPromptText">即将复制的完整提问包</label>
+          <textarea id="geminiPromptText" rows="9" readonly></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnCopyPrompt" class="btn btn-primary" type="button">一键复制 Prompt</button>
+        <a id="btnOpenGemini" class="btn btn-secondary" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">打开 Gemini 网页端 ↗</a>
+        <button class="btn btn-ghost" type="button" data-close-modal="true">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./vendor/katex/katex.min.js"></script>
+<script src="./vendor/katex/auto-render.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
