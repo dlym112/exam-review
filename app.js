@@ -236,6 +236,7 @@
     ].filter(Boolean).join("\n");
 
     const tplInstructions = {
+      scratch: "我这门课基础比较薄弱，正在按课件从头学习。请你用最通俗的大白话和生活/物理类比手把手教我下面这个知识点：\n1）先用 2 句话补齐理解它必须知道的前置知识；\n2）每次只讲一小步，不要一次性甩一大堆公式；\n3）讲完当前核心后，出一道超简单的小问题确认我听懂了，等我回复再往下讲。",
       concept: "请用最直观的物理/几何直觉给我讲清楚下面这个知识点，然后给出期末考试最容易出选择题/判断题的 2~3 个易错点。",
       derivation: "请一步一步拆解下面内容的数学推导或关键性质来源，标出每一步用了什么前置结论，并指出哪一步最容易漏符号或搞错条件。",
       mistake: "请不要一上来就直接甩完整答案，先帮我分析破题思路和最常见的踩坑点，再给出规范的满分答题步骤。",
@@ -251,7 +252,9 @@
   }
 
   function openGeminiModal(type, item) {
-    const defaultTpl = type === "ex" ? "mistake" : "concept";
+    const entry = getActiveEntry();
+    const isFromScratch = entry?.course?.exam_profile?.learning_mode === "from_scratch";
+    const defaultTpl = type === "ex" ? "mistake" : (isFromScratch ? "scratch" : "concept");
     state.geminiCtx = {
       type,
       item,
@@ -360,11 +363,13 @@
     const c = entry.course;
     const ep = c.exam_profile || {};
     const excludes = ep.exclude_rules || [];
+    const isFromScratch = ep.learning_mode === "from_scratch";
     const el = $("#profileBanner");
 
     el.innerHTML = `
       <div class="profile-top">
         <h2 class="profile-course-name">${escapeHtml(c.name)}</h2>
+        <span class="badge ${isFromScratch ? "badge-scratch" : "badge-profile"}">${isFromScratch ? "🌱 零基础从头学" : "📘 考前系统复习"}</span>
         <span class="badge badge-profile">🎯 ${escapeHtml(ep.label || ep.mode || "默认模式")}</span>
         ${excludes.map((r) => `<span class="badge badge-exclude">🚫 ${escapeHtml(r.label)}</span>`).join("")}
       </div>
@@ -467,6 +472,7 @@
 
             const bodyInner = `
               ${kp.priority_reason ? `<div class="priority-reason">📌 <strong>分层依据：</strong>${escapeHtml(kp.priority_reason)}</div>` : ""}
+              ${kp.prereq_md ? `<div class="prereq-box"><div class="prereq-label">🌱 前置铺垫（从头学先看这里）</div><div class="md-body">${renderMarkdown(kp.prereq_md)}</div></div>` : ""}
               <div class="card-summary md-body">${renderMarkdown(kp.summary)}</div>
               <div class="md-body">${renderMarkdown(kp.details_md)}</div>
               ${kp.derivation_md
@@ -675,6 +681,16 @@
     renderProfileBanner(entry);
 
     const chapters = getSelectedChapters(entry);
+    if (!chapters.length) {
+      const folder = (entry.course.source_paths?.slides || "").replace(/^\.\.\//, "");
+      const modeText = entry.course.exam_profile?.learning_mode === "from_scratch" ? "零基础按课件从头学" : "考前系统复习";
+      container.innerHTML = `<div class="empty-state">
+        <h3 style="margin:0 0 8px;">《${escapeHtml(entry.course.name)}》已建好课程档案（${modeText}）</h3>
+        <p style="margin:0;">目前尚未导入章节内容。把课件 PDF 放进工作区的 <code>${escapeHtml(folder || entry.course.name)}/</code> 文件夹后，在 Antigravity 中告诉我「帮我导入《${escapeHtml(entry.course.name)}》第 1 章」即可一键生成导学讲义与康奈尔手写 PDF。</p>
+      </div>`;
+      return;
+    }
+
     let html = "";
     if (state.activeView === "notes") html = renderNotesView(entry, chapters);
     else if (state.activeView === "exercises") html = renderExercisesView(entry, chapters);
