@@ -390,6 +390,10 @@ ${profileBlock}
 
   function openGlobalGeminiModal(defaultMode = "screenshot") {
     const entry = getActiveEntry();
+    if (!entry) {
+      toast("课程数据仍在加载中，请稍后再点");
+      return;
+    }
     const isFromScratch = entry?.course?.exam_profile?.learning_mode === "from_scratch";
     state.geminiCtx = {
       mode: defaultMode,
