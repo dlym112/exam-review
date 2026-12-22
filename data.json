@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-21T14:23:42.569Z",
+  "generated_at": "2026-12-22T00:47:56.370Z",
   "courses": [
     {
       "course": {
@@ -18,11 +18,11 @@
             "连续/离散信号傅里叶分析（FS/FT/DFS/DTFT）与时域抽样定理",
             "LTI 系统频域响应、无失真传输、理想滤波与幅度调制解调",
             "拉普拉斯变换、收敛域、系统函数与复频域分析",
-            "z 变换、收敛域、离散系统函数与 z 域分析",
-            "连续与离散系统状态变量方程建立与求解"
+            "z 变换、收敛域、离散系统函数与 z 域分析"
           ],
           "deemphasize": [
-            "全部 MATLAB 编程与仿真语法细节"
+            "全部 MATLAB 编程与仿真语法细节",
+            "原课件第8章：系统的状态变量分析（Class44–Class46，不作为期末考试内容）"
           ],
           "exclude_rules": [
             {
@@ -35,8 +35,8 @@
               "reason": "课程考试不考察 MATLAB 编程与仿真部分（仅保留分析举例例题）"
             }
           ],
-          "teacher_hints": "期末**只考计算大题，没有选择填空题**！重点掌握核心公式、标准解题方法与典型计算题，无需纠结过细的扣分点；整个《信号与系统》课程的 MATLAB 相关内容均不考察（仅保留分析举例例题）。",
-          "gemini_persona": "请结合工科《信号与系统》期末**只考计算大题、没有选择填空题**的要求，给出清晰简洁的完整解题步骤与核心公式，无需展开过细的扣分点提醒。不要包含任何 MATLAB 代码或仿真实现，也不要出选择/填空题。"
+          "teacher_hints": "期末试卷题型为**七道计算大题**（无选择填空题），**原课件第8章（系统的状态变量分析，Class44–Class46）不作为考试内容**！重点掌握前7章（对应本工作台第1–6章）的核心公式、标准解题方法与典型计算大题，无需纠结过细的扣分点；整个《信号与系统》课程的 MATLAB 相关内容均不考察（仅保留分析举例例题）。",
+          "gemini_persona": "请结合工科《信号与系统》期末**试卷为七道计算大题、没有选择填空题**且**不考察原课件第8章（系统的状态变量分析）**的要求，给出清晰简洁的完整解题步骤与核心公式，无需展开过细的扣分点提醒。不要包含任何 MATLAB 代码或仿真实现，也不要出选择/填空题或状态变量分析题。"
         },
         "source_paths": {
           "slides": "../信号与系统/课件",
@@ -156,19 +156,6 @@
             ],
             "status": "ready",
             "pdf_url": "pdfs/signals-and-systems-ch06.pdf"
-          },
-          {
-            "id": "ch07",
-            "title": "第7章：系统的状态变量分析",
-            "file": "chapters/ch07.json",
-            "md_file": "chapters/ch07.md",
-            "sources": [
-              "Class44：系统状态变量分析法的概念普遍形式及其建立.pdf",
-              "Class45：离散时间系统状态方程和输出方程的建立.pdf",
-              "Class46：连续-离散时间系统状态方程和输出方程的求解.pdf（排除 p19–22、p43–45 MATLAB）"
-            ],
-            "status": "ready",
-            "pdf_url": "pdfs/signals-and-systems-ch07.pdf"
           }
         ]
       },
@@ -2465,299 +2452,6 @@
             }
           ],
           "pdf_url": "pdfs/signals-and-systems-ch06.pdf"
-        },
-        "ch07": {
-          "id": "ch07",
-          "course_id": "signals-and-systems",
-          "title": "第7章：系统的状态变量分析",
-          "note": "本章节汇总课件 Class44~Class46 的全部非 MATLAB 核心考点与例题（原课件标为「第八章：系统的状态变量分析」；奥本海姆第2版未单列本章，全部以课件为准）。期末只考计算大题、无选择填空，已排除 Class46 中全部 MATLAB 求解页面（p19–22、p43–45）。",
-          "knowledge_points": [
-            {
-              "id": "ss_ch07_kp01",
-              "title": "状态与状态变量概念及连续/离散矩阵标准形式（A, B, C, D）",
-              "tier": "S",
-              "tags": [
-                "概念",
-                "公式",
-                "必考"
-              ],
-              "source_ref": "Class44 p3-p31",
-              "priority_reason": "整个状态变量分析的通用语言，无论是列方程还是求解大题，第一步都要写成标准的矩阵形式 (A, B, C, D) 并核对各矩阵维数。",
-              "summary": "状态变量是描述系统内部状态的一组**独立（数目最少）**的变量，选法不唯一但数目固定（等于系统阶数 $n$，或独立储能元件个数）。连续与离散系统的状态方程分别是一阶微分/差分方程组，输出方程是代数方程组，统一写作 $(\\boldsymbol{A},\\boldsymbol{B},\\boldsymbol{C},\\boldsymbol{D})$ 矩阵形式。",
-              "details_md": "1. **为什么引入状态变量法**：传统的微分/差分方程仅描述单输入单输出（SISO）的外部关系；状态变量法通过内部状态变量，可统一处理**多输入多输出（MIMO）**系统，并求得系统内部任意一点的响应。\n2. **核心概念（Class44 p10–p14）**：\n   - **状态变量** $q_i(t)$（或 $q_i[k]$）：描述系统内部状态的一组**独立（数目最少）**变量。如存在等效/可合并的储能元件（如纯电容并联，见 Class44 p11），独立状态变量数小于储能元件总数。\n   - **状态向量**：$\\boldsymbol{q}(t)=[q_1(t),\\dots,q_n(t)]^T$（$n\\times 1$ 维），$n$ 阶微分/差分方程通常对应 $n$ 个独立状态变量。\n   - **输入向量** $\\boldsymbol{x}(t)$（$m\\times 1$ 维）与**输出向量** $\\boldsymbol{y}(t)$（$p\\times 1$ 维）。\n   - **状态方程**：描述状态变量一阶导数（或下一时刻值）与当前状态及输入之间的方程组。\n   - **输出方程**：描述输出与当前状态及输入之间的**代数**方程组。\n3. **矩阵标准形式与维数核对（Class44 p20–p31）**：\n\n| 系统类型 | 状态方程 | 输出方程 | 矩阵维数 |\n|---|---|---|---|\n| 连续时间 | $\\dot{\\boldsymbol{q}}(t)=\\boldsymbol{A}\\boldsymbol{q}(t)+\\boldsymbol{B}\\boldsymbol{x}(t)$ | $\\boldsymbol{y}(t)=\\boldsymbol{C}\\boldsymbol{q}(t)+\\boldsymbol{D}\\boldsymbol{x}(t)$ | $\\boldsymbol{A}:n\\times n$, $\\boldsymbol{B}:n\\times m$, $\\boldsymbol{C}:p\\times n$, $\\boldsymbol{D}:p\\times m$ |\n| 离散时间 | $\\boldsymbol{q}[k+1]=\\boldsymbol{A}\\boldsymbol{q}[k]+\\boldsymbol{B}\\boldsymbol{x}[k]$ | $\\boldsymbol{y}[k]=\\boldsymbol{C}\\boldsymbol{q}[k]+\\boldsymbol{D}\\boldsymbol{x}[k]$ | $\\boldsymbol{A}:n\\times n$, $\\boldsymbol{B}:n\\times m$, $\\boldsymbol{C}:p\\times n$, $\\boldsymbol{D}:p\\times m$ |\n\n4. **四个系数矩阵的物理角色**：$\\boldsymbol{A}$ 为系统矩阵（决定固有模态与稳定性），$\\boldsymbol{B}$ 为输入（控制）矩阵，$\\boldsymbol{C}$ 为输出（观测）矩阵，$\\boldsymbol{D}$ 为直接传输（前馈）矩阵。",
-              "derivation_md": "",
-              "key_formulas": [
-                {
-                  "label": "连续时间系统状态空间标准形式",
-                  "latex_md": "$$\\dot{\\boldsymbol{q}}(t)=\\boldsymbol{A}\\boldsymbol{q}(t)+\\boldsymbol{B}\\boldsymbol{x}(t),\\qquad \\boldsymbol{y}(t)=\\boldsymbol{C}\\boldsymbol{q}(t)+\\boldsymbol{D}\\boldsymbol{x}(t)$$",
-                  "note": "$\\boldsymbol{q}$ 为 $n\\times 1$，$\\boldsymbol{x}$ 为 $m\\times 1$，$\\boldsymbol{y}$ 为 $p\\times 1$。"
-                },
-                {
-                  "label": "离散时间系统状态空间标准形式",
-                  "latex_md": "$$\\boldsymbol{q}[k+1]=\\boldsymbol{A}\\boldsymbol{q}[k]+\\boldsymbol{B}\\boldsymbol{x}[k],\\qquad \\boldsymbol{y}[k]=\\boldsymbol{C}\\boldsymbol{q}[k]+\\boldsymbol{D}\\boldsymbol{x}[k]$$",
-                  "note": "右边只能出现当前时刻 $k$ 的状态与输入，不能出现 $k+1$。"
-                }
-              ]
-            },
-            {
-              "id": "ss_ch07_kp02",
-              "title": "由电路图列写连续系统状态方程与输出方程",
-              "tier": "S",
-              "tags": [
-                "方法",
-                "计算",
-                "必考"
-              ],
-              "source_ref": "Class44 p16-p19, p35-p40",
-              "priority_reason": "经典期末计算大题题型：给一张 RLC 电路图，要求选状态变量并写出矩阵形式的状态方程与输出方程。",
-              "summary": "选独立**电容电压 $v_C(t)$** 和**电感电流 $i_L(t)$** 作为状态变量；围绕电感用 KVL 列 $L\\dot{i}_L$，围绕电容用 KCL 列 $C\\dot{v}_C$，消去全部非状态中间变量（如电阻电流、电感电压）后整理为 $\\boldsymbol{A},\\boldsymbol{B},\\boldsymbol{C},\\boldsymbol{D}$。",
-              "details_md": "**标准五步解题法（Class44 p40）**：\n1. **选状态变量**：选取电路中独立的**电容电压 $v_C(t)$** 和**电感电流 $i_L(t)$** 作为状态变量 $q_1(t), q_2(t), \\dots$（若存在纯电容并联等非独立情况，只选独立个数）。\n2. **对电感列 KVL（回路电压方程）**：利用 $v_L(t)=L\\dot{i}_L(t)$，写出包含 $L\\dot{i}_L$ 的独立回路方程。\n3. **对电容列 KCL（节点电流方程）**：利用 $i_C(t)=C\\dot{v}_C(t)$，写出包含 $C\\dot{v}_C$ 的节点（或割集）电流方程。\n4. **消元并归一化**：利用欧姆定律与辅助 KCL/KVL 消去所有中间电流/电压变量，使每个方程左边只留一个 $\\dot{q}_i(t)$（系数化为 1），右边只含 $q_j(t)$ 和输入源 $x_l(t)$。\n5. **列输出方程**：用已选定的状态变量 $q_j(t)$ 和输入 $x_l(t)$ 表示每个指定输出 $y_r(t)$，最后统一写成矩阵形式。",
-              "derivation_md": "电容与电感的元件伏安关系是状态方程自然写成一阶微分形式的根本原因：$$i_C(t)=C\\frac{\\mathrm{d}v_C(t)}{\\mathrm{d}t}=C\\dot{v}_C(t),\\qquad v_L(t)=L\\frac{\\mathrm{d}i_L(t)}{\\mathrm{d}t}=L\\dot{i}_L(t)$$",
-              "key_formulas": [
-                {
-                  "label": "储能元件 VCR 关系",
-                  "latex_md": "$$i_C(t)=C\\dot{v}_C(t),\\qquad v_L(t)=L\\dot{i}_L(t)$$",
-                  "note": "状态变量优先选 $v_C$ 和 $i_L$，避免出现积分号或高阶导数。"
-                }
-              ]
-            },
-            {
-              "id": "ss_ch07_kp03",
-              "title": "由微分方程、模拟框图与系统函数建立连续状态方程",
-              "tier": "A",
-              "tags": [
-                "方法",
-                "计算",
-                "高频"
-              ],
-              "source_ref": "Class44 p41-p61",
-              "priority_reason": "Class44 后半段核心内容，常以「给定 H(s) 画直接/级联/并联框图并写出状态方程与输出方程」作为综合计算题考察。",
-              "summary": "三种建立途径：① 无输入导数项的 $n$ 阶微分方程直接令 $q_1=y, q_2=y',\\dots,q_n=y^{(n-1)}$；② 模拟框图选**积分器 $s^{-1}$ 输出端**为状态变量；③ 系统函数 $H(s)$ 先画出**直接型、级联型或并联型**框图，再按框图列方程。不同实现得到的矩阵不同，但系统输入输出等价。",
-              "details_md": "1. **由微分方程直接建立（Class44 p41–p45）**：\n   - 对 $y^{(n)}+a_{n-1}y^{(n-1)}+\\dots+a_0 y = b_0 x(t)$（右端不含输入导数项）：\n   - 令 $q_1=y,\\ q_2=y',\\ \\dots,\\ q_n=y^{(n-1)}$，立即得到：\n     $$\\dot{q}_1=q_2,\\ \\dot{q}_2=q_3,\\ \\dots,\\ \\dot{q}_n=-a_0 q_1 - a_1 q_2 - \\dots - a_{n-1} q_n + b_0 x(t),\\quad y=q_1$$\n2. **由模拟框图建立（Class44 p46–p50）**：\n   - 选取每个**积分器（$s^{-1}$）的输出端**作为状态变量 $q_i(t)$（其输入端即为 $\\dot{q}_i(t)$）。\n   - 围绕每个积分器输入端列 $\\dot{q}_i(t)$ 的代数表达式（若含前级 $\\dot{q}_j(t)$ 耦合，需**逐级代入消去右端导数项**，如级联型 Class44 p56）。\n   - 围绕系统输出端列输出方程 $y_r(t)$。\n3. **由系统函数 $H(s)$ 建立三种典型实现（Class44 p51–p61）**：\n   - **直接型**：按分子、分母多项式系数画典型 II 型（直接型）框图，状态矩阵 $\\boldsymbol{A}$ 为伴随（友）矩阵形式，末行是分母负系数。\n   - **级联型**：将 $H(s)$ 分解为一阶/二阶因子乘积 $H(s)=H_1(s)H_2(s)\\cdots$ 串联，状态矩阵 $\\boldsymbol{A}$ 为下三角/分块三角矩阵。\n   - **并联型**：对 $H(s)$ 做**部分分式展开** $H(s)=d+\\sum_i \\frac{r_i}{s-p_i}$，单极点时状态矩阵 $\\boldsymbol{A}=\\mathrm{diag}(p_1,p_2,\\dots,p_n)$ 为**对角阵**，求解最简便。",
-              "derivation_md": "由框图列级联型状态方程时最容易漏掉的一步：若第 3 个积分器输入端连有前级积分器的输入 $\\dot{q}_2(t)$，必须把已写出的 $\\dot{q}_2(t)=2q_1(t)-3q_2(t)$ 代入并合并同类项，确保右端**只含 $q_i(t)$ 和 $x(t)$**，不含任何 $\\dot{q}_j(t)$。",
-              "key_formulas": [
-                {
-                  "label": "并联型（单极点）对角标准形",
-                  "latex_md": "$$H(s)=d+\\sum_{i=1}^{n}\\frac{r_i}{s-p_i}\\implies \\boldsymbol{A}=\\mathrm{diag}(p_1,\\dots,p_n),\\ \\boldsymbol{B}=[1,\\dots,1]^T,\\ \\boldsymbol{C}=[r_1,\\dots,r_n],\\ \\boldsymbol{D}=[d]$$",
-                  "note": "也可将系数 $r_i$ 放在 $\\boldsymbol{B}$ 中而 $\\boldsymbol{C}=[1,\\dots,1]$，均等价。"
-                }
-              ]
-            },
-            {
-              "id": "ss_ch07_kp04",
-              "title": "由差分方程、模拟框图与系统函数建立离散状态方程",
-              "tier": "A",
-              "tags": [
-                "方法",
-                "计算",
-                "高频"
-              ],
-              "source_ref": "Class45 p4-p21",
-              "priority_reason": "与连续框图建模完全平行，关键差异在于离散框图是延时器 z^{-1}，输出端常通过前馈支路牵扯到 q_i[k+1]，必须代入消元得出正确的 C 与 D。",
-              "summary": "选每个**延时器（$z^{-1}$）的输出端**作为状态变量 $q_i[k]$（其输入端即为 $q_i[k+1]$）；先列写状态方程消去右端的 $q_j[k+1]$，再列写输出方程并代入 $q_j[k+1]$，确保右端只含 $q_i[k]$ 和 $x[k]$。由差分方程或 $H(z)$ 建模时，可先画直接型、级联型或并联型模拟框图。",
-              "details_md": "1. **模拟框图三步法（Class45 p6–p10）**：\n   - 选取每个**延时器（$z^{-1}$）的输出端**为状态变量 $q_i[k]$（其输入端自动为 $q_i[k+1]$）。\n   - 围绕延时器输入端列写状态方程 $q_i[k+1]=\\dots$，逐级消去右端出现的 $q_j[k+1]$。\n   - 围绕输出端列写输出方程 $y[k]=\\dots$；若支路连在延时器输入端（含 $q_j[k+1]$），把已求得的状态方程代入，得到含 $\\boldsymbol{D}x[k]$ 的标准形式。\n2. **由差分方程或系统函数 $H(z)$ 建立（Class45 p11–p21）**：\n   - 差分方程写成 $y[k]+\\sum_{i=1}^n a_i y[k-i]=\\sum_{j=0}^m b_j x[k-j]$ 后取 $z$ 变换即得 $H(z)=\\frac{\\sum_{j=0}^m b_j z^{-j}}{1+\\sum_{i=1}^n a_i z^{-i}}$。\n   - 若 $m=n$（分子分母同阶，如 Class45 p12 例题），长除法或直接型框图都会出现非零的直通项 $D=b_0$。\n   - **并联型展开技巧**：对分子分母同阶的 $H(z)$，先提取常数直通项 $d$，再对真分式展开为 $H(z)=d+\\sum_i \\frac{r_i z^{-1}}{1-p_i z^{-1}}$，直接对应延时器输出乘 $r_i$ 的并联框图（Class45 p19），得到对角阵 $\\boldsymbol{A}=\\mathrm{diag}(p_1,\\dots,p_n)$。",
-              "derivation_md": "注意连续与离散的符号对照：连续积分器 $s^{-1}$ 的输出为 $q_i(t)$、输入为 $\\dot{q}_i(t)$；离散延时器 $z^{-1}$ 的输出为 $q_i[k]$、输入为 $q_i[k+1]$。两套建模套路完全一致，只是离散输出方程常因前馈支路 $b_0$ 而在消去 $q_i[k+1]$ 后产生非零 $\\boldsymbol{D}$。",
-              "key_formulas": [
-                {
-                  "label": "离散延时器输入输出关系",
-                  "latex_md": "$$q_i[k+1] \\xrightarrow{\\ z^{-1}\\ } q_i[k]$$",
-                  "note": "选延时器输出为 $q_i[k]$，则延时器输入直接写为 $q_i[k+1]$。"
-                }
-              ]
-            },
-            {
-              "id": "ss_ch07_kp05",
-              "title": "连续时间系统状态方程求解（时域矩阵指数法与拉氏变换法）",
-              "tier": "S",
-              "tags": [
-                "公式",
-                "计算",
-                "必考"
-              ],
-              "source_ref": "Class46 p5-p18",
-              "priority_reason": "期末最高权重计算大题之一！s 域（拉氏变换）法通用于所有二阶及以下系统，无需硬算矩阵指数幂级数，是最稳妥拿满分的解法。",
-              "summary": "连续状态方程解析解为 $\\boldsymbol{q}(t)=e^{\\boldsymbol{A}t}\\boldsymbol{q}(0^-)+\\int_{0^-}^t e^{\\boldsymbol{A}(t-\\tau)}\\boldsymbol{B}\\boldsymbol{x}(\\tau)\\mathrm{d}\\tau$。**手算大题强烈推荐 $s$ 域（拉氏变换）法**：先求 $\\boldsymbol{\\Phi}(s)=(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}$，再分别算出零输入项与零状态项，逐项部分分式展开后取拉氏反变换。",
-              "details_md": "1. **时域求解（Class46 p5–p12）**：\n   - 状态方程两边左乘 $e^{-\\boldsymbol{A}t}$ 得 $\\frac{\\mathrm{d}}{\\mathrm{d}t}[e^{-\\boldsymbol{A}t}\\boldsymbol{q}(t)]=e^{-\\boldsymbol{A}t}\\boldsymbol{B}\\boldsymbol{x}(t)$，从 $0^-$ 到 $t$ 积分即可得全响应：\n     $$\\boldsymbol{q}(t)=\\underbrace{e^{\\boldsymbol{A}t}\\boldsymbol{q}(0^-)}_{\\boldsymbol{q}_{zi}(t)}+\\underbrace{\\int_{0^-}^{t}e^{\\boldsymbol{A}(t-\\tau)}\\boldsymbol{B}\\boldsymbol{x}(\\tau)\\mathrm{d}\\tau}_{\\boldsymbol{q}_{zs}(t)}=e^{\\boldsymbol{A}t}\\boldsymbol{q}(0^-)+e^{\\boldsymbol{A}t}\\boldsymbol{B}*\\boldsymbol{x}(t)$$\n   - 输出全响应：\n     $$\\boldsymbol{y}(t)=\\underbrace{\\boldsymbol{C}e^{\\boldsymbol{A}t}\\boldsymbol{q}(0^-)}_{\\boldsymbol{y}_{zi}(t)}+\\underbrace{[\\boldsymbol{C}e^{\\boldsymbol{A}t}\\boldsymbol{B}+\\boldsymbol{D}\\delta(t)]*\\boldsymbol{x}(t)}_{\\boldsymbol{y}_{zs}(t)}$$\n   - 冲激响应矩阵：$\\boldsymbol{h}(t)=[\\boldsymbol{C}e^{\\boldsymbol{A}t}\\boldsymbol{B}]u(t)+\\boldsymbol{D}\\delta(t)$。\n2. **$s$ 域（单边拉氏变换）四步法（Class46 p13–p18，计算主力）**：\n   - **第 1 步**：求状态转移矩阵的拉氏变换 $\\boldsymbol{\\Phi}(s)=\\mathscr{L}\\{e^{\\boldsymbol{A}t}\\}=(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}$。\n     二阶求逆口诀：$\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}^{-1}=\\dfrac{1}{ad-bc}\\begin{bmatrix}d&-b\\\\-c&a\\end{bmatrix}$。\n   - **第 2 步**：求 $\\boldsymbol{X}(s)=\\mathscr{L}\\{\\boldsymbol{x}(t)\\}$，代入状态方程 $s$ 域解：\n     $$\\boldsymbol{Q}(s)=(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{q}(0^-)+(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{B}\\boldsymbol{X}(s)$$\n   - **第 3 步**：代入输出方程 $\\boldsymbol{Y}(s)=\\boldsymbol{C}\\boldsymbol{Q}(s)+\\boldsymbol{D}\\boldsymbol{X}(s)=\\boldsymbol{C}(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{q}(0^-)+[\\boldsymbol{C}(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{B}+\\boldsymbol{D}]\\boldsymbol{X}(s)$。\n   - **第 4 步**：对 $\\boldsymbol{Q}(s)$、$\\boldsymbol{Y}(s)$ 逐元素做部分分式展开，查常用变换对（$u(t)\\leftrightarrow \\frac{1}{s}$，$e^{\\lambda t}u(t)\\leftrightarrow \\frac{1}{s-\\lambda}$）取反变换（记得标明 $t>0$ 或乘 $u(t)$）。\n3. **求 $e^{\\boldsymbol{A}t}$ 的最快方法**：直接算 $e^{\\boldsymbol{A}t}=\\mathscr{L}^{-1}\\{(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\}$！",
-              "derivation_md": "对 $\\dot{\\boldsymbol{q}}(t)=\\boldsymbol{A}\\boldsymbol{q}(t)+\\boldsymbol{B}\\boldsymbol{x}(t)$ 取单边拉氏变换：$s\\boldsymbol{Q}(s)-\\boldsymbol{q}(0^-)=\\boldsymbol{A}\\boldsymbol{Q}(s)+\\boldsymbol{B}\\boldsymbol{X}(s)$，移项提公因子得 $(s\\boldsymbol{I}-\\boldsymbol{A})\\boldsymbol{Q}(s)=\\boldsymbol{q}(0^-)+\\boldsymbol{B}\\boldsymbol{X}(s)$，左乘 $(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}$ 即得 $s$ 域通解。",
-              "key_formulas": [
-                {
-                  "label": "状态转移矩阵与拉氏变换关系",
-                  "latex_md": "$$\\boldsymbol{\\Phi}(t)=e^{\\boldsymbol{A}t}=\\mathscr{L}^{-1}\\big\\{(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\big\\}$$",
-                  "note": "若矩阵 $\\boldsymbol{A}$ 为上/下三角或对角阵，求 $(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}$ 极快。"
-                },
-                {
-                  "label": "s 域状态与输出完全响应",
-                  "latex_md": "$$\\boldsymbol{Q}(s)=(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{q}(0^-)+(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{B}\\boldsymbol{X}(s),\\quad \\boldsymbol{Y}(s)=\\boldsymbol{C}(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{q}(0^-)+[\\boldsymbol{C}(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{B}+\\boldsymbol{D}]\\boldsymbol{X}(s)$$",
-                  "note": "前项为零输入响应，后项为零状态响应。"
-                }
-              ]
-            },
-            {
-              "id": "ss_ch07_kp06",
-              "title": "离散时间系统状态方程求解（时域迭代法与 z 变换法）",
-              "tier": "S",
-              "tags": [
-                "公式",
-                "计算",
-                "必考"
-              ],
-              "source_ref": "Class46 p25-p42",
-              "priority_reason": "离散状态方程求解期末同样高频：题目若要求前几拍数值解用迭代法，要求任意 k 的闭式解析解用 z 变换法（注意公式里多了一个 z 因子！）。",
-              "summary": "时域单步递推 $\\boldsymbol{q}[k+1]=\\boldsymbol{A}\\boldsymbol{q}[k]+\\boldsymbol{B}\\boldsymbol{x}[k]$ 适合算前几项数值；通解为 $\\boldsymbol{q}[k]=\\boldsymbol{A}^k\\boldsymbol{q}[0]+\\left(\\sum_{i=0}^{k-1}\\boldsymbol{A}^{k-1-i}\\boldsymbol{B}\\boldsymbol{x}[i]\\right)u[k-1]$。**求解析闭式解用单边 $z$ 变换**：牢记零输入项是 $(z\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{z}\\boldsymbol{q}[0]$，比连续多一个 $z$！",
-              "details_md": "1. **时域迭代法（Class46 p25–p36）**：\n   - **逐拍递推**（适合求 $k=0,1,2,\\dots$ 数值）：依次计算 $\\boldsymbol{y}[0]=\\boldsymbol{C}\\boldsymbol{q}[0]+\\boldsymbol{D}\\boldsymbol{x}[0]$，$\\boldsymbol{q}[1]=\\boldsymbol{A}\\boldsymbol{q}[0]+\\boldsymbol{B}\\boldsymbol{x}[0]$，$\\boldsymbol{y}[1]=\\boldsymbol{C}\\boldsymbol{q}[1]+\\boldsymbol{D}\\boldsymbol{x}[1]$，……\n   - **解析通解**（初始时刻 $k_0=0$）：\n     $$\\boldsymbol{q}[k]=\\boldsymbol{A}^k\\boldsymbol{q}[0]+\\left(\\sum_{i=0}^{k-1}\\boldsymbol{A}^{k-1-i}\\boldsymbol{B}\\boldsymbol{x}[i]\\right)u[k-1]$$\n     $$\\boldsymbol{y}[k]=\\underbrace{\\boldsymbol{C}\\boldsymbol{A}^k\\boldsymbol{q}[0]}_{\\boldsymbol{y}_{zi}[k]}+\\underbrace{[\\boldsymbol{C}\\boldsymbol{A}^{k-1}\\boldsymbol{B}u[k-1]+\\boldsymbol{D}\\delta[k]]*\\boldsymbol{x}[k]}_{\\boldsymbol{y}_{zs}[k]}$$\n   - 单位脉冲响应矩阵：$\\boldsymbol{h}[k]=\\boldsymbol{C}\\boldsymbol{A}^{k-1}\\boldsymbol{B}u[k-1]+\\boldsymbol{D}\\delta[k]$。\n2. **$z$ 域（单边 $z$ 变换）四步法（Class46 p37–p42，求闭式解主力）**：\n   - **第 1 步**：利用左移位性质 $\\mathscr{Z}\\{\\boldsymbol{q}[k+1]u[k]\\}=z\\boldsymbol{Q}(z)-z\\boldsymbol{q}[0]$，得：\n     $$\\boldsymbol{Q}(z)=(z\\boldsymbol{I}-\\boldsymbol{A})^{-1}z\\boldsymbol{q}[0]+(z\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{B}\\boldsymbol{X}(z)$$\n   - **第 2 步**：代入输出方程得：\n     $$\\boldsymbol{Y}(z)=\\underbrace{\\boldsymbol{C}(z\\boldsymbol{I}-\\boldsymbol{A})^{-1}z\\boldsymbol{q}[0]}_{\\boldsymbol{Y}_{zi}(z)}+\\underbrace{[\\boldsymbol{C}(z\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{B}+\\boldsymbol{D}]\\boldsymbol{X}(z)}_{\\boldsymbol{Y}_{zs}(z)}$$\n   - **第 3 步**：对每个元素将分子分母整理为 $z^{-1}$ 的多项式（或先算 $\\boldsymbol{Y}(z)/z$ 做部分分式展开再乘回 $z$），化为 $\\sum \\frac{c_i}{1-a_i z^{-1}}$ 形式。\n   - **第 4 步**：套用 $\\frac{1}{1-az^{-1}}=\\frac{z}{z-a}\\leftrightarrow a^k u[k]$ 逐项反变换，并**代入 $k=0,1$ 验算与递推结果是否一致**。\n3. **求 $\\boldsymbol{A}^k$ 的最快方法**：$\\boldsymbol{A}^k u[k]=\\mathscr{Z}^{-1}\\{z(z\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\}$！",
-              "derivation_md": "单边 $z$ 变换左移位性质推导：$\\mathscr{Z}\\{q[k+1]u[k]\\}=\\sum_{k=0}^{\\infty}q[k+1]z^{-k}=z\\sum_{m=1}^{\\infty}q[m]z^{-m}=z\\big(Q(z)-q[0]\\big)=zQ(z)-zq[0]$。故移项后得到 $(z\\boldsymbol{I}-\\boldsymbol{A})\\boldsymbol{Q}(z)=z\\boldsymbol{q}[0]+\\boldsymbol{B}\\boldsymbol{X}(z)$，不要漏掉 $\\boldsymbol{q}[0]$ 前面的因子 $z$！",
-              "key_formulas": [
-                {
-                  "label": "离散状态转移矩阵与 z 变换关系",
-                  "latex_md": "$$\\boldsymbol{A}^k u[k]=\\mathscr{Z}^{-1}\\big\\{z(z\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\big\\}$$",
-                  "note": "注意比连续情况多一个分子上的 $z$。"
-                },
-                {
-                  "label": "z 域状态与输出完全响应",
-                  "latex_md": "$$\\boldsymbol{Q}(z)=(z\\boldsymbol{I}-\\boldsymbol{A})^{-1}z\\boldsymbol{q}[0]+(z\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{B}\\boldsymbol{X}(z),\\quad \\boldsymbol{Y}(z)=\\boldsymbol{C}(z\\boldsymbol{I}-\\boldsymbol{A})^{-1}z\\boldsymbol{q}[0]+[\\boldsymbol{C}(z\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{B}+\\boldsymbol{D}]\\boldsymbol{X}(z)$$",
-                  "note": "常用验算技巧：令 $k=0$ 时必须回到初始状态 $\\boldsymbol{q}[0]$ 与输出 $\\boldsymbol{y}[0]=\\boldsymbol{C}\\boldsymbol{q}[0]+\\boldsymbol{D}\\boldsymbol{x}[0]$。"
-                }
-              ]
-            },
-            {
-              "id": "ss_ch07_kp07",
-              "title": "系统函数矩阵 H(s)/H(z)、特征方程与稳定性特征值判定",
-              "tier": "A",
-              "tags": [
-                "公式",
-                "判定",
-                "综合"
-              ],
-              "source_ref": "Class46 p12, p18, p36, p38（特征值稳定性判定结合第5/6章极点准则）",
-              "priority_reason": "求解题常顺带问「求系统函数矩阵 H(s)/H(z)」和「判断系统是否稳定」，只需算 det(sI-A)=0 或 det(zI-A)=0 的根即可秒答。",
-              "summary": "连续与离散系统的系统函数矩阵形式完全一致：$\\boldsymbol{H}(s)=\\boldsymbol{C}(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{B}+\\boldsymbol{D}$、$\\boldsymbol{H}(z)=\\boldsymbol{C}(z\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{B}+\\boldsymbol{D}$。系统内部渐近稳定性直接由矩阵 $\\boldsymbol{A}$ 的特征值决定：连续要求全部 $\\mathrm{Re}(\\lambda_i)<0$，离散要求全部 $|\\lambda_i|<1$。",
-              "details_md": "1. **系统函数矩阵（传递函数矩阵）**：\n   - 连续（Class46 p18）：$\\boldsymbol{H}(s)=\\mathscr{L}\\{\\boldsymbol{h}(t)\\}=\\boldsymbol{C}(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{B}+\\boldsymbol{D}$（$p\\times m$ 维矩阵，$H_{ij}(s)$ 为第 $j$ 个输入到第 $i$ 个输出的系统函数）。\n   - 离散（Class46 p38）：$\\boldsymbol{H}(z)=\\mathscr{Z}\\{\\boldsymbol{h}[k]\\}=\\boldsymbol{C}(z\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{B}+\\boldsymbol{D}$（$p\\times m$ 维矩阵）。\n   - 等价伴随阵写法：$\\boldsymbol{H}(s)=\\dfrac{\\boldsymbol{C}\\,\\mathrm{adj}(s\\boldsymbol{I}-\\boldsymbol{A})\\,\\boldsymbol{B}}{\\det(s\\boldsymbol{I}-\\boldsymbol{A})}+\\boldsymbol{D}$。\n2. **特征方程与特征值**：\n   - 连续：$\\det(s\\boldsymbol{I}-\\boldsymbol{A})=0$；离散：$\\det(z\\boldsymbol{I}-\\boldsymbol{A})=0$。\n   - 特征值 $\\lambda_i$ 就是系统的固有频率（无零极点对消时恰好等于 $\\boldsymbol{H}(s)$ 或 $\\boldsymbol{H}(z)$ 的全部极点）。\n3. **稳定性判定准则**：\n\n| 系统类型 | 内部渐近稳定条件（看 $\\boldsymbol{A}$ 的特征值） | 外部 BIBO 稳定（有界输入有界输出） |\n|---|---|---|\n| 连续时间 | 所有特征值 $\\mathrm{Re}(\\lambda_i) < 0$（全在 $s$ 左半平面） | $\\boldsymbol{H}(s)$ 化简后所有极点 $\\mathrm{Re}(p_i)<0$ |\n| 离散时间 | 所有特征值 $\\|\\lambda_i\\| < 1$（全在 $z$ 单位圆内） | $\\boldsymbol{H}(z)$ 化简后所有极点 $\\|p_i\\|<1$ |",
-              "derivation_md": "由时域零输入响应 $\\boldsymbol{q}_{zi}(t)=e^{\\boldsymbol{A}t}\\boldsymbol{q}(0^-)$（离散为 $\\boldsymbol{A}^k\\boldsymbol{q}[0]$）可见，系统固有模态由 $e^{\\lambda_i t}$（离散为 $\\lambda_i^k$）组成。因此 $t\\to\\infty$ 时模态衰减到 0 的充要条件分别是 $\\mathrm{Re}(\\lambda_i)<0$（连续）和 $|\\lambda_i|<1$（离散）。",
-              "key_formulas": [
-                {
-                  "label": "系统函数矩阵（连续 / 离散统一形式）",
-                  "latex_md": "$$\\boldsymbol{H}(s)=\\boldsymbol{C}(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{B}+\\boldsymbol{D},\\qquad \\boldsymbol{H}(z)=\\boldsymbol{C}(z\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{B}+\\boldsymbol{D}$$",
-                  "note": "$\\det(s\\boldsymbol{I}-\\boldsymbol{A})=0$ 或 $\\det(z\\boldsymbol{I}-\\boldsymbol{A})=0$ 为系统特征方程。"
-                },
-                {
-                  "label": "内部渐近稳定性判据",
-                  "latex_md": "$$\\text{连续：}\\mathrm{Re}(\\lambda_i)<0\\ (\\forall i);\\qquad \\text{离散：}|\\lambda_i|<1\\ (\\forall i)$$",
-                  "note": "$\\lambda_i$ 为系统矩阵 $\\boldsymbol{A}$ 的全部特征值；结合 Class46 例题：连续例 $\\lambda=2,-1$ 不稳定，离散例 $\\lambda=1/2,1/3$ 稳定。"
-                }
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "ss_ch07_ex01",
-              "source_type": "slide_example",
-              "source_label": "Class44 p16-p19 [例] 双输入双输出 RLC 电路建立状态方程和输出方程",
-              "relevance": "suspected_exam",
-              "linked_kp_ids": [
-                "ss_ch07_kp01",
-                "ss_ch07_kp02"
-              ],
-              "question_md": "如图所示的 RLC 电路含有两个独立激励与两个指定输出（来自 Class44 p17）：\n- 支路 1（左）：电压源 $x_1(t)$（上正下负）串联电阻 $R_1$，流过向右的电流 $i_1(t)$，输出 $y_1(t)$ 为 $R_1$ 两端电压（左正右负）；\n- 支路 2（中左）：电流源 $x_2(t)$（方向向上）汇入公共上节点；\n- 支路 3（中右）：电容 $C$ 接在公共上节点与公共底线之间，电压 $v_C(t)$（上正下负），向下电流为 $i_C(t)$；\n- 支路 4（右）：电感 $L$ 与电阻 $R_2$ 串联接在公共上节点与公共底线之间，流过向右再向下的电流 $i_L(t)=i_3(t)$，输出 $y_2(t)$ 为 $R_2$ 两端电压（上正下负）。\n\n选取状态变量 $q_1(t)=v_C(t)$、$q_2(t)=i_L(t)$，试写出该系统的状态方程和输出方程（包括标量形式和矩阵形式）。",
-              "hint_md": "公共上节点左侧总流入电流 $i_2(t)=i_1(t)+x_2(t)$，同时 $i_2(t)=C\\dot{q}_1(t)+q_2(t)$；右网孔用 KVL 列出 $L\\dot{q}_2(t)+R_2 q_2(t)=q_1(t)$。",
-              "solution_md": "1. **确定状态变量与元件关系**：\n   设 $q_1(t)=v_C(t)$、$q_2(t)=i_L(t)=i_3(t)$，则 $i_C(t)=C\\dot{q}_1(t)$，$v_L(t)=L\\dot{q}_2(t)$。\n2. **列写回路电压方程（KVL）与输出关系**：\n   - 右回路：$L\\dot{q}_2(t)+y_2(t)=q_1(t)$，其中 $y_2(t)=R_2 i_3(t)=R_2 q_2(t)$；\n   - 左支路：$y_1(t)=x_1(t)-q_1(t)$，从而 $i_1(t)=\\dfrac{y_1(t)}{R_1}=\\dfrac{x_1(t)-q_1(t)}{R_1}$。\n3. **列写节点电流方程（KCL）**：\n   $$i_2(t)=i_1(t)+x_2(t)=C\\dot{q}_1(t)+q_2(t)$$\n   将 $i_1(t)$ 代入整理得：\n   $$\\begin{cases}\\dot{q}_1(t)=-\\dfrac{1}{R_1 C}q_1(t)-\\dfrac{1}{C}q_2(t)+\\dfrac{1}{R_1 C}x_1(t)+\\dfrac{1}{C}x_2(t) \\\\ \\dot{q}_2(t)=\\dfrac{1}{L}q_1(t)-\\dfrac{R_2}{L}q_2(t)\\end{cases}$$\n   输出方程标量形式：\n   $$\\begin{cases}y_1(t)=-q_1(t)+x_1(t) \\\\ y_2(t)=R_2 q_2(t)\\end{cases}$$\n4. **写成矩阵标准形式**：\n   $$\\begin{bmatrix}\\dot{q}_1(t)\\\\\\dot{q}_2(t)\\end{bmatrix}=\\begin{bmatrix}-\\dfrac{1}{R_1 C} & -\\dfrac{1}{C}\\\\[8pt]\\dfrac{1}{L} & -\\dfrac{R_2}{L}\\end{bmatrix}\\begin{bmatrix}q_1(t)\\\\q_2(t)\\end{bmatrix}+\\begin{bmatrix}\\dfrac{1}{R_1 C} & \\dfrac{1}{C}\\\\[8pt]0 & 0\\end{bmatrix}\\begin{bmatrix}x_1(t)\\\\x_2(t)\\end{bmatrix}$$\n   $$\\begin{bmatrix}y_1(t)\\\\y_2(t)\\end{bmatrix}=\\begin{bmatrix}-1 & 0\\\\0 & R_2\\end{bmatrix}\\begin{bmatrix}q_1(t)\\\\q_2(t)\\end{bmatrix}+\\begin{bmatrix}1 & 0\\\\0 & 0\\end{bmatrix}\\begin{bmatrix}x_1(t)\\\\x_2(t)\\end{bmatrix}$$"
-            },
-            {
-              "id": "ss_ch07_ex02",
-              "source_type": "slide_example",
-              "source_label": "Class44 p35-p39 [例] 单输入单输出 RLC 电路建立状态方程和输出方程",
-              "relevance": "core_match",
-              "linked_kp_ids": [
-                "ss_ch07_kp02"
-              ],
-              "question_md": "已知单输入单输出 RLC 电路（来自 Class44 p37）：电压源 $x(t)$（上正下负）串联电阻 $R_1$ 后接并联节点；电容 $C$ 接于该节点与底线之间（电压 $q_1(t)=v_C(t)$，上正下负）；电感 $L$ 与电阻 $R_2$ 串联后接于同一节点与底线之间（电感电流 $q_2(t)=i_L(t)$ 向右再向下）。输出 $y(t)$ 为电阻 $R_2$ 两端电压（上正下负）。\n\n试建立该电路的状态方程和输出方程，并写成矩阵形式。",
-              "hint_md": "这是上题去掉电流源 $x_2(t)$、仅保留输出 $y_2(t)$ 的特例，按左网孔 KVL、右网孔 KVL、电容节点 KCL 三式直接消去 $i_1(t)$ 即可。",
-              "solution_md": "1. **选定状态变量**：电路含 2 个独立储能元件 $C$ 与 $L$，选 $q_1(t)=v_C(t)$、$q_2(t)=i_L(t)$。\n2. **列 KVL 与 KCL**：\n   - 左回路：$R_1 i_1(t)+q_1(t)=x(t) \\implies i_1(t)=\\dfrac{x(t)-q_1(t)}{R_1}$；\n   - 右回路：$L\\dot{q}_2(t)+R_2 q_2(t)-q_1(t)=0$；\n   - 电容节点：$C\\dot{q}_1(t)=i_1(t)-q_2(t)$。\n3. **消去 $i_1(t)$ 并整理**：\n   $$\\begin{cases}\\dot{q}_1(t)=-\\dfrac{1}{R_1 C}q_1(t)-\\dfrac{1}{C}q_2(t)+\\dfrac{1}{R_1 C}x(t) \\\\ \\dot{q}_2(t)=\\dfrac{1}{L}q_1(t)-\\dfrac{R_2}{L}q_2(t)\\end{cases},\\qquad y(t)=R_2 q_2(t)$$\n4. **矩阵标准形式**：\n   $$\\begin{bmatrix}\\dot{q}_1(t)\\\\\\dot{q}_2(t)\\end{bmatrix}=\\begin{bmatrix}-\\dfrac{1}{R_1 C} & -\\dfrac{1}{C}\\\\[8pt]\\dfrac{1}{L} & -\\dfrac{R_2}{L}\\end{bmatrix}\\begin{bmatrix}q_1(t)\\\\q_2(t)\\end{bmatrix}+\\begin{bmatrix}\\dfrac{1}{R_1 C}\\\\[8pt]0\\end{bmatrix}x(t),\\qquad y(t)=\\begin{bmatrix}0 & R_2\\end{bmatrix}\\begin{bmatrix}q_1(t)\\\\q_2(t)\\end{bmatrix}$$"
-            },
-            {
-              "id": "ss_ch07_ex03",
-              "source_type": "slide_example",
-              "source_label": "Class44 p41-p44 & p46-p49 [例] 由二阶微分方程与连续 MIMO 框图建立状态方程",
-              "relevance": "core_match",
-              "linked_kp_ids": [
-                "ss_ch07_kp03"
-              ],
-              "question_md": "**第(1)题（Class44 p41–44）**：已知某连续时间系统的微分方程为 $$y''(t)+3y'(t)+2y(t)=x(t)$$ 试写出其状态方程和输出方程的矩阵形式。\n\n**第(2)题（Class44 p46–49）**：已知某两输入两输出连续系统由两个支路耦合组成：支路 1 的积分器输出为 $q_1(t)$，其输入为 $x_1(t)+a_1 q_1(t)$；支路 2 的积分器输出为 $q_2(t)$，其输入为 $x_2(t)+a_2 q_2(t)$；两个输出分别满足 $y_1(t)=q_1(t)+x_2(t)$、$y_2(t)=q_1(t)+q_2(t)$。试写出矩阵形式的状态方程和输出方程。",
-              "hint_md": "第(1)题取相变量 $q_1=y,\\ q_2=y'$；第(2)题每个积分器输入就是对应的 $\\dot{q}_i(t)$，直接按矩阵行列位置填入系数即可。",
-              "solution_md": "**第(1)题**：选取 $q_1(t)=y(t)$、$q_2(t)=y'(t)$，由微分方程得：\n$$\\begin{cases}\\dot{q}_1(t)=q_2(t) \\\\ \\dot{q}_2(t)=y''(t)=-2q_1(t)-3q_2(t)+x(t)\\end{cases},\\qquad y(t)=q_1(t)$$\n矩阵形式：\n$$\\begin{bmatrix}\\dot{q}_1(t)\\\\\\dot{q}_2(t)\\end{bmatrix}=\\begin{bmatrix}0 & 1\\\\-2 & -3\\end{bmatrix}\\begin{bmatrix}q_1(t)\\\\q_2(t)\\end{bmatrix}+\\begin{bmatrix}0\\\\1\\end{bmatrix}x(t),\\qquad y(t)=\\begin{bmatrix}1 & 0\\end{bmatrix}\\begin{bmatrix}q_1(t)\\\\q_2(t)\\end{bmatrix}$$\n\n**第(2)题**：选取两个积分器输出 $q_1(t),q_2(t)$ 为状态变量：\n$$\\begin{cases}\\dot{q}_1(t)=a_1 q_1(t)+x_1(t) \\\\ \\dot{q}_2(t)=a_2 q_2(t)+x_2(t)\\end{cases},\\qquad \\begin{cases}y_1(t)=q_1(t)+x_2(t) \\\\ y_2(t)=q_1(t)+q_2(t)\\end{cases}$$\n矩阵形式：\n$$\\begin{bmatrix}\\dot{q}_1(t)\\\\\\dot{q}_2(t)\\end{bmatrix}=\\begin{bmatrix}a_1 & 0\\\\0 & a_2\\end{bmatrix}\\begin{bmatrix}q_1(t)\\\\q_2(t)\\end{bmatrix}+\\begin{bmatrix}1 & 0\\\\0 & 1\\end{bmatrix}\\begin{bmatrix}x_1(t)\\\\x_2(t)\\end{bmatrix},\\qquad \\begin{bmatrix}y_1(t)\\\\y_2(t)\\end{bmatrix}=\\begin{bmatrix}1 & 0\\\\1 & 1\\end{bmatrix}\\begin{bmatrix}q_1(t)\\\\q_2(t)\\end{bmatrix}+\\begin{bmatrix}0 & 1\\\\0 & 0\\end{bmatrix}\\begin{bmatrix}x_1(t)\\\\x_2(t)\\end{bmatrix}$$"
-            },
-            {
-              "id": "ss_ch07_ex04",
-              "source_type": "slide_example",
-              "source_label": "Class44 p51-p60 [例] 由三阶系统函数 H(s) 建立直接型、级联型、并联型状态方程",
-              "relevance": "suspected_exam",
-              "linked_kp_ids": [
-                "ss_ch07_kp03",
-                "ss_ch07_kp07"
-              ],
-              "question_md": "已知某连续时间系统的系统函数为 $$H(s)=\\frac{2s+5}{s^3+9s^2+26s+24}$$ 试分别按**(1) 直接型**、**(2) 级联型**、**(3) 并联型**模拟框图建立系统的状态方程和输出方程（矩阵形式），并判断该系统的稳定性。",
-              "hint_md": "先对分母因式分解：$s^3+9s^2+26s+24=(s+2)(s+3)(s+4)$；级联型注意把右端的 $\\dot{q}_2(t)$ 消去；并联型先做部分分式展开。",
-              "solution_md": "先对分母因式分解：$s^3+9s^2+26s+24=(s+2)(s+3)(s+4)$。\n\n**(1) 直接型**（Class44 p52–54）：按直接型框图（从右向左设 3 个积分器输出为 $q_1, q_2, q_3$）：\n$$\\dot{q}_1=q_2,\\quad \\dot{q}_2=q_3,\\quad \\dot{q}_3=-24q_1-26q_2-9q_3+x(t),\\quad y=5q_1+2q_2$$\n$$\\begin{bmatrix}\\dot{q}_1\\\\\\dot{q}_2\\\\\\dot{q}_3\\end{bmatrix}=\\begin{bmatrix}0&1&0\\\\0&0&1\\\\-24&-26&-9\\end{bmatrix}\\begin{bmatrix}q_1\\\\q_2\\\\q_3\\end{bmatrix}+\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix}x(t),\\qquad y=\\begin{bmatrix}5&2&0\\end{bmatrix}\\begin{bmatrix}q_1\\\\q_2\\\\q_3\\end{bmatrix}$$\n\n**(2) 级联型**（Class44 p55–57）：分解为 $H(s)=\\left(\\dfrac{2}{s+2}\\right)\\left(\\dfrac{s+2.5}{s+3}\\right)\\left(\\dfrac{1}{s+4}\\right)$。由框图自左向右设积分器输出为 $q_1,q_2,q_3$：\n- $\\dot{q}_1=-2q_1+x(t)$\n- $\\dot{q}_2=2q_1-3q_2$\n- $\\dot{q}_3=2.5q_2+\\dot{q}_2-4q_3=2.5q_2+(2q_1-3q_2)-4q_3=2q_1-0.5q_2-4q_3$\n- $y(t)=q_3(t)$\n$$\\begin{bmatrix}\\dot{q}_1\\\\\\dot{q}_2\\\\\\dot{q}_3\\end{bmatrix}=\\begin{bmatrix}-2&0&0\\\\2&-3&0\\\\2&-0.5&-4\\end{bmatrix}\\begin{bmatrix}q_1\\\\q_2\\\\q_3\\end{bmatrix}+\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}x(t),\\qquad y=\\begin{bmatrix}0&0&1\\end{bmatrix}\\begin{bmatrix}q_1\\\\q_2\\\\q_3\\end{bmatrix}$$\n*(注：Class44 p57 课件矩阵中 $\\boldsymbol{B}$ 列向量将 $[1,0,0]^T$ 误印为 $[0,0,1]^T$，按 p56 标量方程 $\\dot{q}_1=-2q_1+x(t)$ 应为 $[1,0,0]^T$。)*\n\n**(3) 并联型**（Class44 p58–60）：部分分式展开得\n$$H(s)=\\frac{0.5}{s+2}+\\frac{1}{s+3}-\\frac{1.5}{s+4}$$\n各支路积分器输出为 $q_1,q_2,q_3$：\n$$\\begin{bmatrix}\\dot{q}_1\\\\\\dot{q}_2\\\\\\dot{q}_3\\end{bmatrix}=\\begin{bmatrix}-2&0&0\\\\0&-3&0\\\\0&0&-4\\end{bmatrix}\\begin{bmatrix}q_1\\\\q_2\\\\q_3\\end{bmatrix}+\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}x(t),\\qquad y=\\begin{bmatrix}0.5&1&-1.5\\end{bmatrix}\\begin{bmatrix}q_1\\\\q_2\\\\q_3\\end{bmatrix}$$\n\n**稳定性判定**：三种实现的矩阵 $\\boldsymbol{A}$ 特征值均为 $\\lambda_1=-2,\\ \\lambda_2=-3,\\ \\lambda_3=-4$，实部全严格小于 $0$，故该系统**渐近稳定**。"
-            },
-            {
-              "id": "ss_ch07_ex05",
-              "source_type": "slide_example",
-              "source_label": "Class45 p6-p9 & p12-p20 [例] 离散框图与系统函数 H(z) 建立三种实现状态方程",
-              "relevance": "suspected_exam",
-              "linked_kp_ids": [
-                "ss_ch07_kp04"
-              ],
-              "question_md": "**第(1)题（Class45 p6–9）**：已知两输入两输出离散系统含两个延时器，输出为 $q_1[k],q_2[k]$，反馈满足 $q_1[k+1]=a_1 q_1[k]+x_1[k]$、$q_2[k+1]=a_2 q_2[k]+x_2[k]$，输出为 $y_1[k]=q_1[k]+q_2[k]$、$y_2[k]=q_2[k]+x_1[k]$。写出其矩阵形式。\n\n**第(2)题（Class45 p12–20）**：已知某离散系统的系统函数为 $$H(z)=\\frac{3+3.6z^{-1}+0.6z^{-2}}{1+0.1z^{-1}-0.2z^{-2}}$$ 试分别按**直接型**、**级联型**、**并联型**建立系统的状态方程和输出方程（矩阵形式）。",
-              "hint_md": "第(2)题分母分解为 $(1+0.5z^{-1})(1-0.4z^{-1})$，分子分解为 $(3+0.6z^{-1})(1+z^{-1})$；列完状态方程后务必把输出方程里残留的 $q_i[k+1]$ 代入消去！",
-              "solution_md": "**第(1)题**：\n$$\\begin{bmatrix}q_1[k+1]\\\\q_2[k+1]\\end{bmatrix}=\\begin{bmatrix}a_1&0\\\\0&a_2\\end{bmatrix}\\begin{bmatrix}q_1[k]\\\\q_2[k]\\end{bmatrix}+\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}\\begin{bmatrix}x_1[k]\\\\x_2[k]\\end{bmatrix},\\qquad \\begin{bmatrix}y_1[k]\\\\y_2[k]\\end{bmatrix}=\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}\\begin{bmatrix}q_1[k]\\\\q_2[k]\\end{bmatrix}+\\begin{bmatrix}0&0\\\\1&0\\end{bmatrix}\\begin{bmatrix}x_1[k]\\\\x_2[k]\\end{bmatrix}$$\n\n**第(2)题**：\n- **直接型**（Class45 p13–15）：设两个延时器输出（右为 $q_1[k]$，左为 $q_2[k]$）：\n  $$q_1[k+1]=q_2[k],\\qquad q_2[k+1]=0.2q_1[k]-0.1q_2[k]+x[k]$$\n  $$y[k]=0.6q_1[k]+3.6q_2[k]+3q_2[k+1]=0.6q_1[k]+3.6q_2[k]+3(0.2q_1[k]-0.1q_2[k]+x[k])=1.2q_1[k]+3.3q_2[k]+3x[k]$$\n  $$\\begin{bmatrix}q_1[k+1]\\\\q_2[k+1]\\end{bmatrix}=\\begin{bmatrix}0&1\\\\0.2&-0.1\\end{bmatrix}\\begin{bmatrix}q_1[k]\\\\q_2[k]\\end{bmatrix}+\\begin{bmatrix}0\\\\1\\end{bmatrix}x[k],\\qquad y[k]=\\begin{bmatrix}1.2&3.3\\end{bmatrix}\\begin{bmatrix}q_1[k]\\\\q_2[k]\\end{bmatrix}+3x[k]$$\n\n- **级联型**（Class45 p16–18）：$H(z)=\\dfrac{3+0.6z^{-1}}{1+0.5z^{-1}}\\cdot\\dfrac{1+z^{-1}}{1-0.4z^{-1}}$。左级延时器输出为 $q_2[k]$，右级为 $q_1[k]$：\n  $$q_2[k+1]=-0.5q_2[k]+x[k]$$\n  $$q_1[k+1]=0.4q_1[k]+0.6q_2[k]+3q_2[k+1]=0.4q_1[k]-0.9q_2[k]+3x[k]$$\n  $$y[k]=q_1[k]+q_1[k+1]=1.4q_1[k]-0.9q_2[k]+3x[k]$$\n  $$\\begin{bmatrix}q_1[k+1]\\\\q_2[k+1]\\end{bmatrix}=\\begin{bmatrix}0.4&-0.9\\\\0&-0.5\\end{bmatrix}\\begin{bmatrix}q_1[k]\\\\q_2[k]\\end{bmatrix}+\\begin{bmatrix}3\\\\1\\end{bmatrix}x[k],\\qquad y[k]=\\begin{bmatrix}1.4&-0.9\\end{bmatrix}\\begin{bmatrix}q_1[k]\\\\q_2[k]\\end{bmatrix}+3x[k]$$\n\n- **并联型**（Class45 p19–20）：提取常数项并部分分式展开得\n  $$H(z)=3+\\frac{0.5z^{-1}}{1+0.5z^{-1}}+\\frac{2.8z^{-1}}{1-0.4z^{-1}}$$\n  $$\\begin{bmatrix}q_1[k+1]\\\\q_2[k+1]\\end{bmatrix}=\\begin{bmatrix}-0.5&0\\\\0&0.4\\end{bmatrix}\\begin{bmatrix}q_1[k]\\\\q_2[k]\\end{bmatrix}+\\begin{bmatrix}1\\\\1\\end{bmatrix}x[k],\\qquad y[k]=\\begin{bmatrix}0.5&2.8\\end{bmatrix}\\begin{bmatrix}q_1[k]\\\\q_2[k]\\end{bmatrix}+3x[k]$$"
-            },
-            {
-              "id": "ss_ch07_ex06",
-              "source_type": "slide_example",
-              "source_label": "Class46 p5-p18 [例] 连续系统状态方程与输出方程的时域/s 域求解及稳定性判定",
-              "relevance": "suspected_exam",
-              "linked_kp_ids": [
-                "ss_ch07_kp05",
-                "ss_ch07_kp07"
-              ],
-              "question_md": "已知某连续时间系统的状态方程和输出方程为：\n$$\\begin{bmatrix}\\dot{q}_1(t)\\\\\\dot{q}_2(t)\\end{bmatrix}=\\begin{bmatrix}2&3\\\\0&-1\\end{bmatrix}\\begin{bmatrix}q_1(t)\\\\q_2(t)\\end{bmatrix}+\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}\\begin{bmatrix}x_1(t)\\\\x_2(t)\\end{bmatrix},\\qquad \\begin{bmatrix}y_1(t)\\\\y_2(t)\\end{bmatrix}=\\begin{bmatrix}1&1\\\\0&-1\\end{bmatrix}\\begin{bmatrix}q_1(t)\\\\q_2(t)\\end{bmatrix}+\\begin{bmatrix}1&0\\\\1&0\\end{bmatrix}\\begin{bmatrix}x_1(t)\\\\x_2(t)\\end{bmatrix}$$\n初始状态与输入分别为 $\\boldsymbol{q}(0^-)=\\begin{bmatrix}2\\\\-1\\end{bmatrix}$、$\\boldsymbol{x}(t)=\\begin{bmatrix}u(t)\\\\e^{-3t}u(t)\\end{bmatrix}$。\n\n求：(1) 状态转移矩阵 $e^{\\boldsymbol{A}t}$；(2) 状态向量 $\\boldsymbol{q}(t)$ 与输出向量 $\\boldsymbol{y}(t)$（区分零输入与零状态响应）；(3) 系统函数矩阵 $\\boldsymbol{H}(s)$ 并判断该系统是否稳定。",
-              "hint_md": "先算上三角矩阵 $s\\boldsymbol{I}-\\boldsymbol{A}$ 的逆，得到 $\\boldsymbol{\\Phi}(s)=(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}$ 后既可反变换得 $e^{\\boldsymbol{A}t}$，又可直接代入 $s$ 域求解公式。",
-              "solution_md": "已知 $\\boldsymbol{A}=\\begin{bmatrix}2&3\\\\0&-1\\end{bmatrix},\\ \\boldsymbol{B}=\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix},\\ \\boldsymbol{C}=\\begin{bmatrix}1&1\\\\0&-1\\end{bmatrix},\\ \\boldsymbol{D}=\\begin{bmatrix}1&0\\\\1&0\\end{bmatrix}$。\n\n**(1) 求 $(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}$ 与 $e^{\\boldsymbol{A}t}$**：\n$$\\boldsymbol{\\Phi}(s)=(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}=\\begin{bmatrix}s-2&-3\\\\0&s+1\\end{bmatrix}^{-1}=\\begin{bmatrix}\\dfrac{1}{s-2}&\\dfrac{3}{(s-2)(s+1)}\\\\[8pt]0&\\dfrac{1}{s+1}\\end{bmatrix}=\\begin{bmatrix}\\dfrac{1}{s-2}&\\dfrac{1}{s-2}-\\dfrac{1}{s+1}\\\\[8pt]0&\\dfrac{1}{s+1}\\end{bmatrix}$$\n逐元素拉氏反变换得（$t\\ge 0$）：\n$$e^{\\boldsymbol{A}t}=\\begin{bmatrix}e^{2t}&e^{2t}-e^{-t}\\\\0&e^{-t}\\end{bmatrix}$$\n\n**(2) 用 $s$ 域法求 $\\boldsymbol{q}(t)$ 与 $\\boldsymbol{y}(t)$**：\n输入拉氏变换为 $\\boldsymbol{X}(s)=\\begin{bmatrix}1/s\\\\1/(s+3)\\end{bmatrix}$，故 $\\boldsymbol{B}\\boldsymbol{X}(s)=\\begin{bmatrix}1/(s+3)\\\\1/s\\end{bmatrix}$。\n- **状态向量** $\\boldsymbol{Q}(s)=\\boldsymbol{\\Phi}(s)\\boldsymbol{q}(0^-)+\\boldsymbol{\\Phi}(s)\\boldsymbol{B}\\boldsymbol{X}(s)$：\n  - 零输入部分：\n    $$\\boldsymbol{Q}_{zi}(s)=\\begin{bmatrix}\\dfrac{2}{s-2}-\\dfrac{3}{(s-2)(s+1)}\\\\[8pt]-\\dfrac{1}{s+1}\\end{bmatrix}=\\begin{bmatrix}\\dfrac{1}{s-2}+\\dfrac{1}{s+1}\\\\[8pt]-\\dfrac{1}{s+1}\\end{bmatrix}$$\n  - 零状态部分（部分分式展开后，经精确校验 $Q_{1,zs}(s)$ 中 $\\frac{1}{s-2}$ 系数为 $\\frac{1}{5}+\\frac{1}{2}=\\frac{7}{10}$）：\n    $$\\boldsymbol{Q}_{zs}(s)=\\begin{bmatrix}\\dfrac{1}{(s-2)(s+3)}+\\dfrac{3}{s(s-2)(s+1)}\\\\[8pt]\\dfrac{1}{s(s+1)}\\end{bmatrix}=\\begin{bmatrix}\\dfrac{7/10}{s-2}-\\dfrac{3/2}{s}+\\dfrac{1}{s+1}-\\dfrac{1/5}{s+3}\\\\[8pt]\\dfrac{1}{s}-\\dfrac{1}{s+1}\\end{bmatrix}$$\n    *(注：Class46 p16 课件在零状态括号中误把 $\\frac{7}{10}$ 印成已加过零输入系数的 $\\frac{17}{10}$，合并后的最终 $\\boldsymbol{q}(t)$ 正确。)*\n  - 合并反变换得（$t>0$）：\n    $$\\boldsymbol{q}(t)=\\begin{bmatrix}\\dfrac{17}{10}e^{2t}+2e^{-t}-\\dfrac{1}{5}e^{-3t}-\\dfrac{3}{2}\\\\[8pt]1-2e^{-t}\\end{bmatrix}$$\n- **输出向量** $\\boldsymbol{Y}(s)=\\boldsymbol{Y}_{zi}(s)+\\boldsymbol{Y}_{zs}(s)=\\boldsymbol{C}\\boldsymbol{Q}(s)+\\boldsymbol{D}\\boldsymbol{X}(s)$：\n  $$\\boldsymbol{Y}_{zi}(s)=\\begin{bmatrix}\\dfrac{1}{s-2}\\\\[8pt]\\dfrac{1}{s+1}\\end{bmatrix},\\qquad \\boldsymbol{Y}_{zs}(s)=\\begin{bmatrix}\\dfrac{7/10}{s-2}+\\dfrac{1/2}{s}-\\dfrac{1/5}{s+3}\\\\[8pt]\\dfrac{1}{s+1}\\end{bmatrix}$$\n  *(注：同理 Class46 p17 课件在 $Y_{1,zs}(s)$ 中误印 $\\frac{17}{10}$，但其反变换 $y_{1,zs}(t)$ 仍正确写为 $\\frac{7}{10}e^{2t}-\\frac{1}{5}e^{-3t}+\\frac{1}{2}$。)*\n  反变换得（$t>0$）：\n  $$\\boldsymbol{y}(t)=\\underbrace{\\begin{bmatrix}e^{2t}\\\\e^{-t}\\end{bmatrix}}_{\\boldsymbol{y}_{zi}(t)}+\\underbrace{\\begin{bmatrix}\\dfrac{7}{10}e^{2t}-\\dfrac{1}{5}e^{-3t}+\\dfrac{1}{2}\\\\[8pt]e^{-t}\\end{bmatrix}}_{\\boldsymbol{y}_{zs}(t)}=\\begin{bmatrix}\\dfrac{17}{10}e^{2t}-\\dfrac{1}{5}e^{-3t}+\\dfrac{1}{2}\\\\[8pt]2e^{-t}\\end{bmatrix}$$\n\n**(3) 系统函数矩阵与稳定性**：\n$$\\boldsymbol{H}(s)=\\boldsymbol{C}(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{B}+\\boldsymbol{D}=\\begin{bmatrix}\\dfrac{1}{s+1}+\\dfrac{3}{(s-2)(s+1)}+1 & \\dfrac{1}{s-2}\\\\[8pt]-\\dfrac{1}{s+1}+1 & 0\\end{bmatrix}=\\begin{bmatrix}\\dfrac{s+2}{s-2} & \\dfrac{1}{s-2}\\\\[8pt]\\dfrac{s}{s+1} & 0\\end{bmatrix}$$\n特征方程 $\\det(s\\boldsymbol{I}-\\boldsymbol{A})=(s-2)(s+1)=0$，特征值为 $\\lambda_1=2,\\ \\lambda_2=-1$。因 $\\mathrm{Re}(\\lambda_1)=2>0$，故系统**不稳定**。"
-            },
-            {
-              "id": "ss_ch07_ex07",
-              "source_type": "slide_example",
-              "source_label": "Class46 p25-p32 & p39-p42 [例] 离散系统状态方程迭代求解与 z 域闭式求解",
-              "relevance": "suspected_exam",
-              "linked_kp_ids": [
-                "ss_ch07_kp06",
-                "ss_ch07_kp07"
-              ],
-              "question_md": "已知某离散时间系统的状态方程和输出方程为：\n$$\\begin{bmatrix}q_1[k+1]\\\\q_2[k+1]\\end{bmatrix}=\\begin{bmatrix}0&1\\\\-\\frac{1}{6}&\\frac{5}{6}\\end{bmatrix}\\begin{bmatrix}q_1[k]\\\\q_2[k]\\end{bmatrix}+\\begin{bmatrix}0\\\\1\\end{bmatrix}x[k],\\qquad \\begin{bmatrix}y_1[k]\\\\y_2[k]\\end{bmatrix}=\\begin{bmatrix}-1&5\\\\2&0\\end{bmatrix}\\begin{bmatrix}q_1[k]\\\\q_2[k]\\end{bmatrix}$$\n初始状态 $\\boldsymbol{q}[0]=\\begin{bmatrix}2\\\\3\\end{bmatrix}$，输入 $x[k]=u[k]$。\n\n求：(1) 用时域迭代法计算 $\\boldsymbol{q}[1],\\boldsymbol{q}[2],\\boldsymbol{q}[3]$ 与 $\\boldsymbol{y}[0],\\boldsymbol{y}[1],\\boldsymbol{y}[2]$；(2) 用 $z$ 变换法求输出完全响应 $\\boldsymbol{y}[k]$（$k\\ge 0$）的解析表达式；(3) 求矩阵 $\\boldsymbol{A}$ 的特征值并判断系统稳定性。",
-              "hint_md": "注意 $\\det(z\\boldsymbol{I}-\\boldsymbol{A})=z^2-\\frac{5}{6}z+\\frac{1}{6}=(z-\\frac{1}{2})(z-\\frac{1}{3})$。算完解析解后把 $k=0,1,2$ 代回，与第(1)问迭代结果逐项对比验算！",
-              "solution_md": "**(1) 时域逐拍迭代**（$\\boldsymbol{D}=\\boldsymbol{0}$，$x[k]=1$ 当 $k\\ge 0$）：\n- $k=0$：$\\boldsymbol{y}[0]=\\boldsymbol{C}\\boldsymbol{q}[0]=\\begin{bmatrix}-1&5\\\\2&0\\end{bmatrix}\\begin{bmatrix}2\\\\3\\end{bmatrix}=\\begin{bmatrix}13\\\\4\\end{bmatrix}$，$\\boldsymbol{q}[1]=\\boldsymbol{A}\\boldsymbol{q}[0]+\\boldsymbol{B}=\\begin{bmatrix}3\\\\19/6\\end{bmatrix}$；\n- $k=1$：$\\boldsymbol{y}[1]=\\boldsymbol{C}\\boldsymbol{q}[1]=\\begin{bmatrix}77/6\\\\6\\end{bmatrix}$，$\\boldsymbol{q}[2]=\\boldsymbol{A}\\boldsymbol{q}[1]+\\boldsymbol{B}=\\begin{bmatrix}19/6\\\\113/36\\end{bmatrix}$；\n- $k=2$：$\\boldsymbol{y}[2]=\\boldsymbol{C}\\boldsymbol{q}[2]=\\begin{bmatrix}451/36\\\\19/3\\end{bmatrix}$，$\\boldsymbol{q}[3]=\\boldsymbol{A}\\boldsymbol{q}[2]+\\boldsymbol{B}=\\begin{bmatrix}113/36\\\\667/216\\end{bmatrix}$。\n\n**(2) $z$ 变换法求解析解**：\n先求状态转移矩阵的 $z$ 域形式：\n$$(z\\boldsymbol{I}-\\boldsymbol{A})^{-1}=\\begin{bmatrix}z&-1\\\\1/6&z-5/6\\end{bmatrix}^{-1}=\\frac{1}{(z-\\tfrac{1}{2})(z-\\tfrac{1}{3})}\\begin{bmatrix}z-5/6&1\\\\-1/6&z\\end{bmatrix}$$\n- **零输入响应** $\\boldsymbol{Y}_{zi}(z)=\\boldsymbol{C}(z\\boldsymbol{I}-\\boldsymbol{A})^{-1}z\\boldsymbol{q}[0]$：\n  $$\\boldsymbol{Y}_{zi}(z)=\\begin{bmatrix}\\dfrac{21}{1-\\frac{1}{2}z^{-1}}-\\dfrac{8}{1-\\frac{1}{3}z^{-1}}\\\\[10pt]\\dfrac{28}{1-\\frac{1}{2}z^{-1}}-\\dfrac{24}{1-\\frac{1}{3}z^{-1}}\\end{bmatrix}\\implies \\boldsymbol{y}_{zi}[k]=\\begin{bmatrix}21\\left(\\dfrac{1}{2}\\right)^k-8\\left(\\dfrac{1}{3}\\right)^k\\\\[8pt]28\\left(\\dfrac{1}{2}\\right)^k-24\\left(\\dfrac{1}{3}\\right)^k\\end{bmatrix}\\ (k\\ge 0)$$\n- **零状态响应** $\\boldsymbol{Y}_{zs}(z)=\\boldsymbol{C}(z\\boldsymbol{I}-\\boldsymbol{A})^{-1}\\boldsymbol{B}X(z)$，其中 $X(z)=\\dfrac{1}{1-z^{-1}}$：\n  $$\\boldsymbol{Y}_{zs}(z)=\\begin{bmatrix}\\dfrac{12}{1-z^{-1}}-\\dfrac{18}{1-\\frac{1}{2}z^{-1}}+\\dfrac{6}{1-\\frac{1}{3}z^{-1}}\\\\[10pt]\\dfrac{6}{1-z^{-1}}-\\dfrac{24}{1-\\frac{1}{2}z^{-1}}+\\dfrac{18}{1-\\frac{1}{3}z^{-1}}\\end{bmatrix}\\implies \\boldsymbol{y}_{zs}[k]=\\begin{bmatrix}12-18\\left(\\dfrac{1}{2}\\right)^k+6\\left(\\dfrac{1}{3}\\right)^k\\\\[8pt]6-24\\left(\\dfrac{1}{2}\\right)^k+18\\left(\\dfrac{1}{3}\\right)^k\\end{bmatrix}\\ (k\\ge 0)$$\n- **完全响应** $\\boldsymbol{y}[k]=\\boldsymbol{y}_{zi}[k]+\\boldsymbol{y}_{zs}[k]$：\n  $$\\boldsymbol{y}[k]=\\begin{bmatrix}12+3\\left(\\dfrac{1}{2}\\right)^k-2\\left(\\dfrac{1}{3}\\right)^k\\\\[8pt]6+4\\left(\\dfrac{1}{2}\\right)^k-6\\left(\\dfrac{1}{3}\\right)^k\\end{bmatrix}\\quad (k\\ge 0)$$\n  *(验算：$k=0$ 得 $[13, 4]^T$；$k=1$ 得 $[77/6, 6]^T$；$k=2$ 得 $[451/36, 19/3]^T$，与迭代法完全吻合！)*\n\n**(3) 特征值与稳定性**：特征方程 $\\det(z\\boldsymbol{I}-\\boldsymbol{A})=(z-\\frac{1}{2})(z-\\frac{1}{3})=0$，特征值 $\\lambda_1=\\frac{1}{2},\\ \\lambda_2=\\frac{1}{3}$，均满足 $|\\lambda_i|<1$（位于单位圆内），故系统**渐近稳定**。"
-            }
-          ],
-          "excluded_audit": [
-            {
-              "file": "Class46：连续-离散时间系统状态方程和输出方程的求解.pdf",
-              "pages": "19-22",
-              "reason": "课程排除规则（exclude_matlab）：4.3 连续时间系统状态方程和输出方程的Matlab求解（ss、lsim 与仿真绘图）",
-              "note": "经 manifest 与联系表视觉核验，4 页均为纯 MATLAB 代码与仿真结果截图。"
-            },
-            {
-              "file": "Class46：连续-离散时间系统状态方程和输出方程的求解.pdf",
-              "pages": "43-45",
-              "reason": "课程排除规则（exclude_matlab）：5.3 离散时间系统状态方程和输出方程的Matlab求解（ss、dlsim 与仿真绘图）",
-              "note": "经 manifest 与联系表视觉核验，3 页均为纯 MATLAB 代码与仿真结果截图。"
-            },
-            {
-              "file": "Class46：连续-离散时间系统状态方程和输出方程的求解.pdf",
-              "pages": "4, 24",
-              "reason": "课程排除规则（exclude_matlab）：提纲过渡页含「状态方程和输出方程的Matlab求解」条目",
-              "note": "均为章节目录页，不含正文知识点或例题，排除后不影响考点完整性。"
-            }
-          ],
-          "pdf_url": "pdfs/signals-and-systems-ch07.pdf"
         }
       }
     },
