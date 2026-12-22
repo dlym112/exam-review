@@ -87,16 +87,16 @@
       <div class="modal-body">
         <div class="mode-tabs" id="geminiModeTabs" role="tablist">
           <button type="button" class="mode-tab active" data-mode="screenshot" role="tab">📸 配图速问</button>
-          <button type="button" class="mode-tab" data-mode="gem" role="tab">💎 Gem 固定指令</button>
+          <button type="button" class="mode-tab" data-mode="gem" role="tab">📌 课程开场设定</button>
           <button type="button" class="mode-tab hidden" data-mode="text" role="tab">📝 带文字提问</button>
         </div>
 
         <div id="geminiGemGuide" class="gem-guide hidden">
-          <div class="gem-guide-title">💎 建一次课程专属 Gem，以后在平板上直接丢截图就能问</div>
+          <div class="gem-guide-title">📌 用「置顶对话」替代 Gem：发一次开场设定，以后直接丢截图就能问</div>
           <ol class="gem-guide-steps">
-            <li>打开 Gemini → 左侧「探索 Gem」→「新建 Gem」，命名如「信号与系统助教」。</li>
-            <li>点击下方「一键复制 Gem 指令」，粘贴到「指令」栏并保存。</li>
-            <li>以后直接把 PDF 截图发给它：<strong>不打字</strong>会自动识别讲解/批改；或只发单字 <code>讲</code> / <code>改</code> / <code>推</code> / <code>题</code> 触发专项模式。</li>
+            <li>在 Gemini 新建一个空白对话，点下方「一键复制开场设定」作为第一条消息发出去。</li>
+            <li>把这个对话重命名或置顶（如「信号与系统助教」），专用于这门课。</li>
+            <li>以后直接把 PDF 截图发进这个对话：<strong>不打字</strong>会自动识别讲解/批改；或只发单字 <code>讲</code> / <code>改</code> / <code>推</code> / <code>题</code> 触发专项模式（对话很长时新开一个重发一次即可）。</li>
           </ol>
         </div>
 
@@ -131,6 +131,6 @@
 
   <script src="./vendor/katex/katex.min.js"></script>
 <script src="./vendor/katex/auto-render.min.js"></script>
-  <script src="./app.js?v=4a0666ec"></script>
+  <script src="./app.js?v=9db4d317"></script>
 </body>
 </html>

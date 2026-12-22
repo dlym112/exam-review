@@ -320,7 +320,9 @@ ${profileBlock}
 
 【回答格式与硬性约束】
 - 数学公式使用标准 LaTeX 格式，排版清晰、适合平板竖屏/分屏阅读，避免冗长客套。
-- 严格遵守【课程档案】中的考情题型与排除范围约束，不要引入不考内容。`;
+- 严格遵守【课程档案】中的考情题型与排除范围约束，不要引入不考内容。
+
+请记住以上全部规则，现在先简短回复：「《${course.name}》助教已就绪，请直接发 PDF 截图（不打字自动识别，或附单字：讲/改/推/题）」，等我发送截图后再开始讲解。`;
   }
 
   function buildTextPrompt(ctx, tpl, customText) {
@@ -366,11 +368,11 @@ ${profileBlock}
     const copyBtn = $("#btnCopyPrompt");
 
     if (mode === "gem") {
-      titleEl.textContent = `Gem 固定指令：${courseName}`;
-      subEl.textContent = "在 Gemini 建一次课程专属 Gem，以后平板上直接丢 PDF 截图就能问";
-      labelEl.textContent = "粘贴到 Gemini「新建 Gem → 指令」栏";
+      titleEl.textContent = `课程开场设定：${courseName}`;
+      subEl.textContent = "在 Gemini 新建对话发一次并置顶，以后平板上直接丢 PDF 截图就能问";
+      labelEl.textContent = "作为新对话的第一条消息发给 Gemini";
       taEl.rows = 12;
-      copyBtn.textContent = "一键复制 Gem 指令";
+      copyBtn.textContent = "一键复制开场设定";
     } else if (mode === "screenshot") {
       titleEl.textContent = hasItem ? `截图问 Gemini：${state.geminiCtx.title}` : `截图问 Gemini：${courseName}`;
       subEl.textContent = "纯看图精简版（不含文件路径或大段摘抄），复制后配合 PDF 截图一起发";
@@ -1027,7 +1029,7 @@ ${profileBlock}
         return;
       }
       const mode = state.geminiCtx?.mode;
-      if (mode === "gem") toast("已复制 Gem 指令！打开 Gemini → 探索 Gem → 新建 Gem 粘贴即可");
+      if (mode === "gem") toast("已复制开场设定！在 Gemini 新建对话作为第一条发送并置顶即可");
       else if (mode === "screenshot") toast("已复制配图 Prompt！切到 Gemini 粘贴并附上 PDF 截图即可");
       else toast("已复制！切到 Gemini 网页端直接粘贴即可");
     });
