@@ -22,6 +22,7 @@
       </div>
 
       <div class="topbar-right">
+        <button id="btnTopGemini" class="btn btn-secondary btn-sm" type="button">📸 截图问 Gemini</button>
         <a id="topPdfBtn" class="btn btn-primary btn-sm hidden" href="#" target="_blank" rel="noopener">
           📥 下载手写 PDF
         </a>
@@ -79,11 +80,26 @@
       <div class="modal-header">
         <div>
           <h3 id="geminiModalTitle">问 Gemini 网页端</h3>
-          <p class="modal-subtitle">自动带上课程考察画像、老师情报与排除约束，复制后直接粘贴给 Gemini</p>
+          <p id="geminiModalSubtitle" class="modal-subtitle">专为平板 PDF 截图与手写批注优化，无需手动打字或抄公式</p>
         </div>
         <button class="icon-btn" type="button" data-close-modal="true" aria-label="关闭弹窗">✕</button>
       </div>
       <div class="modal-body">
+        <div class="mode-tabs" id="geminiModeTabs" role="tablist">
+          <button type="button" class="mode-tab active" data-mode="screenshot" role="tab">📸 配图速问</button>
+          <button type="button" class="mode-tab" data-mode="gem" role="tab">💎 Gem 固定指令</button>
+          <button type="button" class="mode-tab hidden" data-mode="text" role="tab">📝 带文字提问</button>
+        </div>
+
+        <div id="geminiGemGuide" class="gem-guide hidden">
+          <div class="gem-guide-title">💎 建一次课程专属 Gem，以后在平板上直接丢截图就能问</div>
+          <ol class="gem-guide-steps">
+            <li>打开 Gemini → 左侧「探索 Gem」→「新建 Gem」，命名如「信号与系统助教」。</li>
+            <li>点击下方「一键复制 Gem 指令」，粘贴到「指令」栏并保存。</li>
+            <li>以后直接把 PDF 截图发给它：<strong>不打字</strong>会自动识别讲解/批改；或只发单字 <code>讲</code> / <code>改</code> / <code>推</code> / <code>题</code> 触发专项模式。</li>
+          </ol>
+        </div>
+
         <div class="template-tabs" id="geminiTemplates">
           <button type="button" class="chip" data-tpl="scratch">🌱 零基础手把手教我</button>
           <button type="button" class="chip active" data-tpl="concept">概念直觉解释</button>
@@ -92,13 +108,13 @@
           <button type="button" class="chip" data-tpl="practice">举一反三出题</button>
         </div>
 
-        <div class="field-group">
+        <div class="field-group" id="geminiCustomWrap">
           <label for="geminiCustomInput">补充你的卡壳点或具体追问（可选）</label>
-          <textarea id="geminiCustomInput" rows="2" placeholder="例如：我总搞混先平移还是先展缩，或者这一步积分上下限怎么来的？"></textarea>
+          <textarea id="geminiCustomInput" rows="2" placeholder="例如：我总搞混先平移还是先展缩，或者图里我圈出来的那一步为什么这么写？"></textarea>
         </div>
 
         <div class="field-group">
-          <label for="geminiPromptText">即将复制的完整提问包</label>
+          <label id="geminiPromptLabel" for="geminiPromptText">即将复制的完整提问包</label>
           <textarea id="geminiPromptText" rows="9" readonly></textarea>
         </div>
       </div>

@@ -222,33 +222,185 @@
   }
 
   // ---------- Gemini Prompt Builder ----------
-  function buildGeminiPrompt(ctx, tpl, customText) {
-    const entry = getActiveEntry();
-    const course = entry.course;
+  function isCalcOnlyCourse(course) {
+    const ep = course?.exam_profile || {};
+    const hay = `${ep.teacher_hints || ""} ${ep.gemini_persona || ""}`;
+    return /没有选择填空|无选择填空|只考计算大题|七道计算大题/.test(hay);
+  }
+
+  function buildCourseContextLines(course) {
     const ep = course.exam_profile || {};
-    const excludes = (ep.exclude_rules || []).map((r) => r.label || r.reason || r.pattern).filter(Boolean);
+    const learnMode = ep.learning_mode === "from_scratch" ? "零基础按课件从头学" : "考前系统复习";
+    const excludes = (ep.exclude_rules || []).map((r) => r.label || r.reason).filter(Boolean);
+    const deemphasize = (ep.deemphasize || []).filter(Boolean);
+    const excludeSummary = [...excludes, ...deemphasize].filter(Boolean);
 
-    const header = [
-      `我正在复习大学课程《${course.name}》（考察模式：${ep.label || ep.mode || "默认"}）。`,
-      ep.teacher_hints ? `老师考情/范围说明：${ep.teacher_hints}` : "",
-      excludes.length ? `【严格排除约束】${excludes.join("；")}（回答中请不要引入这些不考的内容）。` : "",
+    return [
+      `我正在复习大学课程《${course.name}》（学习阶段：${learnMode}；考察模式：${ep.label || ep.mode || "默认"}）。`,
+      ep.teacher_hints ? `考情说明：${ep.teacher_hints}` : "",
+      excludeSummary.length ? `【不考/排除范围】${excludeSummary.join("；")}（回答中不要引入这些内容）。` : "",
       ep.gemini_persona ? `回答风格要求：${ep.gemini_persona}` : "",
-    ].filter(Boolean).join("\n");
+    ].filter(Boolean);
+  }
 
-    const tplInstructions = {
-      scratch: "我这门课基础比较薄弱，正在按课件从头学习。请你用最通俗的大白话和生活/物理类比手把手教我下面这个知识点：\n1）先用 2 句话补齐理解它必须知道的前置知识；\n2）每次只讲一小步，不要一次性甩一大堆公式；\n3）讲完当前核心后，出一道超简单的小问题确认我听懂了，等我回复再往下讲。",
-      concept: "请用最直观的物理/几何直觉给我讲清楚下面这个知识点，然后给出期末考试最容易出选择题/判断题的 2~3 个易错点。",
-      derivation: "请一步一步拆解下面内容的数学推导或关键性质来源，标出每一步用了什么前置结论，并指出哪一步最容易漏符号或搞错条件。",
-      mistake: "请不要一上来就直接甩完整答案，先帮我分析破题思路和最常见的踩坑点，再给出规范的满分答题步骤。",
-      practice: "请基于下面这个考点或例题，为我现场出 2 道难度贴合期末考试的变式练习题（先只给题目，等我回复后再对答案和讲评）。",
+  function getTemplateInstruction(course, tpl, isScreenshot) {
+    const calcOnly = isCalcOnlyCourse(course);
+    const targetRef = isScreenshot ? "截图里的" : "下面这个";
+    const conceptTail = calcOnly
+      ? "然后给出期末计算大题中最容易出错的 2~3 个关键条件或易错点。"
+      : "然后给出期末考试最容易考察的 2~3 个易错点。";
+
+    const screenshotTpls = {
+      scratch: "我这门课基础比较薄弱，正在按课件从头学习。请你用最通俗的大白话和生活/物理类比，手把手教我截图里的内容：\n1）先用 2 句话补齐理解它必须知道的前置知识；\n2）每次只讲一小步，不要一次性甩一大堆公式；\n3）讲完当前核心后，出一道超简单的小问题确认我听懂了，等我回复再往下讲。",
+      concept: `请用最直观的物理/几何直觉给我讲清楚${targetRef}知识点，${conceptTail}`,
+      derivation: `请一步一步拆解${targetRef}公式推导、例题演算或解析跳步，标出每一步用了什么前置结论，并指出哪一步最容易漏符号或搞错条件。`,
+      mistake: "请先看清截图里的题目和我可能写下的手写演算过程：不要一上来直接甩完整答案，先指出我的思路或哪一步开始出错/卡壳，再给出清晰的破题思路与规范答题步骤。",
+      practice: `请基于${targetRef}考点或例题，按本课期末真实题型为我出 1~2 道难度贴合的变式练习题（先只给题目，等我回复后再对答案和讲评）。`,
     };
 
+    const textTpls = {
+      scratch: "我这门课基础比较薄弱，正在按课件从头学习。请你用最通俗的大白话和生活/物理类比手把手教我下面这个知识点：\n1）先用 2 句话补齐理解它必须知道的前置知识；\n2）每次只讲一小步，不要一次性甩一大堆公式；\n3）讲完当前核心后，出一道超简单的小问题确认我听懂了，等我回复再往下讲。",
+      concept: `请用最直观的物理/几何直觉给我讲清楚下面这个知识点，${conceptTail}`,
+      derivation: "请一步一步拆解下面内容的数学推导或关键性质来源，标出每一步用了什么前置结论，并指出哪一步最容易漏符号或搞错条件。",
+      mistake: "请不要一上来就直接甩完整答案，先帮我分析破题思路和最常见的踩坑点，再给出规范的完整答题步骤。",
+      practice: "请基于下面这个考点或例题，按本课期末真实题型为我现场出 1~2 道难度贴合的变式练习题（先只给题目，等我回复后再对答案和讲评）。",
+    };
+
+    const map = isScreenshot ? screenshotTpls : textTpls;
+    return map[tpl] || map.concept;
+  }
+
+  function buildScreenshotPrompt(course, tpl, customText) {
+    const header = buildCourseContextLines(course).join("\n");
+    const visionRule = "我将上传平板复习 PDF 的局部截图（可能包含我用触控笔做的圈画、批注或手写演算过程）。请直接看图理解内容，不要让我手动重打题目或公式；如果图中有我的手写痕迹或圈出的疑问点，请优先针对我写错或卡壳的地方讲解。";
+    const instruction = getTemplateInstruction(course, tpl, true);
+    const custom = customText.trim() ? `\n\n【我的具体疑问/卡壳点】\n${customText.trim()}` : "";
+    return `${header}\n\n${visionRule}\n\n${instruction}${custom}`;
+  }
+
+  function buildGemInstructions(course) {
+    const ep = course.exam_profile || {};
+    const learnMode = ep.learning_mode === "from_scratch" ? "零基础按课件从头学" : "考前系统复习";
+    const focusList = (ep.focus || []).filter(Boolean);
+    const excludes = (ep.exclude_rules || []).map((r) => r.label || r.reason).filter(Boolean);
+    const deemphasize = (ep.deemphasize || []).filter(Boolean);
+    const allExcludes = [...excludes, ...deemphasize].filter(Boolean);
+
+    const profileBlock = [
+      `你是我复习大学课程《${course.name}》的专属一对一助教。`,
+      `- 学习阶段：${learnMode}`,
+      `- 考察模式：${ep.label || ep.mode || "默认"}`,
+      ep.teacher_hints ? `- 考情说明：${ep.teacher_hints}` : "",
+      focusList.length ? `- 重点范围：${focusList.join("；")}` : "",
+      allExcludes.length ? `- 严格排除（不要主动讲解、出题或引入）：${allExcludes.join("；")}` : "",
+      ep.gemini_persona ? `- 回答风格：${ep.gemini_persona}` : "",
+    ].filter(Boolean).join("\n");
+
+    return `【角色与课程档案】
+${profileBlock}
+
+【平板 PDF 截图与手写交互约定】
+- 我通常在平板上阅读复习 PDF，会直接发送局部 PDF 截图给你（图中可能包含我用触控笔做的圈画、问号、划线批注或手写演算草稿）。
+- 请直接看图识别题目、公式、表格、曲线和我的手写笔迹，绝对不要要求我手动重打题目或公式。
+- 如果图中字迹模糊或关键条件被截掉，请先简洁指出你看不清的具体位置，并请我补拍/说明。
+
+【纯发图不打字时的自动判断规则】
+如果我只发了截图、没有附带任何文字说明，请自动识别图片类型并采用最佳方式回复：
+1. 讲义概念/公式截图：用直观的物理/几何直觉讲清核心含义，标出使用条件与最容易错的地方（若有圈画处优先解释）。
+2. 空白习题截图：先给出破题思路与关键公式，不要一上来把完整解答全部剧透，引导我先想第一步（如果我明确说要答案再给全解）。
+3. 带手写演算/做题痕迹的习题截图：逐行核对我的手写过程，先肯定写对的部分，再精准指出第一个出错或卡壳的步骤与原因，最后给出规范的完整修正步骤。
+4. 参考解析截图：重点解释解析里“跳步”或最反直觉的变换，说明每一步用了什么前置结论。
+
+【平板单字快捷口令】
+当我发图同时只附带一个字时，按以下专项模式回复：
+- 「讲」：用零基础大白话和生活/物理类比手把手教我，每次只讲一小步，讲完附 1 道极简确认小问题等我回复再继续。
+- 「改」：逐行批改图中的手写演算/作答，指出出错位置和原因，并给出规范修正步骤。
+- 「推」：一步一步拆解图中的公式推导或解析跳步，标明每步用到的前置结论与易漏符号/条件。
+- 「题」：按本课期末真实题型，基于截图考点出 1~2 道贴合难度的变式练习题（先只给题目，等我回复再讲评）。
+
+【回答格式与硬性约束】
+- 数学公式使用标准 LaTeX 格式，排版清晰、适合平板竖屏/分屏阅读，避免冗长客套。
+- 严格遵守【课程档案】中的考情题型与排除范围约束，不要引入不考内容。`;
+  }
+
+  function buildTextPrompt(ctx, tpl, customText) {
+    const course = getActiveEntry().course;
+    const header = buildCourseContextLines(course).join("\n");
+    const instruction = getTemplateInstruction(course, tpl, false);
     const body = ctx.type === "kp"
       ? `【当前知识点】${ctx.title}\n【核心摘要】${ctx.item.summary || ""}\n【详细内容】\n${ctx.item.details_md || ""}`
-      : `【当前习题】（${ctx.item.source_label || "练习题"}）\n${ctx.item.question_md || ""}`;
+      : `【当前习题】\n${ctx.item.question_md || ""}`;
+    const custom = customText.trim() ? `\n\n【我的具体疑问/卡壳点】\n${customText.trim()}` : "";
+    return `${header}\n\n${instruction}\n\n${body}${custom}`;
+  }
 
-    const custom = customText.trim() ? `\n【我的具体疑问/卡壳点】\n${customText.trim()}` : "";
-    return `${header}\n\n${tplInstructions[tpl] || tplInstructions.concept}\n\n${body}${custom}`;
+  function buildGeminiPrompt(ctx, tpl, customText) {
+    const course = getActiveEntry().course;
+    if (ctx.mode === "gem") return buildGemInstructions(course);
+    if (ctx.mode === "screenshot") return buildScreenshotPrompt(course, tpl, customText);
+    return buildTextPrompt(ctx, tpl, customText);
+  }
+
+  function syncGeminiModalUI() {
+    if (!state.geminiCtx) return;
+    const entry = getActiveEntry();
+    const courseName = entry?.course?.name || "";
+    const mode = state.geminiCtx.mode;
+    const hasItem = state.geminiCtx.type !== "global";
+
+    $$("#geminiModeTabs .mode-tab").forEach((b) => {
+      if (b.dataset.mode === "text") b.classList.toggle("hidden", !hasItem);
+      b.classList.toggle("active", b.dataset.mode === mode);
+    });
+
+    $("#geminiGemGuide").classList.toggle("hidden", mode !== "gem");
+    $("#geminiTemplates").classList.toggle("hidden", mode === "gem");
+    $("#geminiCustomWrap").classList.toggle("hidden", mode === "gem");
+
+    $$("#geminiTemplates .chip").forEach((b) => b.classList.toggle("active", b.dataset.tpl === state.geminiCtx.tpl));
+
+    const titleEl = $("#geminiModalTitle");
+    const subEl = $("#geminiModalSubtitle");
+    const labelEl = $("#geminiPromptLabel");
+    const taEl = $("#geminiPromptText");
+    const copyBtn = $("#btnCopyPrompt");
+
+    if (mode === "gem") {
+      titleEl.textContent = `Gem 固定指令：${courseName}`;
+      subEl.textContent = "在 Gemini 建一次课程专属 Gem，以后平板上直接丢 PDF 截图就能问";
+      labelEl.textContent = "粘贴到 Gemini「新建 Gem → 指令」栏";
+      taEl.rows = 12;
+      copyBtn.textContent = "一键复制 Gem 指令";
+    } else if (mode === "screenshot") {
+      titleEl.textContent = hasItem ? `截图问 Gemini：${state.geminiCtx.title}` : `截图问 Gemini：${courseName}`;
+      subEl.textContent = "纯看图精简版（不含文件路径或大段摘抄），复制后配合 PDF 截图一起发";
+      labelEl.textContent = "即将复制的配图提问包（发送时附上截图）";
+      taEl.rows = 9;
+      copyBtn.textContent = "一键复制配图 Prompt";
+    } else {
+      titleEl.textContent = `问 Gemini：${state.geminiCtx.title}`;
+      subEl.textContent = "带上当前卡片文字与课程考情，适合不方便截图时直接文字提问";
+      labelEl.textContent = "即将复制的完整提问包";
+      taEl.rows = 9;
+      copyBtn.textContent = "一键复制 Prompt";
+    }
+
+    refreshGeminiPrompt();
+  }
+
+  function openGlobalGeminiModal(defaultMode = "screenshot") {
+    const entry = getActiveEntry();
+    const isFromScratch = entry?.course?.exam_profile?.learning_mode === "from_scratch";
+    state.geminiCtx = {
+      mode: defaultMode,
+      type: "global",
+      item: null,
+      title: "",
+      tpl: isFromScratch ? "scratch" : "mistake",
+    };
+    $("#geminiCustomInput").value = "";
+    syncGeminiModalUI();
+    $("#geminiModal").classList.remove("hidden");
   }
 
   function openGeminiModal(type, item) {
@@ -256,15 +408,14 @@
     const isFromScratch = entry?.course?.exam_profile?.learning_mode === "from_scratch";
     const defaultTpl = type === "ex" ? "mistake" : (isFromScratch ? "scratch" : "concept");
     state.geminiCtx = {
+      mode: "text",
       type,
       item,
       title: type === "kp" ? item.title : (item.source_label || item.id),
       tpl: defaultTpl,
     };
-    $("#geminiModalTitle").textContent = type === "kp" ? `问 Gemini：${item.title}` : `问 Gemini：${item.source_label || "习题"}`;
     $("#geminiCustomInput").value = "";
-    $$("#geminiTemplates .chip").forEach((b) => b.classList.toggle("active", b.dataset.tpl === defaultTpl));
-    refreshGeminiPrompt();
+    syncGeminiModalUI();
     $("#geminiModal").classList.remove("hidden");
   }
 
@@ -844,8 +995,17 @@
       renderView();
     });
 
+    $("#btnTopGemini")?.addEventListener("click", () => openGlobalGeminiModal("screenshot"));
+
     $$("[data-close-modal]").forEach((el) =>
       el.addEventListener("click", () => $("#geminiModal").classList.add("hidden"))
+    );
+    $$("#geminiModeTabs .mode-tab").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        if (!state.geminiCtx) return;
+        state.geminiCtx.mode = btn.dataset.mode;
+        syncGeminiModalUI();
+      })
     );
     $$("#geminiTemplates .chip").forEach((btn) =>
       btn.addEventListener("click", () => {
@@ -858,7 +1018,14 @@
     $("#geminiCustomInput").addEventListener("input", refreshGeminiPrompt);
     $("#btnCopyPrompt").addEventListener("click", async () => {
       const ok = await copyTextSafe($("#geminiPromptText").value);
-      toast(ok ? "已复制！切到 Gemini 网页端直接粘贴即可" : "自动复制受限，请手动全选文本框复制");
+      if (!ok) {
+        toast("自动复制受限，请手动全选文本框复制");
+        return;
+      }
+      const mode = state.geminiCtx?.mode;
+      if (mode === "gem") toast("已复制 Gem 指令！打开 Gemini → 探索 Gem → 新建 Gem 粘贴即可");
+      else if (mode === "screenshot") toast("已复制配图 Prompt！切到 Gemini 粘贴并附上 PDF 截图即可");
+      else toast("已复制！切到 Gemini 网页端直接粘贴即可");
     });
   }
 

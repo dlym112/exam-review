@@ -607,6 +607,52 @@ details.fold-box > summary:hover { background: var(--surface-3); color: var(--te
 .modal-header h3 { margin: 0; font-size: 18px; }
 .modal-subtitle { margin: 2px 0 0; font-size: 12.5px; color: var(--text-soft); }
 .modal-body { padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+.mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.mode-tab {
+  flex: 1 1 auto;
+  min-height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mode-tab:hover { color: var(--text); background: var(--surface-3); }
+.mode-tab.active { background: var(--primary); color: #fff; }
+[data-theme="dark"] .mode-tab.active { color: #0b1120; }
+
+.gem-guide {
+  background: var(--primary-soft);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text);
+}
+.gem-guide-title { font-weight: 700; margin-bottom: 4px; color: var(--primary); }
+.gem-guide-steps { margin: 0; padding-left: 18px; }
+.gem-guide-steps li { margin: 2px 0; }
+.gem-guide code {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  font-size: 12px;
+  font-weight: 700;
+}
 .template-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 .field-group { display: flex; flex-direction: column; gap: 5px; }
 .field-group label { font-size: 13px; font-weight: 600; color: var(--text-muted); }
@@ -676,6 +722,7 @@ details.fold-box > summary:hover { background: var(--surface-3); color: var(--te
   .main-content { padding: 14px 12px 60px; }
   .brand-title { display: none; }
   .course-select { max-width: 145px; font-size: 13px; }
+  .topbar-right .btn { padding: 0 9px; font-size: 12.5px; white-space: nowrap; }
 }
 
 @media print {
