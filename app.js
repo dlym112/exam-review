@@ -22,6 +22,8 @@
       exKpId: "ALL",
     },
     geminiCtx: null,
+    navStack: [],
+    scrollMemory: {},
   };
 
   // ---------- Helpers ----------
@@ -853,9 +855,108 @@ ${profileBlock}
     else if (state.activeView === "exercises") html = renderExercisesView(entry, chapters);
     else if (state.activeView === "cheatsheet") html = renderCheatSheetView(entry, chapters);
 
-    container.innerHTML = html;
+    container.innerHTML = renderJumpBackBar() + html;
     applyMath(container);
     bindViewEvents(entry);
+  }
+
+  function scrollKey(courseId = state.activeCourseId, chapterId = state.activeChapterId, view = state.activeView) {
+    return `${courseId || ""}::${chapterId || ""}::${view || ""}`;
+  }
+
+  function saveCurrentScroll() {
+    state.scrollMemory[scrollKey()] = window.scrollY || window.pageYOffset || 0;
+  }
+
+  function truncateLabel(text, max = 26) {
+    const s = String(text || "").trim();
+    return s.length > max ? `${s.slice(0, max)}…` : s;
+  }
+
+  function highlightCard(el) {
+    if (!el) return;
+    el.classList.remove("card-jump-highlight");
+    void el.offsetWidth;
+    el.classList.add("card-jump-highlight");
+    clearTimeout(el._jumpHighlightTimer);
+    el._jumpHighlightTimer = setTimeout(() => el.classList.remove("card-jump-highlight"), 1900);
+  }
+
+  function scrollToAnchorOrY(anchorId, fallbackY = 0) {
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        if (anchorId) {
+          const el = document.getElementById(anchorId);
+          if (el) {
+            const inner = el.querySelector(":scope > details.fold-box");
+            if (inner) inner.open = true;
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+            highlightCard(el);
+            return;
+          }
+        }
+        window.scrollTo({ top: fallbackY || 0, behavior: "instant" });
+      }, 60);
+    });
+  }
+
+  function pushJumpSnapshot({ anchorId, label }) {
+    saveCurrentScroll();
+    const snap = {
+      courseId: state.activeCourseId,
+      chapterId: state.activeChapterId,
+      view: state.activeView,
+      filters: { ...state.filters },
+      scrollY: window.scrollY || window.pageYOffset || 0,
+      anchorId: anchorId || null,
+      label: label || "原位置",
+      hasHistoryEntry: false,
+    };
+    state.navStack.push(snap);
+    try {
+      window.history.pushState({ reviewNavDepth: state.navStack.length }, "");
+      snap.hasHistoryEntry = true;
+    } catch (_e) {}
+  }
+
+  function restoreTopJumpSnapshot() {
+    const snap = state.navStack.pop();
+    if (!snap) return;
+    state.activeCourseId = snap.courseId;
+    state.activeChapterId = snap.chapterId;
+    state.activeView = snap.view;
+    state.filters = { ...snap.filters };
+    renderView();
+    scrollToAnchorOrY(snap.anchorId, snap.scrollY);
+  }
+
+  function triggerReturnBack() {
+    if (!state.navStack.length) return;
+    const top = state.navStack[state.navStack.length - 1];
+    if (
+      top.hasHistoryEntry &&
+      window.history.state &&
+      window.history.state.reviewNavDepth === state.navStack.length
+    ) {
+      window.history.back();
+    } else {
+      restoreTopJumpSnapshot();
+    }
+  }
+
+  function renderJumpBackBar() {
+    if (!state.navStack.length) return "";
+    const top = state.navStack[state.navStack.length - 1];
+    const depthText = state.navStack.length > 1 ? `<span class="jump-back-meta">第 ${state.navStack.length} 层跳转</span>` : "";
+    return `
+      <div class="jump-back-bar" role="region" aria-label="返回原位置">
+        <button type="button" class="btn btn-primary btn-sm jump-back-btn" id="btnJumpBack">← 返回${escapeHtml(top.label)}</button>
+        <div class="jump-back-right">
+          ${depthText}
+          <button type="button" class="icon-btn jump-back-dismiss" id="btnDismissJumpBack" title="关闭返回条" aria-label="关闭返回条">✕</button>
+        </div>
+      </div>
+    `;
   }
 
   function findItemById(entry, type, id) {
@@ -867,20 +968,14 @@ ${profileBlock}
     return null;
   }
 
-  function jumpToKp(kpId) {
+  function jumpToKp(kpId, originMeta) {
+    if (originMeta) pushJumpSnapshot(originMeta);
     state.activeView = "notes";
     state.filters.tier = "ALL";
     state.filters.onlyStarredKp = false;
     state.filters.search = "";
     renderView();
-    setTimeout(() => {
-      const el = document.getElementById(`card-${kpId}`);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-        const inner = el.querySelector(":scope > details.fold-box");
-        if (inner) inner.open = true;
-      }
-    }, 60);
+    scrollToAnchorOrY(`card-${kpId}`, 0);
   }
 
   function bindViewEvents(entry) {
@@ -948,19 +1043,48 @@ ${profileBlock}
       })
     );
 
+    $("#btnJumpBack")?.addEventListener("click", triggerReturnBack);
+    $("#btnDismissJumpBack")?.addEventListener("click", () => {
+      state.navStack = [];
+      renderView();
+    });
+
     $$("[data-jump-kp]", container).forEach((btn) =>
-      btn.addEventListener("click", () => jumpToKp(btn.dataset.jumpKp))
+      btn.addEventListener("click", () => {
+        let originMeta = null;
+        if (state.activeView === "exercises") {
+          const card = btn.closest(".card");
+          const title = card?.querySelector(".card-title")?.textContent?.trim() || "习题";
+          originMeta = { anchorId: card?.id || null, label: `原习题：${truncateLabel(title)}` };
+        } else if (state.activeView === "cheatsheet") {
+          originMeta = { anchorId: null, label: "考前速查" };
+        }
+        jumpToKp(btn.dataset.jumpKp, originMeta);
+      })
     );
     $$("[data-jump-kp-ex]", container).forEach((btn) =>
       btn.addEventListener("click", () => {
-        state.filters.exKpId = btn.dataset.jumpKpEx;
+        const kpId = btn.dataset.jumpKpEx;
+        const kp = findItemById(entry, "kp", kpId);
+        pushJumpSnapshot({
+          anchorId: `card-${kpId}`,
+          label: `原讲义：${truncateLabel(kp?.title || "讲义")}`,
+        });
+        state.filters.exKpId = kpId;
         state.activeView = "exercises";
         renderView();
+        window.scrollTo({ top: 0, behavior: "instant" });
       })
     );
   }
 
   function bindGlobalEvents() {
+    window.addEventListener("popstate", () => {
+      if (state.navStack.length > 0) {
+        restoreTopJumpSnapshot();
+      }
+    });
+
     $("#btnToggleSidebar").addEventListener("click", () => {
       if (window.innerWidth <= 960) document.body.classList.toggle("sidebar-open");
       else document.body.classList.toggle("sidebar-collapsed");
@@ -977,28 +1101,38 @@ ${profileBlock}
     });
 
     $("#courseSelect").addEventListener("change", (e) => {
+      saveCurrentScroll();
+      state.navStack = [];
       state.activeCourseId = e.target.value;
       state.activeChapterId = "ALL";
       state.filters.exKpId = "ALL";
       const entry = getActiveEntry();
       state.collapseDerivations = entry?.course?.exam_profile?.mode === "conceptual";
       renderView();
+      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
     });
 
     $$("#viewNav .nav-item").forEach((btn) =>
       btn.addEventListener("click", () => {
+        saveCurrentScroll();
+        state.navStack = [];
         state.activeView = btn.dataset.view;
         document.body.classList.remove("sidebar-open");
         renderView();
+        const savedY = state.scrollMemory[scrollKey()] || 0;
+        requestAnimationFrame(() => window.scrollTo({ top: savedY, behavior: "instant" }));
       })
     );
 
     $("#chapterList").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-ch]");
       if (!btn) return;
+      saveCurrentScroll();
+      state.navStack = [];
       state.activeChapterId = btn.dataset.ch;
       document.body.classList.remove("sidebar-open");
       renderView();
+      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
     });
 
     $("#btnTopGemini")?.addEventListener("click", () => openGlobalGeminiModal("screenshot"));
