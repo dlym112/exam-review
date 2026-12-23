@@ -6,6 +6,9 @@
 
   const state = {
     generatedAt: null,
+    publishedLabel: null,
+    publishedFull: null,
+    publishedTag: null,
     courses: [],
     activeCourseId: null,
     activeChapterId: "ALL",
@@ -102,7 +105,8 @@
     if (clean.startsWith("assets/")) {
       const cid = courseId || state.activeCourseId || "";
       const rel = clean.slice("assets/".length);
-      return `./assets/${encodeURIComponent(cid)}/${rel}`;
+      const base = `./assets/${encodeURIComponent(cid)}/${rel}`;
+      return state.publishedTag ? `${base}?v=${encodeURIComponent(state.publishedTag)}` : base;
     }
     return rawSrc;
   }
@@ -575,7 +579,25 @@ ${profileBlock}
 
     $$("#viewNav .nav-item").forEach((b) => b.classList.toggle("active", b.dataset.view === state.activeView));
 
-    if (state.generatedAt) {
+    let verLabel = state.publishedLabel || "";
+    let verFull = state.publishedFull || "";
+    if ((!verLabel || !verFull) && state.generatedAt) {
+      const dt = new Date(state.generatedAt);
+      if (!Number.isNaN(dt.getTime())) {
+        const p2 = (n) => String(n).padStart(2, "0");
+        if (!verLabel) verLabel = `${p2(dt.getMonth() + 1)}-${p2(dt.getDate())} ${p2(dt.getHours())}:${p2(dt.getMinutes())}`;
+        if (!verFull) verFull = dt.toLocaleString("zh-CN");
+      }
+    }
+    const verBadge = $("#versionBadge");
+    if (verBadge && verLabel) {
+      verBadge.textContent = `更新 ${verLabel}`;
+      verBadge.title = `发布版本：${verFull || verLabel}（点击查看详情）`;
+      verBadge.classList.remove("hidden");
+    }
+    if (verFull) {
+      $("#bundleMeta").textContent = `发布版本：${verFull}`;
+    } else if (state.generatedAt) {
       $("#bundleMeta").textContent = `内容更新时间：${new Date(state.generatedAt).toLocaleString("zh-CN")}`;
     }
   }
@@ -1199,6 +1221,10 @@ ${profileBlock}
     });
 
     $("#btnTopGemini")?.addEventListener("click", () => openGlobalGeminiModal("screenshot"));
+    $("#versionBadge")?.addEventListener("click", () => {
+      const ver = state.publishedFull || (state.generatedAt ? new Date(state.generatedAt).toLocaleString("zh-CN") : "");
+      if (ver) toast(`当前已同步版本：${ver}`);
+    });
 
     $$("[data-close-modal]").forEach((el) =>
       el.addEventListener("click", () => $("#geminiModal").classList.add("hidden"))
@@ -1270,6 +1296,9 @@ ${profileBlock}
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       state.generatedAt = data.generated_at;
+      state.publishedLabel = data.published_label || null;
+      state.publishedFull = data.published_full || null;
+      state.publishedTag = data.published_tag || null;
       state.courses = data.courses || [];
       state.activeCourseId = state.courses[0]?.course?.id || null;
       const entry = getActiveEntry();

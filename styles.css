@@ -117,6 +117,26 @@ html, body {
   font-weight: 600;
 }
 
+.version-badge {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.version-badge:hover {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
 .btn, .icon-btn, .chip, .nav-item, .star-btn {
   font-family: inherit;
   cursor: pointer;
@@ -896,7 +916,12 @@ details.fold-box > summary:hover { background: var(--surface-3); color: var(--te
   .main-content { padding: 14px 12px 60px; }
   .brand-title { display: none; }
   .course-select { max-width: 145px; font-size: 13px; }
+  .version-badge { font-size: 11px; padding: 3px 7px; }
   .topbar-right .btn { padding: 0 9px; font-size: 12.5px; white-space: nowrap; }
+}
+
+@media (max-width: 520px) {
+  .version-badge { display: none; }
 }
 
 @media print {

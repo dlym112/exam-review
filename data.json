@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-23T11:22:54.113Z",
+  "generated_at": "2026-12-23T13:03:42.775Z",
   "courses": [
     {
       "course": {
@@ -12226,5 +12226,9 @@
         }
       }
     }
-  ]
+  ],
+  "published_at": "2026-12-23T13:03:42.798Z",
+  "published_full": "2026-12-23 21:03:42",
+  "published_label": "12-23 21:03",
+  "published_tag": "20261223210342"
 }
