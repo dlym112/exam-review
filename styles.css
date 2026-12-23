@@ -739,6 +739,117 @@ details.fold-box > summary:hover { background: var(--surface-3); color: var(--te
   justify-content: flex-end;
 }
 
+/* Figures & 2x2 circuit grids */
+.md-figure {
+  margin: 10px 0;
+  text-align: center;
+}
+.md-figure img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: 420px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 6px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.md-figure img:hover {
+  box-shadow: var(--shadow-md);
+}
+[data-theme="dark"] .md-figure img {
+  background: #ffffff;
+  border-color: var(--border-strong);
+}
+.md-figure figcaption {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-soft);
+}
+.fig-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+  align-items: start;
+}
+.fig-grid .md-figure { margin: 0; }
+.fig-grid .md-figure img { max-height: 260px; }
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.82);
+}
+.lightbox-content {
+  position: relative;
+  max-width: 96vw;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.lightbox-content img {
+  max-width: 94vw;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-caption {
+  color: #f8fafc;
+  font-size: 13.5px;
+  text-align: center;
+  max-width: 90vw;
+  background: rgba(15, 23, 42, 0.72);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.lightbox-close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 23, 42, 0.9);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox-close:hover { background: #dc2626; }
+
+@media (max-width: 520px) {
+  .fig-grid { gap: 6px; }
+  .fig-grid .md-figure img { max-height: 190px; }
+}
+
 .toast {
   position: fixed;
   bottom: 22px;
@@ -789,7 +900,7 @@ details.fold-box > summary:hover { background: var(--surface-3); color: var(--te
 }
 
 @media print {
-  .topbar, .sidebar, .filter-bar, .card-actions, .profile-actions, .pdf-banner-bar, .jump-back-bar, .modal, .toast { display: none !important; }
+  .topbar, .sidebar, .filter-bar, .card-actions, .profile-actions, .pdf-banner-bar, .jump-back-bar, .modal, .lightbox, .toast { display: none !important; }
   .main-content { max-width: none; padding: 0; }
   .card, .formula-card { break-inside: avoid; box-shadow: none; }
 }

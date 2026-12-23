@@ -96,12 +96,38 @@
   }
 
   // ---------- Safe Markdown + KaTeX Renderer ----------
-  function renderMarkdown(md) {
+  function resolveWebAssetSrc(rawSrc, courseId) {
+    let clean = String(rawSrc || "").trim().replace(/\\/g, "/");
+    clean = clean.replace(/^(?:\.\.?\/)+/, "");
+    if (clean.startsWith("assets/")) {
+      const cid = courseId || state.activeCourseId || "";
+      const rel = clean.slice("assets/".length);
+      return `./assets/${encodeURIComponent(cid)}/${rel}`;
+    }
+    return rawSrc;
+  }
+
+  function buildWebFigureHtml(alt, rawSrc, courseId) {
+    const resolved = resolveWebAssetSrc(rawSrc, courseId);
+    const safeAlt = escapeHtml(alt || "");
+    const safeSrc = escapeHtml(resolved);
+    const cap = alt ? `<figcaption>${safeAlt}</figcaption>` : "";
+    return `<figure class="md-figure"><img src="${safeSrc}" alt="${safeAlt}" loading="lazy" class="zoomable-fig" data-zoom-src="${safeSrc}" data-zoom-caption="${safeAlt}" />${cap}</figure>`;
+  }
+
+  function renderMarkdown(md, courseId) {
     if (!md) return "";
+    const cid = courseId || state.activeCourseId || "";
     const placeholders = [];
+    const figPlaceholders = [];
     const stash = (raw) => {
       const key = `@@MATH_${placeholders.length}@@`;
       placeholders.push(raw);
+      return key;
+    };
+    const stashFig = (html) => {
+      const key = `@@FIG_${figPlaceholders.length}@@`;
+      figPlaceholders.push(html);
       return key;
     };
 
@@ -116,6 +142,33 @@
       if (/^\s|\s$/.test(inner)) return m;
       return stash(escapeHtml(m));
     });
+
+    // Extract standalone image lines and group consecutive 2+ images into a 2-column grid
+    const rawLines = src.split("\n");
+    const figRe = /^!\[([^\]]*)\]\(([^)\s]+)\)$/;
+    const mergedLines = [];
+    let rIdx = 0;
+    while (rIdx < rawLines.length) {
+      const m = rawLines[rIdx].trim().match(figRe);
+      if (!m) {
+        mergedLines.push(rawLines[rIdx]);
+        rIdx++;
+        continue;
+      }
+      const group = [];
+      while (rIdx < rawLines.length) {
+        const gm = rawLines[rIdx].trim().match(figRe);
+        if (!gm) break;
+        group.push(buildWebFigureHtml(gm[1], gm[2], cid));
+        rIdx++;
+      }
+      if (group.length === 1) {
+        mergedLines.push(stashFig(group[0]));
+      } else {
+        mergedLines.push(stashFig(`<div class="fig-grid">${group.join("")}</div>`));
+      }
+    }
+    src = mergedLines.join("\n");
 
     src = escapeHtml(src);
 
@@ -133,6 +186,12 @@
       const line = lines[i];
       const trimmed = line.trim();
       if (!trimmed) { i++; continue; }
+
+      if (/^@@FIG_\d+@@$/.test(trimmed)) {
+        out.push(trimmed);
+        i++;
+        continue;
+      }
 
       if (/^@@MATH_\d+@@$/.test(trimmed)) {
         out.push(`<div class="math-block">${trimmed}</div>`);
@@ -195,14 +254,17 @@
       }
 
       const para = [];
-      while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s+|[-*+]\s+|\d+\.\s+|&gt;|@@MATH_\d+@@$)/.test(lines[i].trim())) {
+      while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s+|[-*+]\s+|\d+\.\s+|&gt;|@@MATH_\d+@@$|@@FIG_\d+@@$)/.test(lines[i].trim())) {
         para.push(inline(lines[i]));
         i++;
       }
       out.push(`<p>${para.join("<br/>")}</p>`);
     }
 
-    return out.join("\n").replace(/@@MATH_(\d+)@@/g, (_m, idx) => placeholders[Number(idx)]);
+    return out
+      .join("\n")
+      .replace(/@@FIG_(\d+)@@/g, (_m, idx) => figPlaceholders[Number(idx)])
+      .replace(/@@MATH_(\d+)@@/g, (_m, idx) => placeholders[Number(idx)]);
   }
 
   function applyMath(root) {
@@ -629,15 +691,16 @@ ${profileBlock}
               .flatMap((c) => c.data.exercises || [])
               .filter((ex) => (ex.linked_kp_ids || []).includes(kp.id)).length;
 
+            const cid = entry.course.id;
             const bodyInner = `
               ${kp.priority_reason ? `<div class="priority-reason">📌 <strong>分层依据：</strong>${escapeHtml(kp.priority_reason)}</div>` : ""}
-              ${kp.prereq_md ? `<div class="prereq-box"><div class="prereq-label">🌱 前置铺垫（从头学先看这里）</div><div class="md-body">${renderMarkdown(kp.prereq_md)}</div></div>` : ""}
-              <div class="card-summary md-body">${renderMarkdown(kp.summary)}</div>
-              <div class="md-body">${renderMarkdown(kp.details_md)}</div>
+              ${kp.prereq_md ? `<div class="prereq-box"><div class="prereq-label">🌱 前置铺垫（从头学先看这里）</div><div class="md-body">${renderMarkdown(kp.prereq_md, cid)}</div></div>` : ""}
+              <div class="card-summary md-body">${renderMarkdown(kp.summary, cid)}</div>
+              <div class="md-body">${renderMarkdown(kp.details_md, cid)}</div>
               ${kp.derivation_md
                 ? `<details class="fold-box" ${derivOpen ? "open" : ""}>
                     <summary>🔬 推导 / 进阶细节（可按需展开）</summary>
-                    <div class="fold-body md-body">${renderMarkdown(kp.derivation_md)}</div>
+                    <div class="fold-body md-body">${renderMarkdown(kp.derivation_md, cid)}</div>
                   </details>`
                 : ""}
               <div class="card-actions">
@@ -742,7 +805,7 @@ ${profileBlock}
                 <span class="badge">${escapeHtml(chTitle.split("：")[0])}</span>
               </div>
 
-              <div class="md-body">${renderMarkdown(ex.question_md)}</div>
+              <div class="md-body">${renderMarkdown(ex.question_md, entry.course.id)}</div>
 
               ${(ex.linked_kp_ids || []).length
                 ? `<div class="priority-reason">关联考点：${ex.linked_kp_ids
@@ -754,12 +817,12 @@ ${profileBlock}
                 : ""}
 
               ${ex.hint_md
-                ? `<details class="fold-box"><summary>💡 查看解题提示</summary><div class="fold-body md-body">${renderMarkdown(ex.hint_md)}</div></details>`
+                ? `<details class="fold-box"><summary>💡 查看解题提示</summary><div class="fold-body md-body">${renderMarkdown(ex.hint_md, entry.course.id)}</div></details>`
                 : ""}
 
               <details class="fold-box">
                 <summary>📝 展开完整参考解析（默认折叠防剧透）</summary>
-                <div class="fold-body md-body">${renderMarkdown(ex.solution_md)}</div>
+                <div class="fold-body md-body">${renderMarkdown(ex.solution_md, entry.course.id)}</div>
               </details>
 
               <div class="card-actions">
@@ -802,7 +865,7 @@ ${profileBlock}
                   <span class="tier-badge ${escapeHtml(f.tier)}">${escapeHtml(f.tier)}</span>
                   <span class="badge">${escapeHtml(f.label || f.kpTitle)}</span>
                 </div>
-                <div class="md-body">${renderMarkdown(f.latex_md || f.formula || "")}</div>
+                <div class="md-body">${renderMarkdown(f.latex_md || f.formula || "", entry.course.id)}</div>
                 ${f.note ? `<div class="priority-reason">${escapeHtml(f.note)}</div>` : ""}
               </div>`
             )
@@ -820,7 +883,7 @@ ${profileBlock}
                   <h4>${escapeHtml(s.title)}</h4>
                   <button type="button" class="link-btn" data-jump-kp="${escapeHtml(s.id)}">查看详情</button>
                 </div>
-                <div class="md-body">${renderMarkdown(s.summary)}</div>
+                <div class="md-body">${renderMarkdown(s.summary, entry.course.id)}</div>
               </div>`
             )
             .join("")}
@@ -1166,6 +1229,35 @@ ${profileBlock}
       if (mode === "gem") toast("已复制开场设定！在 Gemini 新建对话作为第一条发送并置顶即可");
       else if (mode === "screenshot") toast("已复制配图 Prompt！切到 Gemini 粘贴并附上 PDF 截图即可");
       else toast("已复制！切到 Gemini 网页端直接粘贴即可");
+    });
+
+    // Image Lightbox
+    const lightbox = $("#imgLightbox");
+    const lightboxImg = $("#imgLightboxImg");
+    const lightboxCaption = $("#imgLightboxCaption");
+    const closeLightbox = () => {
+      if (!lightbox) return;
+      lightbox.classList.add("hidden");
+      if (lightboxImg) lightboxImg.src = "";
+    };
+    document.addEventListener("click", (e) => {
+      const figImg = e.target.closest(".zoomable-fig");
+      if (figImg && lightbox && lightboxImg) {
+        lightboxImg.src = figImg.dataset.zoomSrc || figImg.src;
+        lightboxImg.alt = figImg.alt || "";
+        if (lightboxCaption) lightboxCaption.textContent = figImg.dataset.zoomCaption || "";
+        lightbox.classList.remove("hidden");
+        return;
+      }
+      if (e.target.closest("[data-close-lightbox]")) {
+        closeLightbox();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeLightbox();
+        $("#geminiModal")?.classList.add("hidden");
+      }
     });
   }
 
