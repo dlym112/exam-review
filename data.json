@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-29T06:50:38.242Z",
+  "generated_at": "2027-01-01T02:27:15.363Z",
   "courses": [
     {
       "course": {
@@ -35,8 +35,8 @@
               "reason": "课程考试不考察 MATLAB 编程与仿真部分（仅保留分析举例例题）"
             }
           ],
-          "teacher_hints": "期末试卷题型为**七道计算大题**（无选择填空题），**原课件第8章（系统的状态变量分析，Class44–Class46）不作为考试内容**！重点掌握前7章（对应本工作台第1–6章）的核心公式、标准解题方法与典型计算大题，无需纠结过细的扣分点；整个《信号与系统》课程的 MATLAB 相关内容均不考察（仅保留分析举例例题）。",
-          "gemini_persona": "请结合工科《信号与系统》期末**试卷为七道计算大题、没有选择填空题**且**不考察原课件第8章（系统的状态变量分析）**的要求，给出清晰简洁的完整解题步骤与核心公式，无需展开过细的扣分点提醒。不要包含任何 MATLAB 代码或仿真实现，也不要出选择/填空题或状态变量分析题。"
+          "teacher_hints": "期末试卷题型为**七道计算大题**（无选择填空题），**原课件第8章（系统的状态变量分析，Class44–Class46）不作为考试内容**！据去年期末真题回忆，7 大题蓝图如下：① 由 $h(t)$（或 $h[n]$）及系统时域式判因果/稳定等性质（课本原题）；② 离散卷积计算（课本原题，重分段与反因果）；③ 傅里叶变换 / 拉氏变换 / Z 变换正逆变换三连（课后原题）；④ 门函数变换 + 相关概念解释（对比周期方波）；⑤ 频谱搬移（乘冲激串或正/余弦）+ 过滤波器画频谱图；⑥ 拉氏变换解微分方程（每年必考）；⑦ Z 变换解差分方程 + 逆变换 + 按 ROC 判因果性与稳定性。重点掌握前7章（对应本工作台第1–6章）的核心公式、标准解题方法与典型计算大题，无需纠结过细的扣分点；整个《信号与系统》课程的 MATLAB 相关内容均不考察（仅保留分析举例例题）。",
+          "gemini_persona": "请结合工科《信号与系统》期末**试卷为七道计算大题、没有选择填空题**且**不考察原课件第8章（系统的状态变量分析）**的要求作答。去年期末 7 题高频考向为：① 由 h(t)/h[n] 及系统表达式判因果/稳定等性质；② 离散卷积（含分段与反因果）；③ FT/LT/ZT 正逆变换；④ 门函数变换与周期方波概念对比；⑤ 频谱搬移（冲激串抽样或正余弦调制）+ 理想滤波画频谱图；⑥ 拉氏变换解微分方程；⑦ Z 变换解差分方程并由 ROC 判因果稳定性。请给出清晰简洁的完整解题步骤、核心公式与作图关键点（频率边界/幅值/增益），无需展开过细的扣分点提醒。不要包含任何 MATLAB 代码或仿真实现，也不要出选择/填空题或状态变量分析题。"
         },
         "source_paths": {
           "slides": "../信号与系统/课件",
@@ -78,7 +78,7 @@
               "Class13：离散LTI系统单位脉冲响应和零状态响应.pdf",
               "Class14：单位脉冲响应的系统特性和求解举例.pdf（排除 p50–74 MATLAB）",
               "第三章自测题.pdf（对应系统时域分析）",
-              "奥本海姆第2版 习题 2.11, 2.19"
+              "奥本海姆第2版 习题 2.3, 2.6, 2.11, 2.19, 2.21(c), 2.25, 2.28, 2.29"
             ],
             "status": "ready",
             "pdf_url": "pdfs/signals-and-systems-ch02.pdf"
@@ -98,7 +98,7 @@
               "Class22：连续时间信号时域抽样.pdf",
               "Class23：频域分析举例及Matlab实现.pdf（仅保留分析举例，排除 p41–58 MATLAB）",
               "第四章自测题.pdf（对应信号频域分析）",
-              "奥本海姆第2版 习题 5.9, 7.3, 7.4"
+              "奥本海姆第2版 习题 4.21, 4.22, 5.9, 7.3, 7.4, 7.8, 7.9"
             ],
             "status": "ready",
             "pdf_url": "pdfs/signals-and-systems-ch03.pdf"
@@ -134,7 +134,7 @@
               "Class34：连续系统的模拟.pdf",
               "Class35：系统响应的复频域分析和MATLAB分析.pdf（排除 p30–56 MATLAB）",
               "Class36：复频域分析习题课.pdf",
-              "奥本海姆第2版 习题 9.22, 9.31, 9.40"
+              "奥本海姆第2版 习题 9.21, 9.22, 9.31, 9.40"
             ],
             "status": "ready",
             "pdf_url": "pdfs/signals-and-systems-ch05.pdf"
@@ -152,7 +152,7 @@
               "Class41：系统响应的z域分析和离散系统的联接-模拟.pdf",
               "Class42：z域分析综合举例和回声消除的z域分析.pdf（排除 p31 MATLAB截图）",
               "Class43：基于MATLAB的复频域分析与例题.pdf（仅保留非 MATLAB 例题，排除 p13–33 MATLAB）",
-              "奥本海姆第2版 习题 10.35, 10.42"
+              "奥本海姆第2版 习题 10.21, 10.23, 10.35, 10.42"
             ],
             "status": "ready",
             "pdf_url": "pdfs/signals-and-systems-ch06.pdf"
@@ -221,7 +221,7 @@
                 "易错"
               ],
               "source_ref": "Class3 p3-p58",
-              "priority_reason": "Class3 p58 明确要求「给定一个系统，要求会判断系统的记忆性、时不变性、线性、因果性和稳定性」，并指定了 5 道课后题（1.17, 1.18, 1.27, 1.28, 1.30），同时对应《第一章自测题》大题3与大题4，是期末高频分析大题核心！",
+              "priority_reason": "【命中去年期末第1题】常与第 2 章由 $h(t)/h[n]$ 判因果/稳定联动考察！Class3 p58 明确要求「给定一个系统，要求会判断系统的记忆性、时不变性、线性、因果性和稳定性」，并指定了 5 道课后题（1.17, 1.18, 1.27, 1.28, 1.30），同时对应《第一章自测题》大题3与大题4，是期末高频分析大题核心！",
               "summary": "拿到系统输入输出关系 $y=T[x]$ 后，按固定套路逐条验证：**线性**（齐次+可加）、**时不变**（先移输入再过系统 ?= 先过系统再移输出）、**因果**（输出不依赖未来输入）、**稳定**（BIBO 有界输入产生有界输出）、**无记忆**（输出只依赖当前时刻输入）。",
               "details_md": "1. **线性（Linearity）**：同时满足**齐次性** $T[ax]=aT[x]$ 与**可加性** $T[x_1+x_2]=T[x_1]+T[x_2]$，即叠加原理 $T[a x_1 + b x_2]=a T[x_1]+b T[x_2]$。\n   - **易错点**：纯输入输出关系中带**常数偏置**（如 $y(t)=2x(t)+3$）、**非线性项**（$x^2(t), \\sin(x(t)), |x(t)|$）、或**零输入不为零**的，都是**非线性**。\n   - **两种题型口径区别**：国内教材及《第一章自测题》大题3 若**显式写出初始状态 $y(0)$**，按**全响应对 $(y(0), x)$ 联合线性**判定——即零输入响应对 $y(0)$ 线性、零状态响应对 $x$ 线性、且无交叉项（如 $y(0)x(t)$ 仍为非线性）。奥本海姆教材仅讨论纯输入输出关系（零状态），要求 $x\\equiv 0\\Rightarrow y\\equiv 0$。\n2. **时不变性（Time-Invariance，国内试卷常称「非时变」）**：若 $y(t)=T[x(t)]$，则必有 $T[x(t-t_0)] = y(t-t_0)$。\n   - **标准检验两步法**：\n     - 第一步（先移再过系统）：将表达式中所有 $x(\\cdot)$ 的自变量整体换成 $\\cdot - t_0$，得 $y_1(t)$；\n     - 第二步（先过系统再移）：将输出表达式 $y(t)$ 中**所有出现的 $t$** 统一换成 $t-t_0$，得 $y_2(t)$；\n     - 比较 $y_1(t)$ 与 $y_2(t)$ 是否恒相等。\n   - **常用判据**：系数显含时间 $t$（如 $t\\cdot x(t)$）、或自变量被缩放/翻转（如 $x(2t), x(-t)$）通常是**时变**。\n3. **因果性（Causality）**：任意时刻 $t_0$ 的输出 $y(t_0)$ 只取决于 $t \\le t_0$ 的输入（不能用到未来值 $x(t_0+1), x(-t)$ 当 $t<0$ 等）。\n   - **常见反例**：$y(t)=x(2t)$ 当 $t=1$ 时用到 $x(2)$（未来），非因果；$y(t)=x(-t)$ 当 $t=-1$ 时用到 $x(1)$（未来），非因果。\n4. **稳定性（BIBO Stability）**：对任意有界输入 $|x(t)| \\le M_x < \\infty$，输出恒有界 $|y(t)| \\le M_y < \\infty$。\n   - 常见不稳定：$y(t)=t\\cdot x(t)$、理想积分器 $y(t)=\\int_{-\\infty}^{t} x(\\tau)\\mathrm{d}\\tau$（取 $x(t)=u(t)$ 则 $y(t)=t u(t)\\to\\infty$）。\n5. **无记忆性（Memoryless）**：输出 $y(t_0)$ 仅取决于同一时刻输入 $x(t_0)$（无延时、无超前、无微分、无积分）。\n6. **可逆性（Invertibility，A级了解）**：输入与输出一一对应，能由输出唯一恢复输入（如 $y(t)=x^2(t)$、$y(t)=\\cos[x(t)]$、$y[n]=nx[n]$ 不可逆）。",
               "derivation_md": "经典组合陷阱示例：$y(t) = x(2t - 1)$ 的时不变性检验：\n- 先移再过系统：设 $x_1(t)=x(t-t_0)$，则 $y_1(t)=x_1(2t-1)=x(2t-1-t_0)$。\n- 先过系统再移：$y_2(t)=y(t-t_0)=x(2(t-t_0)-1)=x(2t-2t_0-1)$。\n- 因为 $y_1(t)\\ne y_2(t)$，所以该系统是**时变系统**。\n\n再如因果性检验 $y(t)=x(t/2)$：当 $t=-2$ 时 $y(-2)=x(-1)$，而 $-1 > -2$（未来输入），故**非因果**！",
@@ -251,7 +251,7 @@
               "source_ref": "Class4 p24-p47",
               "priority_reason": "Class4 用了近一半篇幅讲解奇异信号并在 p46-47 配了 6 道连续计算例题，是后续微分方程、卷积、拉氏变换的共同地基。",
               "summary": "熟练掌握 $r(t), u(t), \\delta(t), \\delta'(t)$ 的微积分链式关系，以及 $\\delta(t)$ 的三大王牌计算性质：**筛选性**（注意积分上下限！）、**展缩性** $\\delta(at+b)=\\frac{1}{|a|}\\delta(t+b/a)$、**偶函数性** $\\delta(-t)=\\delta(t)$。",
-              "details_md": "1. **四种奇异信号的微积分链**：\n   $$r(t) \\xrightarrow{\\frac{\\mathrm{d}}{\\mathrm{d}t}} u(t) \\xrightarrow{\\frac{\\mathrm{d}}{\\mathrm{d}t}} \\delta(t) \\xrightarrow{\\frac{\\mathrm{d}}{\\mathrm{d}t}} \\delta'(t)$$\n   - 单位斜坡：$r(t) = t\\,u(t)$。\n   - 单位阶跃：$u(t) = \\begin{cases}1, & t>0 \\\\ 0, & t<0\\end{cases}$（$t=0$ 处跃变 1）。\n   - **间断点求导口诀（Class7 p6-p7）**：冲激信号可表示信号间断点处的导数，**强度值 = 右极限 − 左极限（跳跃值）**。\n2. **单位冲激 $\\delta(t)$ 的四大高频性质**：\n   - **抽样/取样（相乘）**：$f(t)\\delta(t-t_0) = f(t_0)\\delta(t-t_0)$（前提 $f(t)$ 在 $t_0$ 连续）。\n   - **筛选（积分）**：$\\int_{a}^{b} f(t)\\delta(t-t_0)\\mathrm{d}t = \\begin{cases}f(t_0), & a < t_0 < b \\\\ 0, & t_0\\notin[a,b]\\end{cases}$。\n   - **尺度展缩（高频必考）**：\n     $$\\delta(at+b) = \\frac{1}{|a|}\\,\\delta\\!\\left(t+\\frac{b}{a}\\right) \\quad (a\\ne 0)$$\n     *注意保留外面的绝对值系数 $\\frac{1}{|a|}$。*\n   - **奇偶性**：$\\delta(t)$ 是偶函数，$\\delta'(t)$ 是奇函数。\n3. **冲激偶 $\\delta'(t)$ 的筛选性质**：\n   $$\\int_{-\\infty}^{\\infty} f(t)\\delta'(t-t_0)\\mathrm{d}t = -f'(t_0)$$\n\n![单位阶跃信号表示矩形脉冲示意图（Class4 p28）](assets/ch01/kp04_step_rect.png)\n![单位冲激信号强度括号记号示意图（Class4 p32）](assets/ch01/kp04_impulse_notation.png)",
+              "details_md": "1. **四种奇异信号的微积分链**：\n   $$r(t) \\xrightarrow{\\frac{\\mathrm{d}}{\\mathrm{d}t}} u(t) \\xrightarrow{\\frac{\\mathrm{d}}{\\mathrm{d}t}} \\delta(t) \\xrightarrow{\\frac{\\mathrm{d}}{\\mathrm{d}t}} \\delta'(t)$$\n   - 单位斜坡：$r(t) = t\\,u(t)$。\n   - 单位阶跃：$u(t) = \\begin{cases}1, & t>0 \\\\ 0, & t<0\\end{cases}$（$t=0$ 处跃变 1）。\n   - **间断点求导口诀（Class7 p6-p7）**：冲激信号可表示信号间断点处的导数，**强度值 = 右极限 − 左极限（跳跃值）**。\n   - **分段折线波形写 $u(t), r(t)$ 表达式的逐点累加步骤**：从左到右扫描每个转折/间断点 $t_i$，幅值跃变 $\\Delta y$ 累加 $\\Delta y\\,u(t-t_i)$，斜率变化 $\\Delta s$ 累加 $\\Delta s\\,r(t-t_i)$。\n2. **单位冲激 $\\delta(t)$ 的四大高频性质**：\n   - **抽样/取样（相乘）**：$f(t)\\delta(t-t_0) = f(t_0)\\delta(t-t_0)$（前提 $f(t)$ 在 $t_0$ 连续）。\n   - **筛选（积分）**：$\\int_{a}^{b} f(t)\\delta(t-t_0)\\mathrm{d}t = \\begin{cases}f(t_0), & a < t_0 < b \\\\ 0, & t_0\\notin[a,b]\\end{cases}$。\n   - **尺度展缩（高频必考）**：\n     $$\\delta(at+b) = \\frac{1}{|a|}\\,\\delta\\!\\left(t+\\frac{b}{a}\\right) \\quad (a\\ne 0)$$\n     *注意保留外面的绝对值系数 $\\frac{1}{|a|}$。*\n   - **奇偶性**：$\\delta(t)$ 是偶函数，$\\delta'(t)$ 是奇函数。\n3. **冲激偶 $\\delta'(t)$ 的筛选性质**：\n   $$\\int_{-\\infty}^{\\infty} f(t)\\delta'(t-t_0)\\mathrm{d}t = -f'(t_0)$$\n\n![单位阶跃信号表示矩形脉冲示意图（Class4 p28）](assets/ch01/kp04_step_rect.png)\n![单位冲激信号强度括号记号示意图（Class4 p32）](assets/ch01/kp04_impulse_notation.png)",
               "derivation_md": "**展缩性质证明**（利用换元法与积分定义）：\n设 $a > 0$，令 $\\tau = at + b$，则 $t = \\frac{\\tau - b}{a},\\ \\mathrm{d}t = \\frac{\\mathrm{d}\\tau}{a}$：\n$$\\int_{-\\infty}^{\\infty} f(t)\\delta(at+b)\\mathrm{d}t = \\int_{-\\infty}^{\\infty} f\\!\\left(\\frac{\\tau-b}{a}\\right)\\delta(\\tau)\\frac{\\mathrm{d}\\tau}{a} = \\frac{1}{a}f\\!\\left(-\\frac{b}{a}\\right)$$\n当 $a < 0$ 时换元会使积分上下限颠倒，产生一个负号，合起来就是 $\\frac{1}{|a|}$。\n\n**冲激偶筛选证明**（分部积分）：\n$$\\int_{-\\infty}^{\\infty} f(t)\\delta'(t-t_0)\\mathrm{d}t = \\Big[f(t)\\delta(t-t_0)\\Big]_{-\\infty}^{\\infty} - \\int_{-\\infty}^{\\infty} f'(t)\\delta(t-t_0)\\mathrm{d}t = -f'(t_0)$$",
               "key_formulas": [
                 {
@@ -305,7 +305,7 @@
               "source_ref": "Class5 p6-p34; Class6 p3-p14; Class7 p3-p22",
               "priority_reason": "Class5 专门给出「端点函数值不变法」，Class7 的 [例1]/[例2]/[例3] 全都围绕连续/离散复合变换与差分/求导展开，是考试最稳拿分的计算题。",
               "summary": "复合变换 $x(at+b)$ 最稳妥的做法是：**把变换拆成先移后缩再翻（对 $t$ 操作），或者直接用「端点函数值不变法」解方程 $a t_{\\text{新}} + b = t_{\\text{旧}}$**。离散序列缩放 $x[2k]$ 只做**抽取（丢掉非整数下标值）**，插值则需另行定义。",
-              "details_md": "1. **连续信号复合变换 $x(t) \\to x(at+b)$ 三种等价安全做法**：\n   - **标准顺序（推荐，不易错）**：始终只对当前变量 $t$ 做替换：\n     1. **平移**：$x(t) \\xrightarrow{t\\to t+b} x(t+b)$（$b>0$ 左移，$b<0$ 右移）；\n     2. **展缩**：$x(t+b) \\xrightarrow{t\\to |a|t} x(|a|t+b)$（$|a|>1$ 压缩，$|a|<1$ 扩展）；\n     3. **翻转**（若 $a<0$）：$x(|a|t+b) \\xrightarrow{t\\to -t} x(at+b)$。\n   - **另一种顺序（Class7 p10 写法）**：先压/扩 $t\\to 2t$，再翻 $t\\to -t$，最后写为 $x[-2(t+2)]$ 并对 $t$ 左移 2（$t\\to t+2$）。\n   - **端点函数值不变法（Class5 p17 / Class7 p22）**：\n     若已知 $x(a_1 t + b_1)$ 的特征点 $t_1$，求 $x(a_2 t + b_2)$ 中对应特征点 $t_2$，直接令括号内相等：\n     $$a_1 t_1 + b_1 = a_2 t_2 + b_2 \\implies t_2 = \\frac{a_1 t_1 + b_1 - b_2}{a_2}$$\n2. **离散序列运算易错点（Class6 p6-p13）**：\n   - **尺度变换**：如 $x[2k]$ 只保留原序列偶数下标的样点（压缩抽取，信息可能丢失）；如 $x[k/2]$ 仅在 $k$ 为偶数时有值（奇数点一般填 0 或未定义）。\n   - **后向差分**：$\\nabla x[k] = x[k] - x[k-1]$（相当于连续信号的求导）。",
+              "details_md": "1. **连续信号复合变换 $x(t) \\to x(at+b)$ 三种等价安全做法**：\n   - **标准顺序（推荐，不易错）**：始终只对当前变量 $t$ 做替换：\n     1. **平移**：$x(t) \\xrightarrow{t\\to t+b} x(t+b)$（$b>0$ 左移，$b<0$ 右移）；\n     2. **展缩**：$x(t+b) \\xrightarrow{t\\to |a|t} x(|a|t+b)$（$|a|>1$ 压缩，$|a|<1$ 扩展）；\n     3. **翻转**（若 $a<0$）：$x(|a|t+b) \\xrightarrow{t\\to -t} x(at+b)$。\n   - **另一种顺序（Class7 p10 写法）**：先压/扩 $t\\to 2t$，再翻 $t\\to -t$，最后写为 $x[-2(t+2)]$ 并对 $t$ 左移 2（$t\\to t+2$）。\n   - **端点函数值不变法（Class5 p17 / Class7 p22）**：\n     若已知 $x(a_1 t + b_1)$ 的特征点 $t_1$，求 $x(a_2 t + b_2)$ 中对应特征点 $t_2$，直接令括号内相等：\n     $$a_1 t_1 + b_1 = a_2 t_2 + b_2 \\implies t_2 = \\frac{a_1 t_1 + b_1 - b_2}{a_2}$$\n   - **含冲激信号的复合变换防错**：若原信号含冲激项 $\\delta(t-t_0)$，经 $x(at+b)$ 复合变换后，除冲激点按 $at_{\\text{新}}+b=t_0$ 映射外，**冲激强度还须乘以 $\\frac{1}{|a|}$**（由 $\\delta(at+b-t_0)=\\frac{1}{|a|}\\delta\\!\\left(t+\\frac{b-t_0}{a}\\right)$）。\n2. **离散序列运算易错点（Class6 p6-p13）**：\n   - **尺度变换**：如 $x[2k]$ 只保留原序列偶数下标的样点（压缩抽取，信息可能丢失）；如 $x[k/2]$ 仅在 $k$ 为偶数时有值（奇数点一般填 0 或未定义）。\n   - **后向差分**：$\\nabla x[k] = x[k] - x[k-1]$（相当于连续信号的求导）。",
               "derivation_md": "**为什么直接写成「先缩放后平移 $b$」会错？**\n因为 $x(t) \\xrightarrow{\\text{压缩2倍}} x(2t) \\xrightarrow{\\text{左移4}} x(2(t+4))=x(2t+8) \\ne x(2t+4)$！\n正确做法是提取公因子 $x(2t+4)=x\\big(2(t+2)\\big)$，即压缩 2 倍后只左移 **2** 而不是 4。用「端点函数值不变法」可完全避免这种失误。",
               "key_formulas": [
                 {
@@ -331,13 +331,13 @@
               "source_ref": "Class5 p36-p60",
               "priority_reason": "离散冲激 $\\delta[k]$ 与连续 $\\delta(t)$ 性质有关键区别（无面积/无展缩系数），常与差分/求和结合考察。",
               "summary": "单位脉冲序列 $\\delta[k]$ 是普通函数（在 $k=0$ 取值 1，其余为 0），满足筛选求和 $\\sum_{k=-\\infty}^{\\infty}x[k]\\delta[k-k_0]=x[k_0]$ 以及 $\\delta[k]=u[k]-u[k-1]$。",
-              "details_md": "1. **单位脉冲序列**：$\\delta[k]=\\begin{cases}1,&k=0\\\\0,&k\\ne 0\\end{cases}$；任意序列都可写成冲激序列加权和：$x[k]=\\sum_{m=-\\infty}^{\\infty} x[m]\\delta[k-m]$。\n2. **单位阶跃序列**：$u[k]=\\begin{cases}1,&k\\ge 0\\\\0,&k<0\\end{cases}$。\n3. **相互关系**：\n   $$\\delta[k] = u[k] - u[k-1], \\qquad u[k] = \\sum_{m=-\\infty}^{k} \\delta[m]$$\n4. **实指数序列** $x[k]=C a^k$：注意 $a<0$ 时序列会正负交替振荡（连续实指数无此现象）。",
+              "details_md": "1. **单位脉冲序列**：$\\delta[k]=\\begin{cases}1,&k=0\\\\0,&k\\ne 0\\end{cases}$；任意序列都可写成冲激序列加权和：$x[k]=\\sum_{m=-\\infty}^{\\infty} x[m]\\delta[k-m]$。\n2. **单位阶跃序列**：$u[k]=\\begin{cases}1,&k\\ge 0\\\\0,&k<0\\end{cases}$；有限区间 $k_1\\le k\\le k_2$ 上的序列可用**阶跃截取特性**写为 $x[k]\\big(u[k-k_1]-u[k-k_2-1]\\big)$。\n3. **单位斜坡序列**：$r[k]=k\\,u[k]$。\n4. **相互关系（差分与求和）**：\n   $$\\delta[k] = u[k] - u[k-1], \\qquad u[k] = \\sum_{m=-\\infty}^{k} \\delta[m]$$\n   $$u[k-1] = r[k] - r[k-1]\\text{（或前向差分 }u[k]=r[k+1]-r[k]\\text{）}, \\qquad r[k] = k\\,u[k] = \\sum_{m=-\\infty}^{k-1} u[m]$$\n5. **实指数序列** $x[k]=C a^k$：注意 $a<0$ 时序列会正负交替振荡（连续实指数无此现象）。",
               "derivation_md": "",
               "key_formulas": [
                 {
-                  "label": "离散脉冲与阶跃关系",
-                  "latex_md": "$$\\delta[k]=u[k]-u[k-1],\\qquad x[k]=\\sum_{m=-\\infty}^{\\infty}x[m]\\delta[k-m]$$",
-                  "note": "任何有限长离散序列都可直接逐点写成 $\\delta[k-m]$ 之和。"
+                  "label": "离散脉冲、阶跃与斜坡关系",
+                  "latex_md": "$$\\delta[k]=u[k]-u[k-1],\\quad u[k-1]=r[k]-r[k-1],\\quad x[k]=\\sum_{m=-\\infty}^{\\infty}x[m]\\delta[k-m]$$",
+                  "note": "任何有限长离散序列都可直接逐点写成 $\\delta[k-m]$ 之和，或用阶跃截取 $x[k](u[k-k_1]-u[k-k_2-1])$ 表示。"
                 }
               ]
             },
@@ -383,7 +383,7 @@
               "id": "ss_ch01_ex01",
               "source_type": "slide_example",
               "source_label": "Class4 p46-47 例题：冲激函数计算（6 小题）",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch01_kp04"
               ],
@@ -395,7 +395,7 @@
               "id": "ss_ch01_ex02",
               "source_type": "slide_example",
               "source_label": "Class7 [例1] 连续信号表达、求导与复合变换",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch01_kp04",
                 "ss_ch01_kp06"
@@ -405,35 +405,10 @@
               "solution_md": "1. **分段叠加法**：\n   - $t=-2$：幅值跃升 $+1$，斜率从 $0$ 变为 $-1$ $\\Rightarrow +u(t+2)-r(t+2)$；\n   - $t=0$：斜率从 $-1$ 变回 $0$ $\\Rightarrow +r(t)$；\n   - $t=1$：幅值从 $-1$ 跃升到 $+1$（跳跃 $+2$） $\\Rightarrow +2u(t-1)$；\n   - $t=2$：幅值从 $+1$ 跌回 $0$（跳跃 $-1$） $\\Rightarrow -u(t-2)$。\n   综上：\n   $$x(t) = u(t+2) - r(t+2) + r(t) + 2u(t-1) - u(t-2)$$\n2. **逐项求导**（间断点处产生强度等于跳跃值的冲激）：\n   $$x'(t) = \\delta(t+2) - u(t+2) + u(t) + 2\\delta(t-1) - \\delta(t-2)$$\n3. **复合变换步骤**（Class7 p10）：\n   $$x(t) \\xrightarrow{\\text{压缩2倍}\\ (t\\to 2t)} x(2t) \\xrightarrow{\\text{翻转}\\ (t\\to -t)} x(-2t) \\xrightarrow{\\text{左移2}\\ (t\\to t+2)} x[-2(t+2)]$$\n   也可直接用 $-2t_{\\text{新}}-4=t_{\\text{旧}} \\Rightarrow t_{\\text{新}}=-\\frac{t_{\\text{旧}}+4}{2}$：\n   原关键点 $t_{\\text{旧}}=-2,-1,0,1,2$ 依次映射到 $t_{\\text{新}}=-1,-1.5,-2,-2.5,-3$（整体分布在 $[-3,-1]$，原 $x(2)$ 移到 $t=-3$，原 $x(-2)$ 移到 $t=-1$）。"
             },
             {
-              "id": "ss_ch01_ex03",
-              "source_type": "slide_example",
-              "source_label": "Class7 [例2] 离散序列表示、差分与压缩抽取",
-              "relevance": "core_match",
-              "linked_kp_ids": [
-                "ss_ch01_kp06",
-                "ss_ch01_kp07"
-              ],
-              "question_md": "已知离散序列 $x[k]$ 仅在 $k=1,2,3,4$ 处非零，取值分别为 $x[1]=1,\\ x[2]=2,\\ x[3]=3,\\ x[4]=4$（其余 $k$ 均为 0，来自 Class7 p11）。\n\n求：\n1. 用单位脉冲序列 $\\delta[k]$ 表示 $x[k]$；\n2. 用单位阶跃序列 $u[k]$ 表示 $x[k]$；\n3. 求后向差分 $\\nabla x[k] = x[k] - x[k-1]$；\n4. 写出离散序列 $x[2k-1]$ 的所有非零样点。\n\n![离散序列 x(k) 原图（Class7 p11 例2）](assets/ch01/ex03_c7_xk.png)",
-              "hint_md": "注意离散序列 $x[2k-1]$ 中 $2k-1$ 只能取奇数，因此 $x[2]$ 和 $x[4]$ 会被抽取丢失。",
-              "solution_md": "1. **脉冲序列表示**：\n   $$x[k] = \\delta[k-1] + 2\\delta[k-2] + 3\\delta[k-3] + 4\\delta[k-4]$$\n2. **阶跃序列表示**：利用 $\\delta[k-m]=u[k-m]-u[k-m-1]$ 合并：\n   $$x[k] = k\\big(u[k-1]-u[k-5]\\big) = u[k-1]+u[k-2]+u[k-3]+u[k-4]-4u[k-5]$$\n3. **后向差分** $\\nabla x[k]=x[k]-x[k-1]$：\n   - $k=1$: $1-0=1$；$k=2$: $2-1=1$；$k=3$: $3-2=1$；$k=4$: $4-3=1$；$k=5$: $0-4=-4$；其余为 $0$。\n   即 $\\nabla x[k] = \\delta[k-1]+\\delta[k-2]+\\delta[k-3]+\\delta[k-4]-4\\delta[k-5]$。\n4. **复合变换 $x[2k-1]$**（Class7 p19）：\n   - $k=1$ 时 $x[2(1)-1]=x[1]=1$\n   - $k=2$ 时 $x[2(2)-1]=x[3]=3$\n   - 其余 $k$ 全为 $0$（$x[2], x[4]$ 被抽取丢失）。"
-            },
-            {
-              "id": "ss_ch01_ex04",
-              "source_type": "slide_example",
-              "source_label": "Class7 [例3] 端点函数值不变法：由 x(2t+2) 求 x(4-2t)",
-              "relevance": "suspected_exam",
-              "linked_kp_ids": [
-                "ss_ch01_kp06"
-              ],
-              "question_md": "已知信号 $x(2t+2)$ 在 $t\\in[0,2]$ 上恒为 $1$，在 $t\\in[2,4]$ 上从 $1$ 线性下降到 $0$，其余时刻为 $0$（来自 Class7 p20）。\n\n试用「端点函数值不变法」求出 $x(4-2t)$ 的波形区间与各转折点。\n\n![连续信号 x(2t+2) 原图（Class7 p20 例3）](assets/ch01/ex04_c7_x2t2.png)",
-              "hint_md": "列出三个关键点 $t_1=0, 2, 4$，分别令 $2t_1+2 = -2t_2+4$ 解出新的横坐标 $t_2$。",
-              "solution_md": "使用**端点函数值不变法**（Class7 p22）：令 $2t_1 + 2 = 4 - 2t_2 \\implies t_2 = \\dfrac{2t_1+2-4}{-2} = 1 - t_1$。\n\n逐点代入：\n- 原起点 $t_1=0$（值 $x(2)=1$） $\\longrightarrow t_2 = 1 - 0 = 1$\n- 原转折点 $t_1=2$（值 $x(6)=1$） $\\longrightarrow t_2 = 1 - 2 = -1$\n- 原终点 $t_1=4$（值 $x(10)=0$） $\\longrightarrow t_2 = 1 - 4 = -3$\n\n因此 $x(4-2t)$ 的非零区间为 $[-3, 1]$：\n- $t\\in[-3,-1]$ 上从 $0$ 线性上升到 $1$；\n- $t\\in[-1,1]$ 上恒为 $1$；\n- 其余时刻为 $0$。"
-            },
-            {
               "id": "ss_ch01_ex05",
               "source_type": "non_textbook",
               "source_label": "第一章自测题 大题1（20分）：周期性判定与周期计算",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch01_kp01"
               ],
@@ -445,7 +420,7 @@
               "id": "ss_ch01_ex06",
               "source_type": "non_textbook",
               "source_label": "第一章自测题 大题2（20分）：能量信号与功率信号判定",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch01_kp02"
               ],
@@ -506,7 +481,7 @@
               "id": "ss_ch01_ex11",
               "source_type": "non_textbook",
               "source_label": "第二章自测题 大题1（16分）& 大题2（20分）：冲激性质计算、连续信号复合变换与求导",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch01_kp04",
                 "ss_ch01_kp06"
@@ -516,23 +491,10 @@
               "solution_md": "**第一部分（大题1）**：\n1. 冲激点 $t_0=2\\in(-\\infty,\\infty)$ 且 $u(2)=1$，结果 $= e^{-4}$。\n2. 取样性质：$\\sin\\!\\left(\\frac{\\pi}{2}\\right)\\delta\\!\\left(t-\\frac{\\pi}{2}\\right) = \\delta\\!\\left(t-\\frac{\\pi}{2}\\right)$。\n3. 先展缩：$\\delta(2-2t)=\\frac{1}{|-2|}\\delta(t-1)=\\frac{1}{2}\\delta(t-1)$，代 $t=1$ 得 $(1+2)\\cdot\\frac{1}{2}\\delta(t-1) = \\dfrac{3}{2}\\delta(t-1)$。\n4. 冲激点 $t_0=6\\notin[-4,3]$，结果 $= 0$。\n\n**第二部分（大题2）**：先写出 $x(t)=2[u(t+1)-u(t)]+\\left(1-\\frac{t}{2}\\right)[u(t)-u(t-2)]+\\delta(t-2)$。\n1. **$x(-2t-5)$**：由 $-2t_2-5=t_1\\Rightarrow t_2=-\\frac{t_1+5}{2}$，原关键点 $-1,0,2$ 映射到 $-2,-2.5,-3.5$；冲激展缩为 $\\delta(-2t-7)=\\frac{1}{2}\\delta(t+3.5)$：\n   - $t=-3.5$：冲激 $\\frac{1}{2}\\delta(t+3.5)$（强度变为 $1/2$）；\n   - $-3.5<t<-2.5$：由 $(-3.5,0)$ 线性上升至 $(-2.5,1)$；\n   - $-2.5<t<-2$：恒为 $2$；其余为 $0$。\n2. **$x(t)+u(t)$**：$-1<t<0$ 为 $2$；$0<t<2$ 为 $2-\\frac{t}{2}$（由 $(0,2)$ 降至 $(2,1)$）；$t=2$ 处保留冲激 $\\delta(t-2)$；$t>2$ 恒为 $1$；$t<-1$ 为 $0$。\n3. **$x(t)\\cdot u(1-t)$**：$u(1-t)$ 只保留 $t<1$ 部分，故 $-1<t<0$ 为 $2$；$0<t<1$ 为 $1-\\frac{t}{2}$（由 $(0,1)$ 降至 $(1,0.5)$）；$t>1$ 为 $0$（$t=2$ 处冲激被截除）。\n4. **$x'(t)$**：逐点求导（间断点产生冲激，斜线段斜率 $-1/2$，冲激求导为冲激偶）：\n   $$x'(t) = 2\\delta(t+1) - \\delta(t) - \\frac{1}{2}[u(t)-u(t-2)] + \\delta'(t-2)$$"
             },
             {
-              "id": "ss_ch01_ex12",
-              "source_type": "non_textbook",
-              "source_label": "第二章自测题 大题3（12分）& 大题6（12分）：波形基本信号表示与奇异信号关系",
-              "relevance": "core_match",
-              "linked_kp_ids": [
-                "ss_ch01_kp04",
-                "ss_ch01_kp07"
-              ],
-              "question_md": "**第一部分（大题3）**：用基本信号（$u(t), r(t), \\delta(t)$）表示下列三个连续信号：\n1. 台阶波形：$-2<t<-1$ 为 $1$，$-1<t<1$ 为 $2$，$1<t<2$ 为 $1$，其余为 $0$。\n2. 锯齿阶梯波：$-1<t<0$ 由 $(-1,0)$ 升至 $(0,1)$；$0<t<1$ 恒为 $1$；$1<t<2$ 由 $(1,0)$ 升至 $(2,1)$；其余为 $0$。\n3. 冲激串：$t=-2$ 强度 $1$，$t=-1$ 强度 $-1$，$t=0$ 强度 $2$，$t=1$ 强度 $1$，$t=2$ 强度 $-1$。\n\n![第二章自测题 大题3(1)(2) 连续信号波形原图（HW2 p7）](assets/ch01/ex12_hw2_q3_12.png)\n![第二章自测题 大题3(3) 冲激串波形原图（HW2 p7）](assets/ch01/ex12_hw2_q3_3.png)\n\n**第二部分（大题6）**：试写出下列基本信号之间的微积分 / 差分求和关系：\n1. 连续：$\\delta(t),\\ u(t),\\ r(t)$ 的关系；\n2. 离散：$\\delta[k],\\ u[k],\\ r[k]$ 的关系（取 $r[k]=k\\,u[k]$）。",
-              "hint_md": "连续波形从左到右逐点累加「幅值跃变 $\\Delta y\\cdot u(t-t_i)$」与「斜率变化 $\\Delta s\\cdot r(t-t_i)$」；离散斜坡满足 $r[k]-r[k-1]=u[k-1]$。",
-              "solution_md": "**第一部分（大题3）**：\n1. $x(t) = u(t+2) + u(t+1) - u(t-1) - u(t-2)$\n2. 逐点累加（$t=-1$ 斜率 $+1$；$t=0$ 斜率 $-1$；$t=1$ 跃变 $-1$ 且斜率 $+1$；$t=2$ 跃变 $-1$ 且斜率 $-1$）：\n   $$x(t) = r(t+1) - r(t) - u(t-1) + r(t-1) - u(t-2) - r(t-2)$$\n3. $x(t) = \\delta(t+2) - \\delta(t+1) + 2\\delta(t) + \\delta(t-1) - \\delta(t-2)$\n\n**第二部分（大题6）**：\n1. **连续奇异信号**：\n   - 微分关系：$r'(t) = u(t),\\quad u'(t) = \\delta(t),\\quad r''(t) = \\delta(t)$；\n   - 积分关系：$u(t) = \\int_{-\\infty}^{t}\\delta(\\tau)\\,\\mathrm{d}\\tau,\\quad r(t) = \\int_{-\\infty}^{t} u(\\tau)\\,\\mathrm{d}\\tau = t\\,u(t)$。\n2. **离散奇异信号**：\n   - 差分关系：$\\delta[k] = u[k] - u[k-1],\\quad u[k-1] = r[k] - r[k-1]$（或前向差分 $u[k] = r[k+1] - r[k]$）；\n   - 求和关系：$u[k] = \\sum_{m=-\\infty}^{k}\\delta[m],\\quad r[k] = k\\,u[k] = \\sum_{m=-\\infty}^{k-1} u[m]$。"
-            },
-            {
               "id": "ss_ch01_ex13",
               "source_type": "non_textbook",
               "source_label": "第二章自测题 大题4（8分）、大题5（20分）& 大题7（12分）：离散序列运算与奇偶分解",
-              "relevance": "suspected_exam",
+              "relevance": "extended",
               "linked_kp_ids": [
                 "ss_ch01_kp06",
                 "ss_ch01_kp07",
@@ -635,13 +597,18 @@
               "source_ref": "Class10 p8-p45; Class11 p34",
               "priority_reason": "连续零状态响应的核心运算，图解法分段、指数卷积通式以及移位/微分/冲激串性质是计算大题常客。",
               "summary": "连续 LTI 系统零状态响应 $y_{zs}(t)=x(t)*h(t)=\\int_{-\\infty}^{\\infty}x(\\tau)h(t-\\tau)\\mathrm{d}\\tau$。计算时灵活选用**解析法**（含阶跃/指数公式）、**图解法**（反折平移分段积分）和**性质法**（移位/微分/分配律）。",
-              "details_md": "1. **图解法四步套路**：\n   - 换元：写出 $x(\\tau)$ 与 $h(\\tau)$；\n   - 反转与平移：将较简单的信号反折为 $h(-\\tau)$，再平移为 $h(t-\\tau)$；\n   - 分段定上下限：根据 $t$ 的取值找出 $x(\\tau)$ 与 $h(t-\\tau)$ 重叠区间；\n   - 分段积分并合并结果（检查两端连续性）。\n2. **起止时间规律**：若 $x(t)$ 仅在 $[t_1,t_2]$ 非零，$h(t)$ 仅在 $[t_3,t_4]$ 非零，则 $x(t)*h(t)$ 仅在 $[t_1+t_3,\\, t_2+t_4]$ 非零。\n3. **矩形脉冲卷积快捷结论**：两个**不等宽**矩形脉冲卷积结果为**等腰梯形**（上底 = 脉宽之差，下底 = 脉宽之和，高 = 两幅值乘积 × 窄脉宽）；**等宽**时为等腰三角形。\n4. **常用解析通式**：\n   - $e^{\\alpha t}u(t) * e^{\\beta t}u(t) = \\begin{cases}\\dfrac{1}{\\beta-\\alpha}(e^{\\beta t}-e^{\\alpha t})u(t), & \\alpha\\ne\\beta \\\\ t e^{\\alpha t}u(t), & \\alpha=\\beta\\end{cases}$\n   - 特别地，令 $\\alpha=0$ 得 $u(t)*e^{\\beta t}u(t)=\\dfrac{1}{\\beta}(e^{\\beta t}-1)u(t)$。\n5. **卷积积分核心性质**：\n   - 代数律：交换律 $x*h=h*x$、分配律、结合律；\n   - 冲激筛选/平移：$x(t)*\\delta(t-T)=x(t-T)$；若 $x_1*x_2=y$，则 $x_1(t-t_1)*x_2(t-t_2)=y(t-t_1-t_2)$；\n   - 微分与积分：$x'(t)*h(t)=x(t)*h'(t)=[x(t)*h(t)]'$；$x(t)*u(t)=\\int_{-\\infty}^{t}x(\\tau)\\mathrm{d}\\tau$；\n   - 等效特性：$x_1(t)*x_2(t)=x_1^{(-1)}(t)*x_2'(t)=x_1'(t)*x_2^{(-1)}(t)$。\n\n![不等宽矩形脉冲卷积梯形律示意图（Class10 p29）](assets/ch02/kp03_rect_conv.png)",
-              "derivation_md": "**指数卷积通式推导**：\n$$e^{\\alpha t}u(t)*e^{\\beta t}u(t) = \\int_{-\\infty}^{\\infty} e^{\\alpha\\tau}u(\\tau)e^{\\beta(t-\\tau)}u(t-\\tau)\\mathrm{d}\\tau = e^{\\beta t}\\int_0^t e^{(\\alpha-\\beta)\\tau}\\mathrm{d}\\tau \\quad (t>0)$$\n当 $\\alpha\\ne\\beta$ 时，积分为 $e^{\\beta t}\\cdot\\dfrac{e^{(\\alpha-\\beta)t}-1}{\\alpha-\\beta}=\\dfrac{e^{\\beta t}-e^{\\alpha t}}{\\beta-\\alpha}$；当 $\\alpha=\\beta$ 时，积分为 $e^{\\alpha t}\\cdot t$。",
+              "details_md": "1. **卷积积分定义式（含交换律）**：\n   $$y_{zs}(t)=x(t)*h(t)=\\int_{-\\infty}^{\\infty}x(\\tau)h(t-\\tau)\\mathrm{d}\\tau=\\int_{-\\infty}^{\\infty}h(\\tau)x(t-\\tau)\\mathrm{d}\\tau$$\n   换元时尽量把表达式**更简单**的信号反折平移为 $h(t-\\tau)$（或 $x(t-\\tau)$），计算量最小。\n2. **定义法（解析法）定上下限四步走**（对接 Class10 p13 及自测题 3(b)）：\n   - **列不等式**：把 $x(\\tau)$ 与 $h(t-\\tau)$ 中的阶跃/截断因子翻译成 $\\tau$ 的取值范围：\n     - $u(\\tau)\\Rightarrow \\tau\\ge 0$，$u(t-\\tau)\\Rightarrow \\tau\\le t$；\n     - 截断区间 $u(\\tau-a)-u(\\tau-b)\\Rightarrow a\\le\\tau\\le b$；反折平移后的 $[c,d]$ 变为 $c\\le t-\\tau\\le d \\iff t-d\\le\\tau\\le t-c$。\n   - **取交集并分段**：积分下限取 $\\tau_{\\min}=\\max(\\text{各下界})$，上限取 $\\tau_{\\max}=\\min(\\text{各上界})$，由 $\\tau_{\\min}\\le\\tau_{\\max}$ 确定 $t$ 的分段区间（无交集段直接为 $0$）。\n   - **去阶跃直接积分**：在每段有效区间内去掉阶跃因子，按定积分直接算出关于 $t$ 的表达式。\n   - **合并与自检**：合并分段结果（或写成带 $u(t-t_0)$ 的闭合式），检查无冲激处各分段点左右极限连续性。\n3. **常见连续奇异信号卷积速查表**：\n\n   | 卷积表达式 | 结果 | 常用说明 |\n   |---|---|---|\n   | $x(t)*\\delta(t)$ | $x(t)$ | 单位冲激是卷积的单位元 |\n   | $x(t)*\\delta(t-T)$ | $x(t-T)$ | 筛选/移位性质 |\n   | $\\delta(t-t_1)*\\delta(t-t_2)$ | $\\delta(t-t_1-t_2)$ | 冲激相卷时移相加 |\n   | $x(t)*\\delta'(t)$ | $x'(t)$ | 推广：$x(t)*\\delta^{(n)}(t)=x^{(n)}(t)$ |\n   | $x(t)*u(t)$ | $\\int_{-\\infty}^{t}x(\\tau)\\mathrm{d}\\tau$ | 积分性质（求累积面积） |\n   | $u(t)*u(t)$ | $r(t)=t\\,u(t)$ | 阶跃自卷得单位斜坡 |\n   | $u(t-t_1)*u(t-t_2)$ | $r(t-t_1-t_2)=(t-t_1-t_2)u(t-t_1-t_2)$ | 矩形脉冲折线法高频必用 |\n   | $u(t)*r(t)$ | $\\frac{1}{2}t^2 u(t)$ | 对 $r(t)$ 积分得二次斜坡 |\n   | $u(t)*e^{\\beta t}u(t)$ | $\\frac{1}{\\beta}(e^{\\beta t}-1)u(t)$（$\\beta\\ne 0$） | 指数通式令 $\\alpha=0$ 的特例 |\n\n4. **图解法四步套路、起止时间规律与矩形脉冲结论**：\n   - 图解法：换元写出 $x(\\tau)$ 与 $h(\\tau)$ → 将较简单的信号反折为 $h(-\\tau)$ 并平移为 $h(t-\\tau)$ → 按 $t$ 的取值找出重叠区间定上下限 → 分段积分并检查端点连续性。\n   - 起止时间规律：若 $x(t)$ 仅在 $[t_1,t_2]$ 非零，$h(t)$ 仅在 $[t_3,t_4]$ 非零，则 $x(t)*h(t)$ 仅在 $[t_1+t_3,\\, t_2+t_4]$ 非零。\n   - 矩形脉冲卷积快捷结论：两个**不等宽**矩形脉冲卷积结果为**等腰梯形**（上底 = 脉宽之差，下底 = 脉宽之和，高 = 两幅值乘积 × 窄脉宽）；**等宽**时为等腰三角形。\n5. **常用指数解析通式与卷积积分核心性质**：\n   - 指数卷积通式：$e^{\\alpha t}u(t) * e^{\\beta t}u(t) = \\begin{cases}\\dfrac{1}{\\beta-\\alpha}(e^{\\beta t}-e^{\\alpha t})u(t), & \\alpha\\ne\\beta \\\\ t e^{\\alpha t}u(t), & \\alpha=\\beta\\end{cases}$\n   - 代数律：交换律 $x*h=h*x$、分配律、结合律；\n   - 移位特性：若 $x_1*x_2=y$，则 $x_1(t-t_1)*x_2(t-t_2)=y(t-t_1-t_2)$；\n   - 微分与积分：$x'(t)*h(t)=x(t)*h'(t)=[x(t)*h(t)]'$；$x(t)*u(t)=\\int_{-\\infty}^{t}x(\\tau)\\mathrm{d}\\tau$；\n   - 等效特性：$x_1(t)*x_2(t)=x_1^{(-1)}(t)*x_2'(t)=x_1'(t)*x_2^{(-1)}(t)$。\n\n![不等宽矩形脉冲卷积梯形律示意图（Class10 p29）](assets/ch02/kp03_rect_conv.png)",
+              "derivation_md": "**阶跃自卷推导**：\n$$u(t)*u(t)=\\int_{-\\infty}^{\\infty}u(\\tau)u(t-\\tau)\\mathrm{d}\\tau$$\n由 $u(\\tau)\\Rightarrow \\tau\\ge 0$、$u(t-\\tau)\\Rightarrow \\tau\\le t$，仅当 $t\\ge 0$ 时积分区间 $[0,t]$ 非空，故 $u(t)*u(t)=\\int_0^t 1\\,\\mathrm{d}\\tau=t\\,u(t)=r(t)$。\n\n**指数卷积通式推导**：\n$$e^{\\alpha t}u(t)*e^{\\beta t}u(t) = \\int_{-\\infty}^{\\infty} e^{\\alpha\\tau}u(\\tau)e^{\\beta(t-\\tau)}u(t-\\tau)\\mathrm{d}\\tau = e^{\\beta t}\\int_0^t e^{(\\alpha-\\beta)\\tau}\\mathrm{d}\\tau \\quad (t>0)$$\n当 $\\alpha\\ne\\beta$ 时，积分为 $e^{\\beta t}\\cdot\\dfrac{e^{(\\alpha-\\beta)t}-1}{\\alpha-\\beta}=\\dfrac{e^{\\beta t}-e^{\\alpha t}}{\\beta-\\alpha}$；当 $\\alpha=\\beta$ 时，积分为 $e^{\\alpha t}\\cdot t$。",
               "key_formulas": [
                 {
                   "label": "卷积积分定义",
                   "latex_md": "$$y_{zs}(t)=x(t)*h(t)=\\int_{-\\infty}^{\\infty}x(\\tau)h(t-\\tau)\\mathrm{d}\\tau$$",
                   "note": "两信号非零区间相加即可提前锁定结果支撑区间 $[t_1+t_3,\\,t_2+t_4]$。"
+                },
+                {
+                  "label": "常见连续奇异信号卷积",
+                  "latex_md": "$$x*\\delta(t-T)=x(t-T),\\quad x*\\delta^{(n)}=x^{(n)},\\quad u*u=r(t),\\quad u(t-t_1)*u(t-t_2)=r(t-t_1-t_2),\\quad x*u=\\int_{-\\infty}^{t}x(\\tau)\\mathrm{d}\\tau$$",
+                  "note": "自测题与矩形/分段脉冲折线法高频直接套用。"
                 },
                 {
                   "label": "指数阶跃卷积通式",
@@ -667,7 +634,7 @@
               "source_ref": "Class9 p4-p13; Class11 p35-p49",
               "priority_reason": "Class11 综合大题明确考察完全响应的不同分解方式，以及利用线性+时不变性快速求平移缩放激励下的新响应。",
               "summary": "LTI 系统完全响应满足三种常见分解：**零输入 + 零状态**（物理来源）、**固有 + 强迫**（与特征根/输入相关）、**暂态 + 稳态**（$t\\to\\infty$ 是否趋于 0）。初始状态不变时，若激励线性平移 $x_1(t)=a x(t-t_0)$，只需变换零状态响应。",
-              "details_md": "1. **三种分解视角**：\n   - $y(t) = y_{zi}(t) + y_{zs}(t)$：零输入由初始状态（$t\\ge 0^-$）决定，零状态由激励（$t>0$ 或乘 $u(t)$）决定。\n   - $y(t) = y_{\\text{固有}}(t) + y_{\\text{强迫}}(t)$：固有响应由微分方程特征根决定（含 $y_{zi}$ 及 $y_{zs}$ 中与特征根同形式的项），强迫响应与输入信号形式对应。\n   - $y(t) = y_{\\text{暂态}}(t) + y_{\\text{稳态}}(t)$：暂态响应在 $t\\to\\infty$ 时趋近 $0$；稳态响应不趋近 $0$。\n2. **激励线性平移捷径（Class11 p44–49）**：\n   - 初始状态不变 $\\implies y_{zi}(t)$ 保持不变；\n   - 若 $x_1(t)=a\\,x(t-t_0)$，利用 LTI 线性与时不变性得 $y_{1zs}(t)=a\\,y_{zs}(t-t_0)$；\n   - 新完全响应：$y_1(t)=y_{zi}(t)+a\\,y_{zs}(t-t_0)$。",
+              "details_md": "1. **三种分解视角**：\n   - $y(t) = y_{zi}(t) + y_{zs}(t)$：零输入由初始状态（$t\\ge 0^-$）决定，零状态由激励（$t>0$ 或乘 $u(t)$）决定。\n   - $y(t) = y_{\\text{固有}}(t) + y_{\\text{强迫}}(t)$：固有响应由微分方程特征根决定（含 $y_{zi}$ 及 $y_{zs}$ 中与特征根同形式的项），强迫响应与输入信号形式对应。\n   - $y(t) = y_{\\text{暂态}}(t) + y_{\\text{稳态}}(t)$：暂态响应在 $t\\to\\infty$ 时趋近 $0$；稳态响应不趋近 $0$。\n   - **三种响应分解关系速查**（对齐笔记 p11）：\n     $$y(t) = y_{zi}(t) + y_{zs}(t) = y_{\\text{自由}}(t) + y_{\\text{强迫}}(t) = y_{\\text{暂态}}(t) + y_{\\text{稳态}}(t)$$\n     其中 **$y_{zi} \\subset y_{\\text{自由}}$**（自由/固有响应只取决于特征根形式，系数由初值与激励共同决定），**$y_{zs} = y_{zs}\\text{中的自由分量} + y_{\\text{强迫}}$**；稳定系统中 $y_{\\text{自由}}$ 即为暂态响应，$t\\to\\infty$ 不为零的部分为稳态响应。\n2. **激励线性平移捷径（Class11 p44–49）**：\n   - 初始状态不变 $\\implies y_{zi}(t)$ 保持不变；\n   - 若 $x_1(t)=a\\,x(t-t_0)$，利用 LTI 线性与时不变性得 $y_{1zs}(t)=a\\,y_{zs}(t-t_0)$；\n   - 新完全响应：$y_1(t)=y_{zi}(t)+a\\,y_{zs}(t-t_0)$。",
               "derivation_md": "",
               "key_formulas": [
                 {
@@ -687,7 +654,7 @@
                 "必考"
               ],
               "source_ref": "Class11 p4-p21",
-              "priority_reason": "级联/并联等效 $h(t)$ 与因果性/BIBO 稳定性判定几乎每套期末试卷必出（常作为综合大题最后一问）。",
+              "priority_reason": "【命中去年期末第1题】级联/并联等效 $h(t)$ 与因果性/BIBO 稳定性判定几乎每套期末试卷必出（去年第 1 题即为课本原题型）。",
               "summary": "连续 LTI 系统的全部时域特性都浓缩在 $h(t)$ 中：**级联卷积、并联相加**；**因果** $\\iff h(t)=0\\ (t<0)$；**BIBO 稳定** $\\iff$ 绝对可积 $\\int_{-\\infty}^{\\infty}|h(\\tau)|\\mathrm{d}\\tau < \\infty$。",
               "details_md": "1. **子系统互联**：\n   - 级联：$h(t)=h_1(t)*h_2(t)$；\n   - 并联：$h(t)=h_1(t)+h_2(t)$。\n2. **因果性充要条件**：\n   $$h(t)=0,\\quad t<0$$\n3. **BIBO 稳定性充要条件**：\n   $$\\int_{-\\infty}^{\\infty}|h(\\tau)|\\mathrm{d}\\tau = S < +\\infty$$\n   - 典型结论：对 $h(t)=e^{at}u(t)$，当 **$a<0$** 时 $\\int_0^\\infty e^{a\\tau}\\mathrm{d}\\tau = -1/a < \\infty$（**稳定**）；当 **$a\\ge 0$** 时积分发散（**不稳定**）。\n   - 若 $h(t)$ 含有限长冲激或有限支撑有界信号，必绝对可积（稳定）。\n\n![连续 LTI 系统级联等效示意图（Class11 p8）](assets/ch02/kp05_cascade.png)\n![连续 LTI 系统并联等效示意图（Class11 p10）](assets/ch02/kp05_parallel.png)",
               "derivation_md": "",
@@ -732,15 +699,20 @@
                 "必考"
               ],
               "source_ref": "Class13 p6-p49; Class14 p32-p35",
-              "priority_reason": "离散 LTI 综合计算大题第二、三问核心：用等效初始条件法递推求 $h[k]$，用列表/移位叠加或指数卷积公式求 $y_{zs}[k]$。",
+              "priority_reason": "【命中去年期末第2题】离散卷积是去年回忆特别强调的硬核课本原题（未提前练过考场极易算错分段与反因果限）；同时覆盖用等效初始条件法递推求 $h[k]$。",
               "summary": "因果离散系统的 $h[k]$ 满足零状态（$h[-1]=\\cdots=h[-n]=0$）下的 $\\delta[k]$ 激励方程，常用**等效初始条件法**递推出 $h[0],h[1],\\dots$ 定齐次解系数。离散零状态响应为卷积和 $y_{zs}[k]=x[k]*h[k]=\\sum_{n=-\\infty}^{\\infty}x[n]h[k-n]$。",
-              "details_md": "1. **求 $h[k]$ 的等效初始条件法（针对 $k\\ge 0$）**：\n   - 对方程 $\\sum_{i=0}^{n}a_i h[k-i]=\\sum_{j=0}^{m}b_j\\delta[k-j]$，由因果性知 $h[-1]=h[-2]=\\cdots=h[-n]=0$；\n   - 逐点递推出 $h[0], h[1], \\dots, h[n-1]$（注意若 $m\\ge n$，齐次形式从 $k>m-n$ 才开始成立，或含冲激项 $\\sum_{j=0}^{m-n}A_j\\delta[k-j]$）；\n   - 将等效初始值代入齐次通解形式解出待定系数，最终乘上 $u[k]$。\n2. **卷积和四大计算方法**：\n   - **指数序列通式（Class14 p35 高频必背！）**：\n     $$\\alpha^k u[k] * \\beta^k u[k] = \\begin{cases}\\dfrac{\\beta^{k+1}-\\alpha^{k+1}}{\\beta-\\alpha}u[k], & \\alpha\\ne\\beta \\\\ (k+1)\\alpha^k u[k], & \\alpha=\\beta\\end{cases}$$\n   - **列表法 / 不进位乘法**（有限长因果序列最快）：写出系数表，按斜对角线求和。\n   - **脉冲分解移位叠加法**（Class13 p49）：将较短序列写成 $\\sum x[m]\\delta[k-m]$，再用 $h[k]*\\delta[k-m]=h[k-m]$ 对齐相加。\n   - **起止下标规律**：若 $x[k]$ 支撑为 $[N_1,N_2]$、$h[k]$ 支撑为 $[M_1,M_2]$，则结果支撑为 $[N_1+M_1,\\,N_2+M_2]$，总长度为 $L_x+L_h-1$。\n3. **卷积和性质**：交换律、结合律、分配律、位移特性 $x[k]*\\delta[k-m]=x[k-m]$。",
+              "details_md": "1. **求 $h[k]$ 的等效初始条件法（针对 $k\\ge 0$）**：\n   - 对方程 $\\sum_{i=0}^{n}a_i h[k-i]=\\sum_{j=0}^{m}b_j\\delta[k-j]$，由因果性知 $h[-1]=h[-2]=\\cdots=h[-n]=0$；\n   - 逐点递推出 $h[0], h[1], \\dots, h[n-1]$（注意若 $m\\ge n$，齐次形式从 $k>m-n$ 才开始成立，或含冲激项 $\\sum_{j=0}^{m-n}A_j\\delta[k-j]$）；\n   - 将等效初始值代入齐次通解形式解出待定系数，最终乘上 $u[k]$。\n2. **卷积和定义式与定义法（解析分段求和）**（对接 Class13 p30 及自测题 6(1)）：\n   $$y_{zs}[k]=x[k]*h[k]=\\sum_{n=-\\infty}^{\\infty}x[n]h[k-n]=\\sum_{n=-\\infty}^{\\infty}h[n]x[k-n]$$\n   - **列不等式定求和上下限**：由 $u[n]\\Rightarrow n\\ge 0$、$u[k-n]\\Rightarrow n\\le k$；对有限截断序列，由 $u[n]-u[n-N]\\Rightarrow 0\\le n\\le N-1$、$u[k-n]-u[k-n-N]\\Rightarrow k-N+1\\le n\\le k$。\n   - **取交集并分段**：按 $k$ 的取值确定有效区间 $[n_{\\min},\\,n_{\\max}]$（无交集段直接为 $0$），例如两等长因果序列 $[0,N-1]$ 相卷分为 $0\\le k\\le N-1$（$0\\le n\\le k$）与 $N\\le k\\le 2N-2$（$k-N+1\\le n\\le N-1$）两段。\n   - **反因果 / 双边离散卷积定限口诀**：统一把所有阶跃约束化成关于求和变量 $n$ 的不等式，**下限取 $\\max$（各下界），上限取 $\\min$（各上界）**；凡遇到含 $u[k-n]$ 与 $u[-n-1]$ 或 $u[n-a]$ 与 $u[b-k+n]$ 的组合，先画 $n$ 轴数轴找交点再分段，并在边界 $k$ 值处代入逐项核验！\n   - **等比数列求和公式**：\n     $$\\sum_{n=n_1}^{n_2}q^n=\\frac{q^{n_1}-q^{n_2+1}}{1-q}\\quad(q\\ne 1)$$\n3. **常见离散奇异信号卷积和速查表**：\n\n   | 卷积和表达式 | 结果 | 常用说明 |\n   |---|---|---|\n   | $x[k]*\\delta[k]$ | $x[k]$ | 单位脉冲是卷积和单位元 |\n   | $x[k]*\\delta[k-m]$ | $x[k-m]$ | 移位/筛选性质 |\n   | $\\delta[k-m]*\\delta[k-n]$ | $\\delta[k-m-n]$ | 脉冲相卷时移相加 |\n   | $x[k]*u[k]$ | $\\sum_{n=-\\infty}^{k}x[n]$ | 累加性质 |\n   | $u[k]*u[k]$ | $(k+1)u[k]$ | 阶跃自卷得斜坡序列 |\n   | $u[k-N_1]*u[k-N_2]$ | $(k-N_1-N_2+1)u[k-N_1-N_2]$ | 移位阶跃卷积和 |\n   | $u[k]*\\alpha^k u[k]$ | $\\frac{1-\\alpha^{k+1}}{1-\\alpha}u[k]$（$\\alpha\\ne 1$） | 指数通式令 $\\beta=1$ 的特例 |\n\n4. **卷积和快捷方法与性质**：\n   - **指数序列通式（Class14 p35 高频必背！）**：\n     $$\\alpha^k u[k] * \\beta^k u[k] = \\begin{cases}\\dfrac{\\beta^{k+1}-\\alpha^{k+1}}{\\beta-\\alpha}u[k], & \\alpha\\ne\\beta \\\\ (k+1)\\alpha^k u[k], & \\alpha=\\beta\\end{cases}$$\n   - **列表法 / 不进位乘法**（有限长因果序列最快）：写出系数表，按斜对角线求和。\n   - **脉冲分解移位叠加法**（Class13 p49）：将较短序列写成 $\\sum x[m]\\delta[k-m]$，再用 $h[k]*\\delta[k-m]=h[k-m]$ 对齐相加。\n   - **起止下标规律**：若 $x[k]$ 支撑为 $[N_1,N_2]$、$h[k]$ 支撑为 $[M_1,M_2]$，则结果支撑为 $[N_1+M_1,\\,N_2+M_2]$，总长度为 $L_x+L_h-1$。\n   - **卷积和性质**：交换律、结合律、分配律、位移特性 $x[k]*\\delta[k-m]=x[k-m]$。",
               "derivation_md": "**指数卷积和通式推导**：\n$$\\alpha^k u[k]*\\beta^k u[k]=\\sum_{n=0}^{k}\\alpha^n\\beta^{k-n}=\\beta^k\\sum_{n=0}^{k}\\left(\\frac{\\alpha}{\\beta}\\right)^n=\\begin{cases}\\beta^k\\dfrac{1-(\\alpha/\\beta)^{k+1}}{1-\\alpha/\\beta}=\\dfrac{\\beta^{k+1}-\\alpha^{k+1}}{\\beta-\\alpha}, & \\alpha\\ne\\beta \\\\ (k+1)\\alpha^k, & \\alpha=\\beta\\end{cases}\\quad(k\\ge 0)$$",
               "key_formulas": [
                 {
                   "label": "卷积和定义",
                   "latex_md": "$$y_{zs}[k]=x[k]*h[k]=\\sum_{n=-\\infty}^{\\infty}x[n]h[k-n]$$",
                   "note": "有限长序列结果长度为 $L_x+L_h-1$，起点为两序列起点之和。"
+                },
+                {
+                  "label": "常见离散奇异信号卷积和",
+                  "latex_md": "$$x[k]*\\delta[k-m]=x[k-m],\\quad x[k]*u[k]=\\sum_{n=-\\infty}^{k}x[n],\\quad u[k]*u[k]=(k+1)u[k],\\quad u[k]*\\alpha^k u[k]=\\frac{1-\\alpha^{k+1}}{1-\\alpha}u[k]$$",
+                  "note": "自测题大题 2、大题 8 中求 $u[k]*h[k]$ 直接套用。"
                 },
                 {
                   "label": "离散指数卷积和通式",
@@ -752,13 +724,14 @@
             {
               "id": "ss_ch02_kp08",
               "title": "由 h[k] 判定离散 LTI 系统互联、因果性与稳定性",
-              "tier": "A",
+              "tier": "S",
               "tags": [
                 "公式",
-                "判定"
+                "判定",
+                "必考"
               ],
               "source_ref": "Class14 p14-p27, p46-p48",
-              "priority_reason": "与连续系统完全对偶，常作为离散综合大题最后一问考察绝对可和性判定，以及系统级联/并联等效 $h[k]$。",
+              "priority_reason": "【命中去年期末第1题】与连续系统完全对偶，直接对应奥本海姆 2.28 课本原题（由 $h[n]$ 判因果与稳定），由 A 级升为 S 级。",
               "summary": "离散 LTI 系统中：**级联** $h[k]=h_1[k]*h_2[k]$、**并联** $h[k]=h_1[k]+h_2[k]$；**因果** $\\iff h[k]=0\\ (k<0)$；**BIBO 稳定** $\\iff$ 绝对可和 $\\sum_{k=-\\infty}^{\\infty}|h[k]| < \\infty$。",
               "details_md": "1. **子系统互联**：级联卷积 $h_1[k]*h_2[k]$，并联相加 $h_1[k]+h_2[k]$。\n2. **因果性充要条件**：$h[k]=0,\\ k<0$。\n3. **BIBO 稳定性充要条件**：\n   $$\\sum_{k=-\\infty}^{\\infty}|h[k]| = S < +\\infty$$\n   - 有限长序列（FIR）必绝对可和 $\\implies$ **一定稳定**。\n   - 因果指数序列 $h[k]=a^k u[k]$：$|a|<1$ 时 $\\sum_{k=0}^\\infty |a|^k = \\frac{1}{1-|a|}<\\infty$（**稳定**）；$|a|\\ge 1$ 时发散（**不稳定**）。\n4. **系统分析三类问题（Class14 p46–47）**：已知 $x,H$ 求 $y$（正问题/分析）；已知 $y,H$ 求 $x$ 或已知 $x,y$ 求 $H$（逆问题/控制与设计）。",
               "derivation_md": "",
@@ -776,7 +749,7 @@
               "id": "ss_ch02_ex01",
               "source_type": "slide_example",
               "source_label": "Class8 p32-p43 例题：连续微分方程经典法（非共振 vs 共振）",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch02_kp01"
               ],
@@ -788,7 +761,7 @@
               "id": "ss_ch02_ex02",
               "source_type": "slide_example",
               "source_label": "Class9 p25-p26 & p34-p39 例题：共轭复根零输入响应与含导数项冲激平衡法",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch02_kp01",
                 "ss_ch02_kp02"
@@ -796,18 +769,6 @@
               "question_md": "1. 已知某连续 LTI 系统微分方程为 $y''(t)+2y'(t)+5y(t)=4x(t)\\ (t>0)$，初始状态 $y(0^-)=1,\\ y'(0^-)=3$，求零输入响应 $y_{zi}(t)$。\n2. 已知某连续 LTI 系统微分方程为 $y'(t)+3y(t)=2x(t)+x'(t)\\ (t>0)$，用冲激平衡法求冲激响应 $h(t)$。",
               "hint_md": "第 (1) 问为共轭复根 $s_{1,2}=-1\\pm 2j$；第 (2) 问 $n=m=1$，需设 $h(t)=A e^{-3t}u(t)+B\\delta(t)$。",
               "solution_md": "**1. 共轭复根零输入响应**：\n特征方程 $s^2+2s+5=0 \\Rightarrow s_{1,2}=-1\\pm 2j$，故设\n$$y_{zi}(t)=e^{-t}(K_1\\cos 2t+K_2\\sin 2t),\\quad t\\ge 0^-$$\n求导得 $y'_{zi}(0^-)=-K_1+2K_2$。代入初始状态：\n$$\\begin{cases}y_{zi}(0^-)=K_1=1 \\\\ y'_{zi}(0^-)=-K_1+2K_2=3\\end{cases}\\implies K_1=1,\\ K_2=2$$\n故\n$$y_{zi}(t)=e^{-t}(\\cos 2t+2\\sin 2t),\\quad t\\ge 0^-$$\n\n**2. 含输入导数项的冲激平衡法**：\n冲激响应满足 $h'(t)+3h(t)=2\\delta(t)+\\delta'(t)$。由于左端阶数 $n=1$ 等于右端阶数 $m=1$，设\n$$h(t)=A e^{-3t}u(t)+B\\delta(t)$$\n求导得 $h'(t)=-3A e^{-3t}u(t)+A\\delta(t)+B\\delta'(t)$，代入方程：\n$$(A+3B)\\delta(t)+B\\delta'(t)=2\\delta(t)+\\delta'(t)$$\n平衡两端系数得 $B=1,\\ A+3B=2 \\Rightarrow A=-1$，故\n$$h(t)=-e^{-3t}u(t)+\\delta(t)$$"
-            },
-            {
-              "id": "ss_ch02_ex03",
-              "source_type": "slide_example",
-              "source_label": "Class10 p29-p31 & p42 例题：不等宽矩形脉冲卷积积分",
-              "relevance": "core_match",
-              "linked_kp_ids": [
-                "ss_ch02_kp03"
-              ],
-              "question_md": "已知连续信号 $x(t)=u(t)-u(t-2)$，$h(t)=u(t)-u(t-1)$，计算卷积积分 $y(t)=x(t)*h(t)$，写出分段表达式并说明波形特征。",
-              "hint_md": "可用图解法按 $t$ 分 4 段讨论（$t<0$、$0\\le t<1$、$1\\le t<2$、$2\\le t<3$、$t\\ge 3$），也可利用平移与微分性质秒解！",
-              "solution_md": "**解法一：图解法（分段积分）**\n固定 $x(\\tau)=u(\\tau)-u(\\tau-2)$（支撑 $[0,2]$），反折平移得 $h(t-\\tau)$（支撑 $[t-1,t]$）。由起止时间规律知结果支撑为 $[0,3]$：\n- $t<0$ 或 $t\\ge 3$：无重叠，$y(t)=0$；\n- $0\\le t<1$：重叠区间 $[0,t]$，$y(t)=\\int_0^t 1\\,\\mathrm{d}\\tau=t$；\n- $1\\le t<2$：重叠区间 $[t-1,t]$，$y(t)=\\int_{t-1}^{t}1\\,\\mathrm{d}\\tau=1$；\n- $2\\le t<3$：重叠区间 $[t-1,2]$，$y(t)=\\int_{t-1}^{2}1\\,\\mathrm{d}\\tau=3-t$。\n\n综上：\n$$y(t)=\\begin{cases}t, & 0\\le t<1 \\\\ 1, & 1\\le t<2 \\\\ 3-t, & 2\\le t<3 \\\\ 0, & \\text{其他}\\end{cases}$$\n\n**解法二：微分与平移性质速算**：\n$x'(t)=\\delta(t)-\\delta(t-2)$，$h'(t)=\\delta(t)-\\delta(t-1)$，且 $u(t)*u(t)=r(t)$，故\n$$y(t)=[u(t)-u(t-2)]*[u(t)-u(t-1)]=r(t)-r(t-1)-r(t-2)+r(t-3)$$\n**波形特征**：等腰梯形脉冲（下底 $=2+1=3$，上底 $=2-1=1$，高 $=1$）。"
             },
             {
               "id": "ss_ch02_ex04",
@@ -840,23 +801,10 @@
               "solution_md": "**1. 零输入响应 $y_{zi}[k]$**：\n特征方程 $r^2-3r+2=0 \\Rightarrow r_1=1,\\ r_2=2$，设 $y_{zi}[k]=A+B\\cdot 2^k$。代入 $y[-1],y[-2]$：\n$$\\begin{cases}A+\\dfrac{B}{2}=3 \\\\ A+\\dfrac{B}{4}=1\\end{cases}\\implies A=-1,\\ B=8$$\n故 $y_{zi}[k]=-1+8\\cdot 2^k,\\ k\\ge 0$。\n\n**2. 单位脉冲响应 $h[k]$**：\n系统因果，有 $h[-1]=h[-2]=0$。由 $h[k]-3h[k-1]+2h[k-2]=\\delta[k]$ 递推等效初值：\n- $h[0]=\\delta[0]+3h[-1]-2h[-2]=1$\n- $h[1]=\\delta[1]+3h[0]-2h[-1]=3$\n设 $h[k]=(C+D\\cdot 2^k)u[k]$，代入 $h[0]=1,\\ h[1]=3$：\n$$\\begin{cases}C+D=1 \\\\ C+2D=3\\end{cases}\\implies C=-1,\\ D=2$$\n故 $h[k]=(2\\cdot 2^k-1)u[k]$。\n\n**3. 零状态响应 $y_{zs}[k]$**：\n套用通式 $\\alpha^k u[k]*\\beta^k u[k]=\\dfrac{\\beta^{k+1}-\\alpha^{k+1}}{\\beta-\\alpha}u[k]$：\n$$\\begin{aligned}y_{zs}[k]&=3^k u[k]*(2\\cdot 2^k-1)u[k]\\\\&=\\left[2\\cdot\\frac{3^{k+1}-2^{k+1}}{3-2}-\\frac{3^{k+1}-1^{k+1}}{3-1}\\right]u[k]\\\\&=\\left(6\\cdot 3^k-4\\cdot 2^k-\\frac{3}{2}\\cdot 3^k+\\frac{1}{2}\\right)u[k]=\\left(\\frac{9}{2}\\cdot 3^k-4\\cdot 2^k+\\frac{1}{2}\\right)u[k]\\end{aligned}$$\n\n**4. 完全响应及分解**（$k\\ge 0$）：\n$$y[k]=y_{zi}[k]+y_{zs}[k]=\\frac{9}{2}\\cdot 3^k+4\\cdot 2^k-\\frac{1}{2},\\quad k\\ge 0$$\n- 固有响应 $y_{\\text{固有}}[k]=4\\cdot 2^k-\\frac{1}{2}$，强迫响应 $y_{\\text{强迫}}[k]=\\frac{9}{2}\\cdot 3^k$；\n- 由于 $k\\to\\infty$ 时各项均不趋于 $0$，故 $y_{\\text{暂态}}[k]=0$，$y_{\\text{稳态}}[k]=y[k]$。\n\n**5. 稳定性判定**：\n$$\\sum_{k=-\\infty}^{\\infty}|h[k]|=\\sum_{k=0}^{\\infty}(2\\cdot 2^k-1)=\\infty$$\n故该离散系统为**不稳定系统**。\n\n**6. 激励改为 $x_1[k]=0.5\\cdot 3^{k-1}u[k-1]=0.5x[k-1]$**：\n$$y_{1zs}[k]=0.5y_{zs}[k-1]=\\left(\\frac{9}{4}\\cdot 3^{k-1}-2\\cdot 2^{k-1}+\\frac{1}{4}\\right)u[k-1]$$\n新完全响应：\n$$y_1[k]=(-1+8\\cdot 2^k)u[k]+\\left(\\frac{9}{4}\\cdot 3^{k-1}-2\\cdot 2^{k-1}+\\frac{1}{4}\\right)u[k-1],\\quad k\\ge 0$$"
             },
             {
-              "id": "ss_ch02_ex06",
-              "source_type": "slide_example",
-              "source_label": "Class13 p49 & Class14 p22-p27 例题：有限长卷积和与离散因果稳定判定",
-              "relevance": "core_match",
-              "linked_kp_ids": [
-                "ss_ch02_kp07",
-                "ss_ch02_kp08"
-              ],
-              "question_md": "1. 计算有限长序列 $x[k]=\\{1,\\,0,\\,\\underset{\\uparrow}{2},\\,4\\}$ 与 $h[k]=\\{1,\\,\\underset{\\uparrow}{4},\\,5,\\,3\\}$ 的卷积和 $y[k]=x[k]*h[k]$（箭头表示 $k=0$ 的位置）。\n2. 分别判断以下两个离散 LTI 系统的因果性与 BIBO 稳定性：\n   - (a) $h_a[k]=\\cos\\!\\left(\\frac{\\pi}{2}k\\right)u[k]$；\n   - (b) $h_b[k]=2^k\\{u[k]-u[k-3]\\}$。",
-              "hint_md": "第 (1) 问把 $x[k]$ 分解为 $\\delta[k+2]+2\\delta[k]+4\\delta[k-1]$ 后利用移位叠加对齐；第 (2) 问核对 $k<0$ 是否为 0 及绝对和是否有限。",
-              "solution_md": "**1. 有限长卷积和（脉冲分解移位叠加法）**：\n由箭头位置知 $x[k]=\\delta[k+2]+2\\delta[k]+4\\delta[k-1]$（支撑 $[-2,1]$），$h[k]$ 支撑 $[-1,2]$，故 $y[k]$ 支撑为 $[-3,3]$（共 $4+4-1=7$ 点）。\n$$y[k]=x[k]*h[k]=h[k+2]+2h[k]+4h[k-1]$$\n按 $k=-3,-2,-1,0,1,2,3$ 对齐相加：\n| $k$ | $-3$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ |\n|---|---|---|---|---|---|---|---|\n| $h[k+2]$ | $1$ | $4$ | $5$ | $3$ | $0$ | $0$ | $0$ |\n| $2h[k]$ | $0$ | $0$ | $2$ | $8$ | $10$ | $6$ | $0$ |\n| $4h[k-1]$ | $0$ | $0$ | $0$ | $4$ | $16$ | $20$ | $12$ |\n| **$y[k]$** | **$1$** | **$4$** | **$7$** | **$15$** | **$26$** | **$26$** | **$12$** |\n\n故 $y[k]=\\{1,\\,4,\\,7,\\,\\underset{\\uparrow}{15},\\,26,\\,26,\\,12\\}$。\n\n**2. 因果性与稳定性判定**：\n- **(a)** $h_a[k]=\\cos\\!\\left(\\frac{\\pi}{2}k\\right)u[k]$：当 $k<0$ 时 $u[k]=0\\Rightarrow h_a[k]=0$，故**因果**；但 $\\sum_{k=0}^{\\infty}\\left|\\cos\\!\\left(\\frac{\\pi}{2}k\\right)\\right|=1+0+1+0+\\cdots=\\infty$，故**不稳定**。\n- **(b)** $h_b[k]=2^k\\{u[k]-u[k-3]\\}$：仅在 $k=0,1,2$ 非零，故 $k<0$ 时为 $0$（**因果**）；且 $\\sum_{k=-\\infty}^{\\infty}|h_b[k]|=1+2+4=7<\\infty$，故**稳定**。"
-            },
-            {
               "id": "ss_ch02_ex07",
               "source_type": "textbook",
               "source_label": "奥本海姆第2版 习题 2.11（p110）：阶跃矩形与指数卷积 + 微分性质",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch02_kp03"
               ],
@@ -865,23 +813,10 @@
               "solution_md": "**1. 计算 $y(t)=x(t)*h(t)$**：\n已知 $u(t)*e^{-3t}u(t)=\\dfrac{1}{3}(1-e^{-3t})u(t)$，由分配律与移位特性：\n$$\\begin{aligned}y(t)&=[u(t-3)-u(t-5)]*e^{-3t}u(t)\\\\&=\\frac{1}{3}\\big(1-e^{-3(t-3)}\\big)u(t-3)-\\frac{1}{3}\\big(1-e^{-3(t-5)}\\big)u(t-5)\\end{aligned}$$\n也可写为分段形式：\n$$y(t)=\\begin{cases}0, & t<3 \\\\ \\dfrac{1}{3}\\big(1-e^{-3(t-3)}\\big), & 3\\le t<5 \\\\ \\dfrac{1}{3}\\big(e^{-3(t-5)}-e^{-3(t-3)}\\big), & t\\ge 5\\end{cases}$$\n\n**2. 计算 $g(t)=x'(t)*h(t)$**：\n因为 $\\dfrac{\\mathrm{d}x(t)}{\\mathrm{d}t}=\\delta(t-3)-\\delta(t-5)$，由冲激移位性质：\n$$g(t)=[\\delta(t-3)-\\delta(t-5)]*e^{-3t}u(t)=e^{-3(t-3)}u(t-3)-e^{-3(t-5)}u(t-5)$$\n\n**3. 关系说明**：\n直接对 $y(t)$ 求导即可得 $g(t)=\\dfrac{\\mathrm{d}y(t)}{\\mathrm{d}t}$（即卷积的微分性质：$x'(t)*h(t)=[x(t)*h(t)]'$）。"
             },
             {
-              "id": "ss_ch02_ex08",
-              "source_type": "textbook",
-              "source_label": "奥本海姆第2版 习题 2.19（p109）：离散级联系统参数反求与脉冲响应",
-              "relevance": "core_match",
-              "linked_kp_ids": [
-                "ss_ch02_kp07",
-                "ss_ch02_kp08"
-              ],
-              "question_md": "考虑两个因果离散时间 LTI 系统 $S_1$ 与 $S_2$ 的级联（课本自变量记作 $n$，与课件 $k$ 等价）：\n- $S_1$：$w[n]=\\dfrac{1}{2}w[n-1]+x[n]$\n- $S_2$：$y[n]=\\alpha y[n-1]+\\beta w[n]$\n\n已知输入 $x[n]$ 与最终输出 $y[n]$ 满足差分方程：\n$$y[n]=-\\frac{1}{8}y[n-2]+\\frac{3}{4}y[n-1]+x[n]$$\n求：\n1. 常数 $\\alpha$ 和 $\\beta$；\n2. $S_1$ 和 $S_2$ 级联后的总单位脉冲响应 $h[n]$（并判断级联系统是否稳定）。",
-              "hint_md": "从 $S_2$ 解出 $w[n]$ 代入 $S_1$ 消去中间变量，对比总差分方程系数；再用级联公式 $h[n]=h_1[n]*h_2[n]$ 求解。",
-              "solution_md": "**1. 消元求 $\\alpha, \\beta$**：\n由 $S_2$ 得 $w[n]=\\dfrac{1}{\\beta}\\big(y[n]-\\alpha y[n-1]\\big)$，代入 $S_1$：\n$$\\frac{1}{\\beta}\\big(y[n]-\\alpha y[n-1]\\big)=\\frac{1}{2\\beta}\\big(y[n-1]-\\alpha y[n-2]\\big)+x[n]$$\n整理得：\n$$y[n]-\\left(\\alpha+\\frac{1}{2}\\right)y[n-1]+\\frac{\\alpha}{2}y[n-2]=\\beta x[n]$$\n与已知方程 $y[n]-\\dfrac{3}{4}y[n-1]+\\dfrac{1}{8}y[n-2]=x[n]$ 对比系数：\n$$\\beta=1,\\qquad \\alpha+\\frac{1}{2}=\\frac{3}{4}\\implies \\alpha=\\frac{1}{4}\\quad\\left(\\text{核验 }\\frac{\\alpha}{2}=\\frac{1}{8}\\right)$$\n\n**2. 级联单位脉冲响应 $h[n]$**：\n由一阶因果差分方程易得 $h_1[n]=\\left(\\dfrac{1}{2}\\right)^n u[n]$，$h_2[n]=\\left(\\dfrac{1}{4}\\right)^n u[n]$。利用级联公式与指数卷积和通式：\n$$h[n]=h_1[n]*h_2[n]=\\frac{(1/2)^{n+1}-(1/4)^{n+1}}{1/2-1/4}u[n]=\\left[2\\left(\\frac{1}{2}\\right)^n-\\left(\\frac{1}{4}\\right)^n\\right]u[n]$$\n**稳定性**：两子系统极点半径 $1/2<1,\\ 1/4<1$，且 $\\sum_{n=0}^{\\infty}|h[n]|\\le 2\\cdot\\frac{1}{1-1/2}+\\frac{1}{1-1/4}=\\frac{16}{3}<\\infty$，故级联系统**BIBO 稳定**。"
-            },
-            {
               "id": "ss_ch02_ex09",
               "source_type": "non_textbook",
               "source_label": "第三章自测题 大题1、2：LTI 积分与移位性质求零状态响应",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch02_kp03",
                 "ss_ch02_kp04"
@@ -894,7 +829,7 @@
               "id": "ss_ch02_ex10",
               "source_type": "non_textbook",
               "source_label": "第三章自测题 大题3、4：连续卷积积分与互联框图冲激响应",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch02_kp03",
                 "ss_ch02_kp05"
@@ -907,7 +842,7 @@
               "id": "ss_ch02_ex11",
               "source_type": "non_textbook",
               "source_label": "第三章自测题 大题5：含导数项连续微分方程综合大题与陷阱激励变换",
-              "relevance": "suspected_exam",
+              "relevance": "extended",
               "linked_kp_ids": [
                 "ss_ch02_kp01",
                 "ss_ch02_kp02",
@@ -922,7 +857,7 @@
               "id": "ss_ch02_ex12",
               "source_type": "non_textbook",
               "source_label": "第三章自测题 大题6、8：离散卷积和两小题与二阶差分方程综合大题",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch02_kp06",
                 "ss_ch02_kp07"
@@ -930,6 +865,43 @@
               "question_md": "**[大题6（16分）]** 已知离散时间 LTI 系统的单位脉冲响应 $h[k]$ 与输入信号 $x[k]$，分别求零状态响应 $y[k]=x[k]*h[k]$：\n1. $h[k]=0.5^k(u[k]-u[k-N])$，$x[k]=u[k]-u[k-N]$；\n2. $h[k]=\\{1,\\,\\underset{\\uparrow}{4},\\,2,\\,3\\}$（箭头表示 $k=0$），$x[k]=u[k+2]-u[k-3]$。\n\n**[大题8（15分）]** 已知因果离散时间 LTI 系统的差分方程为\n$$y[k]-\\frac{5}{6}y[k-1]+\\frac{1}{6}y[k-2]=x[k],\\quad k\\ge 0$$\n初始状态 $y[-1]=0,\\ y[-2]=1$，激励 $x[k]=u[k]$。试求：\n1. 系统的单位脉冲响应 $h[k]$；\n2. 系统的零输入响应 $y_{zi}[k]$、零状态响应 $y_{zs}[k]$ 及完全响应 $y[k]$。",
               "hint_md": "大题6(1) 分 $0\\le k\\le N-1$ 和 $N\\le k\\le 2N-2$ 两段用等比数列求和；大题6(2) 注意 $x[k]$ 是 $k=-2..2$ 的 5 个 1；大题8 特征根 $r_1=1/2, r_2=1/3$。",
               "solution_md": "**[大题6] 离散卷积和计算**：\n1. 两序列支撑均为 $[0, N-1]$，故结果支撑为 $[0, 2N-2]$：\n   - 当 $0\\le k\\le N-1$ 时：$y[k]=\\sum_{n=0}^{k}0.5^n=\\dfrac{1-0.5^{k+1}}{1-0.5}=2(1-0.5^{k+1})$；\n   - 当 $N\\le k\\le 2N-2$ 时：有效区间 $k-N+1\\le n\\le N-1$，$y[k]=\\sum_{n=k-N+1}^{N-1}0.5^n=\\dfrac{0.5^{k-N+1}-0.5^N}{1-0.5}=2(0.5^{k-N+1}-0.5^N)$；\n   - 其余 $k$ 为 $0$。\n2. $h[k]$ 支撑 $[-1,2]$，$x[k]=\\{1,1,\\underset{\\uparrow}{1},1,1\\}$ 支撑 $[-2,2]$，结果支撑 $[-3,4]$（长度 $4+5-1=8$）。逐点对齐求和（移位叠加或滑动窗口累加）：\n   $$y[k]=\\{1,\\,5,\\,7,\\,\\underset{\\uparrow}{10},\\,10,\\,9,\\,5,\\,3\\}$$\n\n**[大题8] 二阶因果差分方程综合大题**：\n特征方程 $r^2-\\frac{5}{6}r+\\frac{1}{6}=0 \\Rightarrow r_1=\\frac{1}{2},\\ r_2=\\frac{1}{3}$。\n1. **单位脉冲响应 $h[k]$**：由因果性 $h[-1]=h[-2]=0$ 递推等效初值：$h[0]=1,\\ h[1]=\\frac{5}{6}$。设 $h[k]=\\left[C(\\frac{1}{2})^k+D(\\frac{1}{3})^k\\right]u[k]$：\n   $$\\begin{cases}C+D=1 \\\\ \\frac{1}{2}C+\\frac{1}{3}D=\\frac{5}{6}\\end{cases}\\implies C=3,\\ D=-2$$\n   故 $h[k]=\\left[3\\left(\\frac{1}{2}\\right)^k-2\\left(\\frac{1}{3}\\right)^k\\right]u[k]$。\n2. **零输入、零状态与完全响应**：\n   - **零输入响应**：设 $y_{zi}[k]=A(\\frac{1}{2})^k+B(\\frac{1}{3})^k$，代入 $y[-1]=0,\\ y[-2]=1$：\n     $$\\begin{cases}2A+3B=0 \\\\ 4A+9B=1\\end{cases}\\implies A=-\\frac{1}{2},\\ B=\\frac{1}{3} \\implies y_{zi}[k]=-\\frac{1}{2}\\left(\\frac{1}{2}\\right)^k+\\frac{1}{3}\\left(\\frac{1}{3}\\right)^k,\\ k\\ge 0$$\n   - **零状态响应**：$y_{zs}[k]=u[k]*h[k]=\\sum_{n=0}^{k}h[n]\\,u[k]$：\n     $$y_{zs}[k]=\\left[3\\cdot\\frac{1-(1/2)^{k+1}}{1-1/2}-2\\cdot\\frac{1-(1/3)^{k+1}}{1-1/3}\\right]u[k]=\\left[3-3\\left(\\frac{1}{2}\\right)^k+\\left(\\frac{1}{3}\\right)^k\\right]u[k]$$\n   - **完全响应**（$k\\ge 0$）：\n     $$y[k]=y_{zi}[k]+y_{zs}[k]=3-\\frac{7}{2}\\left(\\frac{1}{2}\\right)^k+\\frac{4}{3}\\left(\\frac{1}{3}\\right)^k,\\quad k\\ge 0$$"
+            },
+            {
+              "id": "ss_ch02_ex13",
+              "source_type": "textbook",
+              "source_label": "奥本海姆2e 习题2.28 & 2.29（PDF p112–113，去年第1题原题型）：由 h[n] 与 h(t) 判因果性与稳定性",
+              "relevance": "suspected_exam",
+              "linked_kp_ids": [
+                "ss_ch02_kp05",
+                "ss_ch02_kp08"
+              ],
+              "question_md": "判定下列离散（**2.28**）与连续（**2.29**）LTI 系统的因果性与 BIBO 稳定性，并陈述理由：\n\n**习题 2.28（离散单位脉冲响应 $h[n]$）**：\n- (a) $h[n] = \\left(\\dfrac{1}{5}\\right)^n u[n]$\n- (b) $h[n] = (0.8)^n u[n+2]$\n- (c) $h[n] = \\left(\\dfrac{1}{2}\\right)^n u[-n]$\n- (d) $h[n] = 5^n u[3-n]$\n- (e) $h[n] = \\left(-\\dfrac{1}{2}\\right)^n u[n] + (1.01)^n u[n-1]$\n\n**习题 2.29（连续单位冲激响应 $h(t)$）**：\n- (a) $h(t) = e^{-4t}u(t-2)$\n- (b) $h(t) = e^{-6t}u(3-t)$\n- (c) $h(t) = e^{-2t}u(t+50)$\n- (d) $h(t) = e^{2t}u(-1-t)$\n- (e) $h(t) = e^{-6|t|}$\n- (f) $h(t) = t e^{-t}u(t)$\n- (g) $h(t) = \\big(2e^{-t} - e^{(t-100)/100}\\big)u(t)$",
+              "hint_md": "因果性只看负半轴是否恒为 0（$u[n+2]$、$u(-t)$、$u(t+50)$、$e^{-6|t|}$ 均非因果）；稳定性只看绝对可和 $\\sum|h[n]|<\\infty$ 或绝对可积 $\\int|h(t)|\\mathrm{d}t<\\infty$（特别注意左边信号 $t\\to -\\infty$ 时的发散/收敛！）。",
+              "solution_md": "**习题 2.28（离散 LTI）**\n\n| 小题 | 因果 | 稳定 | 关键理由 |\n|---|---|---|---|\n| (a) $(1/5)^n u[n]$ | 是 | 是 | $n<0$ 为 $0$；$\\sum_{n=0}^{\\infty}(1/5)^n = 5/4 < \\infty$ |\n| (b) $(0.8)^n u[n+2]$ | 否 | 是 | $h[-2], h[-1]\\ne 0$ 非因果；$\\sum_{n=-2}^{\\infty}(0.8)^n = 0.8^{-2}\\cdot 5 = 125/16 < \\infty$ |\n| (c) $(1/2)^n u[-n]$ | 否 | 否 | $n<0$ 非零；$n\\to -\\infty$ 时 $(1/2)^n = 2^{-n}\\to\\infty$，级数发散 |\n| (d) $5^n u[3-n]$ | 否 | 是 | $n<0$ 非零；$\\sum_{n=-\\infty}^{3}5^n = \\sum_{m=-3}^{\\infty}(1/5)^m = 125\\cdot\\frac{5}{4} = 625/4 < \\infty$ |\n| (e) $(-1/2)^n u[n]+(1.01)^n u[n-1]$ | 是 | 否 | $n<0$ 为 $0$；$(1.01)^n$ 当 $n\\to\\infty$ 发散，不绝对可和 |\n\n**习题 2.29（连续 LTI）**\n\n| 小题 | 因果 | 稳定 | 关键理由 |\n|---|---|---|---|\n| (a) $e^{-4t}u(t-2)$ | 是 | 是 | $t<2$ 为 $0$（包含 $t<0$）；$\\int_2^{\\infty}e^{-4t}\\mathrm{d}t = e^{-8}/4 < \\infty$ |\n| (b) $e^{-6t}u(3-t)$ | 否 | 否 | $t<0$ 非零；$t\\to -\\infty$ 时 $e^{-6t}\\to\\infty$，积分发散 |\n| (c) $e^{-2t}u(t+50)$ | 否 | 是 | $t\\in[-50,0)$ 非零；$\\int_{-50}^{\\infty}e^{-2t}\\mathrm{d}t = e^{100}/2 < \\infty$ |\n| (d) $e^{2t}u(-1-t)$ | 否 | 是 | $t\\le -1$ 非零；$\\int_{-\\infty}^{-1}e^{2t}\\mathrm{d}t = e^{-2}/2 < \\infty$ |\n| (e) $e^{-6|t|}$ | 否 | 是 | $t<0$ 非零；$\\int_{-\\infty}^{\\infty}e^{-6|t|}\\mathrm{d}t = 2/6 = 1/3 < \\infty$ |\n| (f) $t e^{-t}u(t)$ | 是 | 是 | $t<0$ 为 $0$；$\\int_0^{\\infty}t e^{-t}\\mathrm{d}t = 1 < \\infty$（指数衰减压过线性增长） |\n| (g) $(2e^{-t}-e^{(t-100)/100})u(t)$ | 是 | 否 | $t<0$ 为 $0$；$t\\to\\infty$ 时 $e^{(t-100)/100}\\to\\infty$，积分发散 |"
+            },
+            {
+              "id": "ss_ch02_ex14",
+              "source_type": "textbook",
+              "source_label": "奥本海姆2e 习题2.3 & 2.6（PDF p109，去年第2题原题型）：移位因果与反因果×因果离散卷积",
+              "relevance": "suspected_exam",
+              "linked_kp_ids": [
+                "ss_ch02_kp07"
+              ],
+              "question_md": "计算下列离散时间信号的卷积和 $y[n]=x[n]*h[n]$，写出闭合表达式（或分段式）：\n1. **（习题 2.3）** $x[n] = \\left(\\dfrac{1}{2}\\right)^{n-2}u[n-2]$，$h[n] = u[n+2]$\n2. **（习题 2.6）** $x[n] = \\left(\\dfrac{1}{3}\\right)^{-n}u[-n-1]$，$h[n] = u[n-1]$",
+              "hint_md": "2.3 用移位性质（总移位 $-2+2=0$）秒解；2.6 先改写 $(1/3)^{-n}=3^n$，再列出 $k\\le -1$ 与 $k\\le n-1$，上限取 $\\min(n-1, -1)$！",
+              "solution_md": "**1. 习题 2.3**：\n利用卷积移位特性，先算 $x_0[n]*h_0[n]=\\left(\\frac{1}{2}\\right)^n u[n]*u[n]$：\n$$y_0[n] = \\sum_{k=0}^{n}\\left(\\frac{1}{2}\\right)^k u[n] = \\frac{1-(1/2)^{n+1}}{1-1/2}u[n] = 2\\left[1-\\left(\\frac{1}{2}\\right)^{n+1}\\right]u[n]$$\n因为 $x[n]=x_0[n-2]$、$h[n]=h_0[n+2]$，总时移为 $2+(-2)=0$，故：\n$$y[n] = 2\\left[1-\\left(\\frac{1}{2}\\right)^{n+1}\\right]u[n]$$\n（核验：$y[0]=x[2]h[-2]=1\\cdot 1=1$；公式 $2(1-1/2)=1$，正确。）\n\n**2. 习题 2.6**：\n先化简 $x[n]=3^n u[-n-1]$。由卷积和定义：\n$$y[n] = \\sum_{k=-\\infty}^{\\infty} 3^k u[-k-1]\\,u[n-k-1]$$\n翻译阶跃不等式：$u[-k-1]\\Rightarrow k\\le -1$；$u[n-k-1]\\Rightarrow k\\le n-1$。\n上限取 $\\min(n-1, -1)$，分两段求和：\n- **当 $n\\ge 0$ 时**（$n-1\\ge -1$，上限为 $-1$）：\n  $$y[n] = \\sum_{k=-\\infty}^{-1} 3^k \\xlongequal{m=-k} \\sum_{m=1}^{\\infty}\\left(\\frac{1}{3}\\right)^m = \\frac{1/3}{1-1/3} = \\frac{1}{2}$$\n- **当 $n\\le -1$ 时**（$n-1\\le -2<-1$，上限为 $n-1$）：\n  $$y[n] = \\sum_{k=-\\infty}^{n-1} 3^k = \\frac{3^{n-1}}{1-1/3} = \\frac{1}{2}\\cdot 3^n$$\n综上：\n$$y[n] = \\begin{cases}\\dfrac{1}{2}, & n\\ge 0 \\\\[6pt] \\dfrac{1}{2}\\cdot 3^n, & n\\le -1\\end{cases}$$\n（核验：$n=-1$ 时 $\\sum_{k=-\\infty}^{-2}3^k = \\frac{1}{9}/\\frac{2}{3} = \\frac{1}{6} = \\frac{1}{2}\\cdot 3^{-1}$，正确。）"
+            },
+            {
+              "id": "ss_ch02_ex15",
+              "source_type": "textbook",
+              "source_label": "奥本海姆2e 习题2.21(c) & 2.25（PDF p111–112，去年第2题硬核原题型）：因果×反因果与双边离散卷积",
+              "relevance": "suspected_exam",
+              "linked_kp_ids": [
+                "ss_ch02_kp07"
+              ],
+              "question_md": "计算下列离散时间信号的卷积和 $y[n]=x[n]*h[n]$（写出全部分段表达式）：\n1. **（习题 2.21(c)）** $x[n] = \\left(-\\dfrac{1}{2}\\right)^n u[n-4]$，$h[n] = 4^n u[2-n]$\n2. **（习题 2.25）** $x[n] = 3^n u[-n-1] + \\left(\\dfrac{1}{3}\\right)^n u[n]$，$h[n] = \\left(\\dfrac{1}{4}\\right)^n u[n+3]$（提示：利用分配律拆成 $x_1*h + x_2*h$ 求解）",
+              "hint_md": "2.21(c) 写出 $4\\le k$ 与 $n-2\\le k$，下限取 $\\max(4, n-2)$，公比是 $-1/8$！2.25 把 $x_1*h$（在 $n=-4$ 分段）和 $x_2*h$（在 $n=-3$ 起始）分别算完再按 $n\\le -5$、$n=-4$、$n\\ge -3$ 三段合并。",
+              "solution_md": "**1. 习题 2.21(c)**：\n$$y[n] = \\sum_{k=-\\infty}^{\\infty} \\left(-\\frac{1}{2}\\right)^k u[k-4]\\cdot 4^{n-k} u[2-(n-k)] = 4^n\\sum_{k=\\max(4,\\,n-2)}^{\\infty}\\left(-\\frac{1}{8}\\right)^k$$\n分界点由 $n-2=4 \\Rightarrow n=6$ 确定（公比 $q=-\\frac{1}{8}$，$1-q=\\frac{9}{8}$）：\n- **当 $n\\le 6$ 时**（下限为 $4$）：\n  $$y[n] = 4^n\\cdot\\frac{(-1/8)^4}{1-(-1/8)} = 4^n\\cdot\\frac{1/4096}{9/8} = \\frac{4^n}{4608}$$\n- **当 $n\\ge 7$ 时**（下限为 $n-2$）：\n  $$y[n] = 4^n\\cdot\\frac{(-1/8)^{n-2}}{9/8} = 4^n\\cdot\\frac{8}{9}\\cdot 64\\cdot\\left(-\\frac{1}{8}\\right)^n = \\frac{512}{9}\\left(-\\frac{1}{2}\\right)^n$$\n（**边界验算** $n=6$：两式均得 $\\frac{4^6}{4608}=\\frac{4096}{4608}=\\frac{8}{9}$ 与 $\\frac{512}{9}\\cdot\\frac{1}{64}=\\frac{8}{9}$，完全一致！）\n\n**2. 习题 2.25（分配律拆解法）**：\n令 $x_1[n]=3^n u[-n-1]$，$x_2[n]=(1/3)^n u[n]$，分别计算 $y_1=x_1*h$ 与 $y_2=x_2*h$：\n- **计算 $y_1[n]=3^n u[-n-1]*(1/4)^n u[n+3]$**：\n  约束为 $k\\le -1$ 且 $n-k\\ge -3 \\iff k\\le n+3$，故上限取 $\\min(n+3, -1)$（分界点 $n=-4$）：\n  $$y_1[n] = \\left(\\frac{1}{4}\\right)^n\\sum_{k=-\\infty}^{\\min(n+3,-1)} 12^k$$\n  - 当 $n\\le -4$ 时（上限为 $n+3$）：$y_1[n] = \\left(\\frac{1}{4}\\right)^n\\cdot\\frac{12^{n+3}}{1-1/12} = \\frac{12^4}{11}\\cdot 3^n = \\frac{20736}{11}\\cdot 3^n$；\n  - 当 $n\\ge -3$ 时（上限为 $-1$）：$y_1[n] = \\left(\\frac{1}{4}\\right)^n\\cdot\\frac{12^{-1}}{1-1/12} = \\frac{1}{11}\\left(\\frac{1}{4}\\right)^n$。\n- **计算 $y_2[n]=(1/3)^n u[n]*(1/4)^n u[n+3]$**：\n  约束为 $k\\ge 0$ 且 $k\\le n+3$，故仅当 $n\\ge -3$ 非零：\n  $$y_2[n] = \\left(\\frac{1}{4}\\right)^n\\sum_{k=0}^{n+3}\\left(\\frac{4}{3}\\right)^k = \\left(\\frac{1}{4}\\right)^n\\cdot\\frac{1-(4/3)^{n+4}}{1-4/3} = 3\\left(\\frac{1}{4}\\right)^n\\left[\\left(\\frac{4}{3}\\right)^{n+4}-1\\right] = \\left[\\frac{256}{27}\\left(\\frac{1}{3}\\right)^n - 3\\left(\\frac{1}{4}\\right)^n\\right]u[n+3]$$\n- **三段合并 $y[n]=y_1[n]+y_2[n]$**（注意 $n=-4$ 时 $\\frac{20736}{11}\\cdot 3^{-4}=\\frac{256}{11}$，$n\\ge -3$ 时 $\\frac{1}{11}-3=-\\frac{32}{11}$）：\n  $$y[n] = \\begin{cases}\\dfrac{20736}{11}\\cdot 3^n, & n\\le -5 \\\\[8pt] \\dfrac{256}{11}, & n=-4 \\\\[8pt] \\dfrac{256}{27}\\left(\\dfrac{1}{3}\\right)^n - \\dfrac{32}{11}\\left(\\dfrac{1}{4}\\right)^n, & n\\ge -3\\end{cases}$$\n（**快速验算** $n=-3$：$\\frac{256}{27}\\cdot 27 - \\frac{32}{11}\\cdot 64 = 256 - \\frac{2048}{11} = \\frac{768}{11}$；直接拆分得 $y_1[-3]+y_2[-3]=\\frac{64}{11}+64=\\frac{768}{11}$，完全吻合！）"
             }
           ],
           "excluded_audit": [
@@ -976,7 +948,7 @@
                 "必考"
               ],
               "source_ref": "Class15-16 p33-p84",
-              "priority_reason": "连续周期信号频谱计算是期末最基础的频域大题题型，重点掌握指数形式系数 $C_n$ 的积分计算及单边/双边频谱关系。",
+              "priority_reason": "【命中去年期末第4题对比】连续周期信号频谱计算是期末基础频域大题题型，常与单个门函数的连续频谱对比考察离散谱线与有效带宽概念。",
               "summary": "利用虚指数信号正交性将周期为 $T_0$（$\\omega_0=2\\pi/T_0$）的连续周期信号展开为指数或三角傅里叶级数；其频谱为**离散、非周期**的谱线（间隔 $\\omega_0$），用幅度谱 $|C_n|$ 与相位谱 $\\varphi_n$ 表示。",
               "details_md": "1. **指数形式（核心主力）**：一个周期内的积分与起点 $t_1$ 无关，常选对称区间 $[-T_0/2, T_0/2]$ 简化奇偶计算。\n2. **三角形式与纯余弦形式**：\n   - 直流分量：$a_0/2 = C_0$；\n   - 系数关系（对实信号）：$C_n = \\frac{1}{2}(a_n - \\mathrm{j}b_n),\\ C_{-n} = C_n^*$；\n   - 纯余弦形式：$\\tilde{x}(t) = \\frac{a_0}{2} + \\sum_{n=1}^{\\infty} A_n\\cos(n\\omega_0 t + \\phi_n)$，其中 $A_n = \\sqrt{a_n^2+b_n^2}$。**符号提醒**：由 $\\cos(n\\omega_0 t+\\phi_n)=\\cos\\phi_n\\cos(n\\omega_0 t)-\\sin\\phi_n\\sin(n\\omega_0 t)$ 得 $a_n=A_n\\cos\\phi_n,\\ b_n=-A_n\\sin\\phi_n$，故 $\\phi_n = -\\arctan(b_n/a_n)$（需按象限确定，原课件 p54 写作 $\\arctan(b_n/a_n)$ 实际对应 $\\cos(n\\omega_0 t-\\phi_n)$ 写法）。\n3. **周期信号频谱特征**：\n   - **离散性**：仅在 $\\omega = n\\omega_0$ 处有谱线；\n   - **实函数 vs 复函数**：$C_n$ 为实数时可画单张带正负号的频谱图；$C_n$ 为复数时需分别画幅度谱 $|C_n|$（偶对称）与相位谱 $\\varphi_n$（奇对称）；\n   - **有效带宽**（周期矩形脉冲）：取主瓣第一过零点范围 $\\omega_B = \\frac{2\\pi}{\\tau}$；时域脉宽 $\\tau$ 越窄，有效频带越宽。",
               "derivation_md": "**正交性求 $C_m$**：在 $\\tilde{x}(t) = \\sum_{n=-\\infty}^{\\infty} C_n e^{\\mathrm{j}n\\omega_0 t}$ 两边同乘 $e^{-\\mathrm{j}m\\omega_0 t}$ 并在一个周期 $[0, T_0]$ 上积分：\n$$\\int_0^{T_0} \\tilde{x}(t) e^{-\\mathrm{j}m\\omega_0 t}\\mathrm{d}t = \\sum_{n=-\\infty}^{\\infty} C_n \\int_0^{T_0} e^{\\mathrm{j}(n-m)\\omega_0 t}\\mathrm{d}t = C_m T_0$$\n故 $C_m = \\frac{1}{T_0}\\int_0^{T_0}\\tilde{x}(t)e^{-\\mathrm{j}m\\omega_0 t}\\mathrm{d}t$。有限项展开时，该系数同时使均方误差最小。",
@@ -1009,7 +981,7 @@
               "source_ref": "Class17 p3-p30",
               "priority_reason": "常用于利用已知级数快速推导平移、调制、周期卷积后的新系数及计算信号平均功率。",
               "summary": "熟练掌握同周期信号的线性、共轭对称、时移、频移、周期卷积（注意多一个 $T_0$ 因子）及帕斯瓦尔功率守恒定理。",
-              "details_md": "| 性质 | 时域操作 | 频谱系数变化（设 $\\tilde{x}(t)\\leftrightarrow C_n$） |\n|---|---|---|\n| 线性 | $a_1\\tilde{x}_1(t)+a_2\\tilde{x}_2(t)$ | $a_1 C_{1n} + a_2 C_{2n}$（同周期） |\n| 实信号对称 | $\\tilde{x}(t)\\in\\mathbb{R}$ | $C_n = C_{-n}^*$，即 $|C_n|=|C_{-n}|,\\ \\varphi_n=-\\varphi_{-n}$ |\n| 时移 | $\\tilde{x}(t-t_0)$ | $e^{-\\mathrm{j}n\\omega_0 t_0} C_n$（幅度谱不变） |\n| 频移 | $\\tilde{x}(t)e^{\\mathrm{j}M\\omega_0 t}$ | $C_{n-M}$ |\n| 周期卷积 | $\\tilde{x}_1(t)*\\tilde{x}_2(t)=\\int_{\\langle T_0\\rangle}\\tilde{x}_1(\\tau)\\tilde{x}_2(t-\\tau)\\mathrm{d}\\tau$ | $T_0 C_{1n} C_{2n}$ |\n| 帕斯瓦尔定理 | $P=\\frac{1}{T_0}\\int_{-T_0/2}^{T_0/2}|\\tilde{x}(t)|^2\\mathrm{d}t$ | $\\sum_{n=-\\infty}^{\\infty}|C_n|^2$ |\n\n- **吉布斯（Gibbs）现象**：有限项傅里叶级数在间断点附近会出现过冲振铃；谐波项数 $N$ 增大时，振荡频率变高、过冲向间断点靠拢，但**最大过冲幅度不消失**。",
+              "details_md": "| 性质 | 时域操作 | 频谱系数变化（设 $\\tilde{x}(t)\\leftrightarrow C_n$） |\n|---|---|---|\n| 线性 | $a_1\\tilde{x}_1(t)+a_2\\tilde{x}_2(t)$ | $a_1 C_{1n} + a_2 C_{2n}$（同周期） |\n| 实信号对称 | $\\tilde{x}(t)\\in\\mathbb{R}$ | $C_n = C_{-n}^*$，即 $|C_n|=|C_{-n}|,\\ \\varphi_n=-\\varphi_{-n}$ |\n| 时移 | $\\tilde{x}(t-t_0)$ | $e^{-\\mathrm{j}n\\omega_0 t_0} C_n$（幅度谱不变） |\n| 频移 | $\\tilde{x}(t)e^{\\mathrm{j}M\\omega_0 t}$ | $C_{n-M}$ |\n| 时域微分 | $\\frac{\\mathrm{d}\\tilde{x}(t)}{\\mathrm{d}t}$ | $\\mathrm{j}n\\omega_0 C_n$（$\\omega_0=\\frac{2\\pi}{T_0}$） |\n| 周期卷积 | $\\tilde{x}_1(t)*\\tilde{x}_2(t)=\\int_{\\langle T_0\\rangle}\\tilde{x}_1(\\tau)\\tilde{x}_2(t-\\tau)\\mathrm{d}\\tau$ | $T_0 C_{1n} C_{2n}$ |\n| 帕斯瓦尔定理 | $P=\\frac{1}{T_0}\\int_{-T_0/2}^{T_0/2}|\\tilde{x}(t)|^2\\mathrm{d}t$ | $\\sum_{n=-\\infty}^{\\infty}|C_n|^2$ |\n\n- **吉布斯（Gibbs）现象**：有限项傅里叶级数在间断点附近会出现过冲振铃；谐波项数 $N$ 增大时，振荡频率变高、过冲向间断点靠拢，但**最大过冲幅度不消失**。",
               "derivation_md": "",
               "key_formulas": [
                 {
@@ -1029,9 +1001,9 @@
                 "基础"
               ],
               "source_ref": "Class17 p32-p50; Class18 p4-p21; Class19 p2",
-              "priority_reason": "一切频域计算大题的地基，必须把以下 10 组常用傅里叶变换对背到条件反射。",
+              "priority_reason": "【命中去年期末第3/4题】一切频域计算大题的地基，直接覆盖去年第 3 题 CTFT 变换与第 4 题门函数频谱及概念对比。",
               "summary": "当周期 $T_0\\to\\infty$ 时，离散频谱间距 $\\omega_0\\to 0$，包络 $\\lim_{T_0\\to\\infty}T_0 C_n = X(\\mathrm{j}\\omega)$ 融合成**连续、非周期**的频谱密度函数。重点熟记矩形脉冲、单/双边指数、冲激、直流、符号、阶跃、虚指数、正余弦与周期冲激串的变换对。",
-              "details_md": "| 时域信号 $x(t)$ | 频谱函数 $X(\\mathrm{j}\\omega)$ | 备注 |\n|---|---|---|\n| $A p_\\tau(t)$（中心对称矩形，宽 $\\tau$） | $A\\tau\\,\\mathrm{Sa}\\!\\left(\\frac{\\omega\\tau}{2}\\right)$ | $\\mathrm{Sa}(u)=\\frac{\\sin u}{u}$ |\n| $e^{-at}u(t)\\ (a>0)$ | $\\dfrac{1}{a+\\mathrm{j}\\omega}$ | 经典单边指数 |\n| $e^{-a|t|}\\ (a>0)$ | $\\dfrac{2a}{a^2+\\omega^2}$ | 实偶信号，实偶频谱 |\n| $\\delta(t)$ | $1$ | 时域最窄，频域最宽 |\n| $1$（直流） | $2\\pi\\delta(\\omega)$ | 频域冲激面积 $2\\pi$ |\n| $\\mathrm{sgn}(t)$ | $\\dfrac{2}{\\mathrm{j}\\omega}$ | 取 $\\lim_{\\sigma\\to 0^+}\\mathrm{sgn}(t)e^{-\\sigma|t|}$ 求得 |\n| $u(t)=\\frac{1}{2}+\\frac{1}{2}\\mathrm{sgn}(t)$ | $\\pi\\delta(\\omega)+\\dfrac{1}{\\mathrm{j}\\omega}$ | 必考高频公式 |\n| $e^{\\mathrm{j}\\omega_0 t}$ | $2\\pi\\delta(\\omega-\\omega_0)$ | 频移特性来源 |\n| $\\cos(\\omega_0 t)$ | $\\pi[\\delta(\\omega-\\omega_0)+\\delta(\\omega+\\omega_0)]$ | 实偶 |\n| $\\sin(\\omega_0 t)$ | $\\mathrm{j}\\pi[\\delta(\\omega+\\omega_0)-\\delta(\\omega-\\omega_0)]$ | 实奇，虚奇 |\n| 一般周期信号 $\\tilde{x}(t)=\\sum C_n e^{\\mathrm{j}n\\omega_0 t}$ | $2\\pi\\sum_{n=-\\infty}^{\\infty}C_n\\delta(\\omega-n\\omega_0)$ | 面积为 $2\\pi C_n$ |\n| 周期冲激串 $\\delta_T(t)=\\sum_{k=-\\infty}^{\\infty}\\delta(t-kT)$ | $\\omega_0\\sum_{n=-\\infty}^{\\infty}\\delta(\\omega-n\\omega_0)$ | $\\omega_0=\\frac{2\\pi}{T}$，抽样定理核心 |",
+              "details_md": "| 时域信号 $x(t)$ | 频谱函数 $X(\\mathrm{j}\\omega)$ | 备注 |\n|---|---|---|\n| $A p_\\tau(t)$（中心对称矩形，宽 $\\tau$） | $A\\tau\\,\\mathrm{Sa}\\!\\left(\\frac{\\omega\\tau}{2}\\right)$ | $\\mathrm{Sa}(u)=\\frac{\\sin u}{u}$ |\n| $e^{-at}u(t)\\ (a>0)$ | $\\dfrac{1}{a+\\mathrm{j}\\omega}$ | 经典单边指数 |\n| $e^{at}u(-t)\\ (a>0)$ | $\\dfrac{1}{a-\\mathrm{j}\\omega}$ | 反因果单边指数；反变换常用 $\\frac{1}{\\mathrm{j}\\omega-a}\\leftrightarrow -e^{at}u(-t)$ |\n| $e^{-a|t|}\\ (a>0)$ | $\\dfrac{2a}{a^2+\\omega^2}$ | 实偶信号，实偶频谱 |\n| $\\Delta_{2\\tau}(t)=\\left(1-\\frac{|t|}{2\\tau}\\right)p_{4\\tau}(t)$ | $2\\tau\\,\\mathrm{Sa}^2(\\omega\\tau)$ | 等腰三角波（底宽 $4\\tau$、高 $1$）；底宽 $2\\tau$、高 $1$ 时为 $\\tau\\,\\mathrm{Sa}^2(\\frac{\\omega\\tau}{2})$ |\n| $\\delta(t)$ | $1$ | 时域最窄，频域最宽 |\n| $1$（直流） | $2\\pi\\delta(\\omega)$ | 频域冲激面积 $2\\pi$ |\n| $\\mathrm{sgn}(t)$ | $\\dfrac{2}{\\mathrm{j}\\omega}$ | 取 $\\lim_{\\sigma\\to 0^+}\\mathrm{sgn}(t)e^{-\\sigma|t|}$ 求得 |\n| $|t|$ | $-\\dfrac{2}{\\omega^2}=\\dfrac{2}{(\\mathrm{j}\\omega)^2}$ | 由 $\\frac{\\mathrm{d}}{\\mathrm{d}t}|t|=\\mathrm{sgn}(t)$ 导出 |\n| $u(t)=\\frac{1}{2}+\\frac{1}{2}\\mathrm{sgn}(t)$ | $\\pi\\delta(\\omega)+\\dfrac{1}{\\mathrm{j}\\omega}$ | 必考高频公式 |\n| $e^{\\mathrm{j}\\omega_0 t}$ | $2\\pi\\delta(\\omega-\\omega_0)$ | 频移特性来源 |\n| $\\cos(\\omega_0 t)$ | $\\pi[\\delta(\\omega-\\omega_0)+\\delta(\\omega+\\omega_0)]$ | 实偶 |\n| $\\sin(\\omega_0 t)$ | $\\mathrm{j}\\pi[\\delta(\\omega+\\omega_0)-\\delta(\\omega-\\omega_0)]$ | 实奇，虚奇 |\n| 一般周期信号 $\\tilde{x}(t)=\\sum C_n e^{\\mathrm{j}n\\omega_0 t}$ | $2\\pi\\sum_{n=-\\infty}^{\\infty}C_n\\delta(\\omega-n\\omega_0)$ | 面积为 $2\\pi C_n$ |\n| 周期冲激串 $\\delta_T(t)=\\sum_{k=-\\infty}^{\\infty}\\delta(t-kT)$ | $\\omega_0\\sum_{n=-\\infty}^{\\infty}\\delta(\\omega-n\\omega_0)$ | $\\omega_0=\\frac{2\\pi}{T}$，抽样定理核心 |\n\n**【去年第 4 题必背】门函数 vs 周期方波对比与高频概念简答速背**\n\n| 对比维度 | 单个门函数 $A p_\\tau(t)$ | 周期矩形方波（脉宽 $\\tau$、周期 $T_0$、幅度 $A$） |\n|---|---|---|\n| 时域特征 | 非周期、有限时长能量信号 | 周期 $T_0$、功率信号 |\n| 频域表达式 | $X(\\mathrm{j}\\omega)=A\\tau\\,\\mathrm{Sa}\\!\\left(\\frac{\\omega\\tau}{2}\\right)$ | $C_n=\\frac{A\\tau}{T_0}\\,\\mathrm{Sa}\\!\\left(\\frac{n\\omega_0\\tau}{2}\\right)$（或 $\\mathcal{F}$ 含 $2\\pi\\sum C_n\\delta(\\omega-n\\omega_0)$） |\n| 频谱形态 | **连续、非周期**频谱密度函数 | **离散、非周期**谱线，间隔 $\\omega_0=\\frac{2\\pi}{T_0}$ |\n| 包络与过零点 | 过零点 $\\omega=\\pm\\frac{2k\\pi}{\\tau}$；主瓣宽 $\\frac{4\\pi}{\\tau}$ | 包络形状与门函数频谱完全一致（仅幅度差 $\\frac{1}{T_0}$） |\n\n- **高频概念简答 3 条模板**：\n  1. **时压频扩（有效带宽反比关系）**：脉宽 $\\tau$ 越窄，信号变化越快，主瓣第一过零点有效带宽 $\\omega_B=\\frac{2\\pi}{\\tau}$ 越宽（高频分量越丰富）；反之 $\\tau$ 越宽，频带越窄。\n  2. **吉布斯（Gibbs）现象**：用有限项傅里叶级数（或理想低通截断）逼近跳变间断点时，边缘附近会出现振荡过冲（最大过冲约为跳变高度的 **9%**）；增加谐波项数仅使振荡频率变高、过冲向间断点靠拢，**最大过冲幅度不消失**。\n  3. **时域周期化 $\\iff$ 频域离散化**：固定脉宽 $\\tau$ 增大周期 $T_0$ 时，基波 $\\omega_0=\\frac{2\\pi}{T_0}$ 减小、离散谱线变密且幅值减小；当 $T_0\\to\\infty$ 时，离散谱线融合为连续频谱密度 $X(\\mathrm{j}\\omega)=\\lim_{T_0\\to\\infty}T_0 C_n$。\n\n**周期信号单周期截取法与包络辨析表（笔记 p36–38）**\n- 单周期截取 $f_0(t)\\leftrightarrow F_0(\\omega)$，原周期信号 $f(t)=f_0(t)*p_T(t)$；\n- 系数与频谱：$F_n=\\frac{1}{T}F_0(n\\omega_1)$，$F(\\omega)=2\\pi\\sum_{n=-\\infty}^{\\infty}F_n\\delta(\\omega-n\\omega_1)=\\frac{2\\pi}{T}\\sum_{n=-\\infty}^{\\infty}F_0(n\\omega_1)\\delta(\\omega-n\\omega_1)$（$\\omega_1=2\\pi/T$）。\n\n| 谱图类型 | 谱线高度 | 对应包络参考曲线 |\n|---|---|---|\n| 双边复指数幅度谱 | $|F_n|$ | $|F_0(\\omega)|/T$ |\n| 单边三角幅度谱（$n>0$） | $A_n=2|F_n|$ | $2|F_0(\\omega)|/T$ |\n| CTFT 冲激权重幅度谱 | $2\\pi|F_n|$ | $2\\pi|F_0(\\omega)|/T$ |",
               "derivation_md": "**周期信号 CTFS 与 CTFT 的统一联系**：由 $e^{\\mathrm{j}n\\omega_0 t}\\leftrightarrow 2\\pi\\delta(\\omega-n\\omega_0)$ 及线性性，\n$$\\mathcal{F}\\!\\left[\\sum_{n=-\\infty}^{\\infty}C_n e^{\\mathrm{j}n\\omega_0 t}\\right] = 2\\pi\\sum_{n=-\\infty}^{\\infty}C_n\\delta(\\omega-n\\omega_0)$$\n对于周期冲激串 $\\delta_T(t)$，其 $C_n = \\frac{1}{T}\\int_{-T/2}^{T/2}\\delta(t)e^{-\\mathrm{j}n\\omega_0 t}\\mathrm{d}t = \\frac{1}{T}$，故 $2\\pi C_n = \\frac{2\\pi}{T} = \\omega_0$。",
               "key_formulas": [
                 {
@@ -1056,9 +1028,9 @@
                 "必考"
               ],
               "source_ref": "Class18 p23-p62; Class19 p4-p24",
-              "priority_reason": "计算大题几乎从不硬算定义积分，而是组合运用 CTFT 性质求频谱、逆变换和能量积分。",
+              "priority_reason": "【命中去年期末第3/4题】计算大题几乎从不硬算定义积分，而是组合运用 CTFT 性质求频谱、逆变换和能量积分。",
               "summary": "牢记 11 条核心性质及易错系数：展缩 $\\frac{1}{|a|}$、互易对称（对偶）$2\\pi x(-\\omega)$、时域积分补 $\\pi X(0)\\delta(\\omega)$、频域卷积带 $\\frac{1}{2\\pi}$、帕斯瓦尔能量定理带 $\\frac{1}{2\\pi}$。",
-              "details_md": "设 $x(t)\\longleftrightarrow X(\\mathrm{j}\\omega)$：\n\n| 性质 | 时域 | 频域 |\n|---|---|---|\n| 线性 | $a x_1(t)+b x_2(t)$ | $a X_1(\\mathrm{j}\\omega)+b X_2(\\mathrm{j}\\omega)$ |\n| 共轭对称 | $x^*(t)$ / $x^*(-t)$ | $X^*(-\\mathrm{j}\\omega)$ / $X^*(\\mathrm{j}\\omega)$（实信号：$|X|$ 偶，$\\varphi$ 奇） |\n| 互易对称（对偶） | $X(\\mathrm{j}t)$ | $2\\pi x(-\\omega)$ |\n| 尺度展缩 | $x(at)$ | $\\frac{1}{|a|}X\\!\\left(\\mathrm{j}\\frac{\\omega}{a}\\right)$（时压频扩） |\n| 时移 | $x(t-t_0)$ | $e^{-\\mathrm{j}\\omega t_0}X(\\mathrm{j}\\omega)$ |\n| 频移（调制） | $x(t)e^{\\mathrm{j}\\omega_0 t}$ | $X[\\mathrm{j}(\\omega-\\omega_0)]$ |\n| 实余弦调制 | $x(t)\\cos(\\omega_0 t)$ | $\\frac{1}{2}\\{X[\\mathrm{j}(\\omega-\\omega_0)]+X[\\mathrm{j}(\\omega+\\omega_0)]\\}$ |\n| 时域微分 | $\\frac{\\mathrm{d}^n x(t)}{\\mathrm{d}t^n}$ | $(\\mathrm{j}\\omega)^n X(\\mathrm{j}\\omega)$（注意直流分量会丢失！） |\n| 时域积分 | $\\int_{-\\infty}^{t}x(\\tau)\\mathrm{d}\\tau$ | $\\frac{1}{\\mathrm{j}\\omega}X(\\mathrm{j}\\omega)+\\pi X(0)\\delta(\\omega)$ |\n| 频域微分 | $(-\\mathrm{j}t)^n x(t)$ | $\\frac{\\mathrm{d}^n X(\\mathrm{j}\\omega)}{\\mathrm{d}\\omega^n}$ |\n| 时域卷积 | $x_1(t)*x_2(t)$ | $X_1(\\mathrm{j}\\omega)X_2(\\mathrm{j}\\omega)$ |\n| 频域卷积（时域相乘） | $x_1(t)x_2(t)$ | $\\frac{1}{2\\pi}[X_1(\\mathrm{j}\\omega)*X_2(\\mathrm{j}\\omega)]$ |\n\n- **高能提醒（Class18 p59）**：求导会抹去直流分量！若 $x(t)$ 含直流或阶跃尾巴（如 $t\\to\\pm\\infty$ 不趋于 $0$），不能直接用 $X(\\mathrm{j}\\omega)=\\frac{\\mathcal{F}[x'(t)]}{\\mathrm{j}\\omega}$，必须使用积分性质或拆出直流分量。",
+              "details_md": "设 $x(t)\\longleftrightarrow X(\\mathrm{j}\\omega)$：\n\n| 性质 | 时域 | 频域 |\n|---|---|---|\n| 线性 | $a x_1(t)+b x_2(t)$ | $a X_1(\\mathrm{j}\\omega)+b X_2(\\mathrm{j}\\omega)$ |\n| 共轭对称 | $x^*(t)$ / $x^*(-t)$ | $X^*(-\\mathrm{j}\\omega)$ / $X^*(\\mathrm{j}\\omega)$（实信号：$|X|$ 偶，$\\varphi$ 奇） |\n| 互易对称（对偶） | $X(\\mathrm{j}t)$ | $2\\pi x(-\\omega)$ |\n| 尺度展缩 | $x(at)$ | $\\frac{1}{|a|}X\\!\\left(\\mathrm{j}\\frac{\\omega}{a}\\right)$（时压频扩） |\n| 时移 | $x(t-t_0)$ | $e^{-\\mathrm{j}\\omega t_0}X(\\mathrm{j}\\omega)$ |\n| 频移（调制） | $x(t)e^{\\mathrm{j}\\omega_0 t}$ | $X[\\mathrm{j}(\\omega-\\omega_0)]$ |\n| 实余弦调制 | $x(t)\\cos(\\omega_0 t)$ | $\\frac{1}{2}\\{X[\\mathrm{j}(\\omega-\\omega_0)]+X[\\mathrm{j}(\\omega+\\omega_0)]\\}$ |\n| 时域微分 | $\\frac{\\mathrm{d}^n x(t)}{\\mathrm{d}t^n}$ | $(\\mathrm{j}\\omega)^n X(\\mathrm{j}\\omega)$（注意直流分量会丢失！） |\n| 时域积分 | $\\int_{-\\infty}^{t}x(\\tau)\\mathrm{d}\\tau$ | $\\frac{1}{\\mathrm{j}\\omega}X(\\mathrm{j}\\omega)+\\pi X(0)\\delta(\\omega)$ |\n| 频域微分 | $(-\\mathrm{j}t)^n x(t)$ | $\\frac{\\mathrm{d}^n X(\\mathrm{j}\\omega)}{\\mathrm{d}\\omega^n}$ |\n| 时域卷积 | $x_1(t)*x_2(t)$ | $X_1(\\mathrm{j}\\omega)X_2(\\mathrm{j}\\omega)$ |\n| 频域卷积（时域相乘） | $x_1(t)x_2(t)$ | $\\frac{1}{2\\pi}[X_1(\\mathrm{j}\\omega)*X_2(\\mathrm{j}\\omega)]$ |\n\n- **高能提醒（Class18 p59）**：求导会抹去直流分量！若 $x(t)$ 含直流或阶跃尾巴（如 $t\\to\\pm\\infty$ 不趋于 $0$），不能直接用 $X(\\mathrm{j}\\omega)=\\frac{\\mathcal{F}[x'(t)]}{\\mathrm{j}\\omega}$，必须使用积分性质或拆出直流分量。\n- **实信号奇偶虚实性（笔记 p28, p31）**：$f(t)=f_e(t)+f_o(t)$，$F(-\\omega)=F^*(\\omega)$，$f_e(t)\\leftrightarrow\\operatorname{Re}[F(\\omega)]$、$f_o(t)\\leftrightarrow\\mathrm{j}\\operatorname{Im}[F(\\omega)]$；实偶↔实偶（相位 $0,\\pi$），实奇↔纯虚奇（相位 $\\pm\\pi/2$）；示例 $e^{-\\alpha|t|}=e^{-\\alpha t}u(t)+e^{\\alpha t}u(-t)\\leftrightarrow\\frac{2\\alpha}{\\alpha^2+\\omega^2}$。\n- **能量谱与周期功率对照（笔记 p34）**：单边能量谱 $G(\\omega)=\\frac{1}{\\pi}|F(\\omega)|^2$（$W=\\int_0^\\infty G(\\omega)\\mathrm{d}\\omega$），双边能量谱密度 $S_E(\\omega)=\\frac{1}{2\\pi}|F(\\omega)|^2$；周期功率 $P=\\sum_{k=-\\infty}^\\infty |C_k|^2=(A_0/2)^2+\\frac{1}{2}\\sum_{n=1}^\\infty A_n^2$。",
               "derivation_md": "**为什么 $\\mathrm{Sa}(t)$ 的频谱是 $\\pi p_2(\\omega)$？**\n已知 $p_2(t)\\longleftrightarrow 2\\mathrm{Sa}(\\omega)$，套用互易对称性 $X(\\mathrm{j}t)\\longleftrightarrow 2\\pi x(-\\omega)$：\n$$2\\mathrm{Sa}(t)\\longleftrightarrow 2\\pi p_2(-\\omega)=2\\pi p_2(\\omega) \\implies \\mathrm{Sa}(t)\\longleftrightarrow \\pi p_2(\\omega)$$ ",
               "key_formulas": [
                 {
@@ -1098,14 +1070,14 @@
             {
               "id": "ss_ch03_kp06",
               "title": "离散周期信号的离散傅里叶级数（DFS）与性质",
-              "tier": "A",
+              "tier": "B",
               "tags": [
                 "公式",
                 "计算",
                 "性质"
               ],
               "source_ref": "Class19 p35-p59; Class20 p3-p30",
-              "priority_reason": "掌握 DFS/IDFS 有限项求和公式与周期卷积计算方法，是理解四种信号统一关系及 FFT 的基础。",
+              "priority_reason": "非去年期末 7 题主干，温和降为 B 级折叠以减轻考前负担；掌握 DFS/IDFS 有限项求和定义及周期卷积概念即可。",
               "summary": "周期为 $N$ 的离散周期序列 $\\tilde{x}[k]$ 只有 $N$ 个独立频率分量 $\\Omega_m = \\frac{2\\pi}{N}m$，其频谱 $\\tilde{X}[m]$ 同样是**离散且周期为 $N$** 的序列。",
               "details_md": "1. **DFS 核心特点**：时域离散周期 $\\longleftrightarrow$ 频域离散周期（均只需在一个周期 $0\\le k,m\\le N-1$ 内计算）。\n2. **常用性质**（设周期均为 $N$）：\n   - 线性：$a_1\\tilde{x}_1[k]+a_2\\tilde{x}_2[k]\\leftrightarrow a_1\\tilde{X}_1[m]+a_2\\tilde{X}_2[m]$；\n   - 实序列共轭对称：$\\tilde{X}[m]=\\tilde{X}^*[-m]=\\tilde{X}^*[N-m]$（模偶相奇，实偶虚奇）；\n   - 时移：$\\tilde{x}[k-k_0]\\leftrightarrow e^{-\\mathrm{j}\\frac{2\\pi}{N}mk_0}\\tilde{X}[m]$；\n   - **周期卷积**：$\\tilde{x}_1[k]\\tilde{*}\\tilde{x}_2[k]=\\sum_{n=0}^{N-1}\\tilde{x}_1[n]\\tilde{x}_2[k-n]$。**注意系数**：在本课程定义 $\\tilde{X}[m]=\\frac{1}{N}\\sum\\tilde{x}[k]e^{-\\mathrm{j}\\Omega_m k}$ 下，严格满足 $\\mathrm{DFS}\\{\\tilde{x}_1\\tilde{*}\\tilde{x}_2\\}=N\\tilde{X}_1[m]\\tilde{X}_2[m]$（原课件 p22 简写未显出因子 $N$，考试若用本课定义务必留意量纲）。\n3. **周期卷积图解三步法（Class20 p26-27）**：替换（$k\\to n$）→ 翻转（$\\tilde{x}_2[-n]$，按周期 $N$）→ 平移 $k$ 格，在一个周期 $0\\sim N-1$ 内对应相乘求和。",
               "derivation_md": "",
@@ -1177,9 +1149,9 @@
                 "易错"
               ],
               "source_ref": "Class21 p40-p65; Class22 p4-p56",
-              "priority_reason": "抽样定理几乎每年必出计算大题：求最高频率、奈奎斯特率、判断混叠、写抽样后频谱表达式。",
+              "priority_reason": "【命中去年期末第5题】抽样定理与频谱搬移+滤波画图几乎每年必考大题：求奈奎斯特率、判断混叠、画延拓/搬移与滤波后频谱。",
               "summary": "理想冲激抽样 $x_{\\mathrm{sam}}(t)=x(t)\\delta_T(t)$ 的频谱是原频谱按 $\\omega_{\\mathrm{sam}}=2\\pi/T$ 周期延拓并缩放 $1/T$。带限信号不混叠的充要条件是 $\\omega_{\\mathrm{sam}}\\ge 2\\omega_m$（即 $f_{\\mathrm{sam}}\\ge 2f_m$，或 $T\\le \\frac{\\pi}{\\omega_m}=\\frac{1}{2f_m}$）。",
-              "details_md": "1. **抽样前后频谱关系**：令 $x[k]=x(kT)$，$\\Omega=\\omega T$，$\\omega_{\\mathrm{sam}}=\\frac{2\\pi}{T}$，则\n   $$X_{\\mathrm{sam}}(\\mathrm{j}\\omega) = X(e^{\\mathrm{j}\\Omega}) = \\frac{1}{T}\\sum_{n=-\\infty}^{\\infty} X[\\mathrm{j}(\\omega-n\\omega_{\\mathrm{sam}})]$$\n2. **奈奎斯特抽样定理（带限基带信号）**：\n   - 最高频率 $\\omega_m$（或 $f_m$）；\n   - **奈奎斯特速率（最小不混叠抽样频率）**：$f_{\\mathrm{sam}}=2f_m$（或 $\\omega_{\\mathrm{sam}}=2\\omega_m$）；\n   - **最大抽样间隔**：$T_{\\max}=\\frac{1}{2f_m}=\\frac{\\pi}{\\omega_m}$。\n   - 恢复滤波器：理想低通，通带增益 $T$，截止频率 $\\omega_c\\in[\\omega_m, \\omega_{\\mathrm{sam}}-\\omega_m]$。\n3. **复合运算信号的最大频率速算（高频必考，Class22 p26）**：设 $x(t)$ 最高频率为 $f_m$，\n   - 时移 $x(t-t_0)$ 或微分 $x'(t)$：最高频率不变（$f_m$） $\\Rightarrow 2f_m$；\n   - 时间压缩 $x(2t)$：频域展宽 2 倍（$2f_m$） $\\Rightarrow 4f_m$；\n   - **时域卷积** $x(t)*x(2t)$：频域相乘取交集（$\\min(f_m, 2f_m)=f_m$） $\\Rightarrow 2f_m$；\n   - **时域相乘** $x(t)\\cdot x(2t)$：频域卷积宽度相加（$f_m+2f_m=3f_m$） $\\Rightarrow 6f_m$。\n4. **带通/单边带抽样（Class22 p28-33）**：只要延拓副本不部分重叠即可恢复；例如单边带 $\\omega\\in[0,\\omega_m]$ 只需 $\\omega_{\\mathrm{sam}}\\ge\\omega_m$，窄带带通（带宽 $B$）高频常满足 $\\omega_{\\mathrm{sam}}\\ge 2B$（注意需避开整除边界混叠）。\n5. **工程抗混叠滤波（Class22 p41）**：实际非严格带限信号在抽样前须先通过截止频率为 $f_{\\mathrm{sam}}/2$ 的抗混叠低通滤波器，实际工程常取 $f_{\\mathrm{sam}}\\ge (3\\sim 5)f_m$。\n\n![无混叠时域抽样频谱（ω_sam > 2ω_m，Class22 p20）](assets/ch03/kp09_sampling_ok.png)\n![欠抽样频谱混叠现象（ω_sam < 2ω_m，Class22 p22）](assets/ch03/kp09_sampling_alias.png)",
+              "details_md": "1. **抽样前后频谱关系**：令 $x[k]=x(kT)$，$\\Omega=\\omega T$，$\\omega_{\\mathrm{sam}}=\\frac{2\\pi}{T}$，则\n   $$X_{\\mathrm{sam}}(\\mathrm{j}\\omega) = X(e^{\\mathrm{j}\\Omega}) = \\frac{1}{T}\\sum_{n=-\\infty}^{\\infty} X[\\mathrm{j}(\\omega-n\\omega_{\\mathrm{sam}})]$$\n2. **奈奎斯特抽样定理（带限基带信号）**：\n   - 最高频率 $\\omega_m$（或 $f_m$）；\n   - **奈奎斯特速率（最小不混叠抽样频率）**：$f_{\\mathrm{sam}}=2f_m$（或 $\\omega_{\\mathrm{sam}}=2\\omega_m$）；\n   - **最大抽样间隔**：$T_{\\max}=\\frac{1}{2f_m}=\\frac{\\pi}{\\omega_m}$。\n   - 恢复滤波器：理想低通，通带增益 $T$，截止频率 $\\omega_c\\in[\\omega_m, \\omega_{\\mathrm{sam}}-\\omega_m]$。\n3. **复合运算信号的最大频率速算（高频必考，Class22 p26）**：设 $x(t)$ 最高频率为 $f_m$，\n   - 时移 $x(t-t_0)$ 或微分 $x'(t)$：最高频率不变（$f_m$） $\\Rightarrow 2f_m$；\n   - 时间压缩 $x(2t)$：频域展宽 2 倍（$2f_m$） $\\Rightarrow 4f_m$；\n   - **时域卷积** $x(t)*x(2t)$：频域相乘取交集（$\\min(f_m, 2f_m)=f_m$） $\\Rightarrow 2f_m$；\n   - **时域相乘** $x(t)\\cdot x(2t)$：频域卷积宽度相加（$f_m+2f_m=3f_m$） $\\Rightarrow 6f_m$。\n4. **带通/单边带抽样（Class22 p28-33）**：只要延拓副本不部分重叠即可恢复；例如单边带 $\\omega\\in[0,\\omega_m]$ 只需 $\\omega_{\\mathrm{sam}}\\ge\\omega_m$，窄带带通（带宽 $B$）高频常满足 $\\omega_{\\mathrm{sam}}\\ge 2B$（注意需避开整除边界混叠）。\n5. **工程抗混叠滤波（Class22 p41）**：实际非严格带限信号在抽样前须先通过截止频率为 $f_{\\mathrm{sam}}/2$ 的抗混叠低通滤波器，实际工程常取 $f_{\\mathrm{sam}}\\ge (3\\sim 5)f_m$。\n6. **周期矩形脉冲抽样（自然抽样，笔记 p40）**：$f_s(t)=f(t)\\cdot p(t)\\leftrightarrow F_s(\\omega)=\\frac{1}{2\\pi}F(\\omega)*P(\\omega)=\\frac{E\\tau}{T_s}\\sum_{n=-\\infty}^{\\infty}\\operatorname{Sa}\\!\\left(\\frac{n\\omega_s\\tau}{2}\\right)F(\\omega-n\\omega_s)$；各副本按 $\\operatorname{Sa}$ 加权，但无混叠条件仍为 $\\omega_s\\ge 2\\omega_m$，理想低通恢复基带需补增益 $\\frac{T_s}{E\\tau}$。\n\n**【去年第 5 题必背】频谱搬移（乘冲激串 / 正余弦）+ 滤波手绘频谱四步法**：\n1. **画原频谱 $X(\\mathrm{j}\\omega)$**：标清中心、高度与截止边界 $\\pm\\omega_m$（实谱/虚谱注意正负号）。\n2. **画搬移 / 延拓后频谱**：\n   - 乘周期冲激串 $\\delta_T(t)$：按 $\\omega_{\\mathrm{sam}}=\\frac{2\\pi}{T}$ 周期复制延拓，各副本幅度乘 $\\frac{1}{T}$；\n   - 乘 $\\cos(\\omega_c t)$：左右平移至 $\\pm\\omega_c$，幅度乘 $\\frac{1}{2}$；\n   - 乘 $\\sin(\\omega_c t)$：左右平移至 $\\pm\\omega_c$，右搬移副本（$\\omega-\\omega_c$）乘 $\\frac{1}{2\\mathrm{j}}$，左搬移副本（$\\omega+\\omega_c$）乘 $-\\frac{1}{2\\mathrm{j}}$。\n3. **检查混叠**：看相邻副本边界是否重叠（如冲激串需比较 $\\omega_{\\mathrm{sam}}-\\omega_m$ 与 $\\omega_m$）；重叠处频谱按复数直接叠加（注意虚部/反相抵消）。\n4. **叠画理想滤波器通带框并输出**：画出通带范围（截止频率 $\\omega_c$ 或 $[\\omega_1,\\omega_2]$）与通带增益 $K$，只保留通带内的频谱并整体乘 $K$，**标清所有关键频率坐标与最终幅值**。\n\n![无混叠时域抽样频谱（ω_sam > 2ω_m，Class22 p20）](assets/ch03/kp09_sampling_ok.png)\n![欠抽样频谱混叠现象（ω_sam < 2ω_m，Class22 p22）](assets/ch03/kp09_sampling_alias.png)",
               "derivation_md": "",
               "key_formulas": [
                 {
@@ -1195,7 +1167,7 @@
               "id": "ss_ch03_ex01",
               "source_type": "slide_example",
               "source_label": "Class15-16 p68-p71：周期三角波的指数傅里叶级数展开",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch03_kp01"
               ],
@@ -1220,7 +1192,7 @@
               "id": "ss_ch03_ex03",
               "source_type": "slide_example",
               "source_label": "Class23 p8-p17：梯形脉冲频谱的三种解法",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch03_kp04",
                 "ss_ch03_kp05"
@@ -1233,7 +1205,7 @@
               "id": "ss_ch03_ex04",
               "source_type": "slide_example",
               "source_label": "Class23 p18-p25：截断余弦脉冲频谱（调制法与二阶微分法）",
-              "relevance": "suspected_exam",
+              "relevance": "extended",
               "linked_kp_ids": [
                 "ss_ch03_kp04",
                 "ss_ch03_kp05"
@@ -1241,59 +1213,6 @@
               "question_md": "已知连续信号 $x(t)=\\begin{cases}\\cos t, & |t|\\le \\pi/2 \\\\ 0, & |t|>\\pi/2\\end{cases}$。\n\n分别用**乘积（调制）法**与**二阶微分法**求其频谱 $X(\\mathrm{j}\\omega)$。\n\n![截断余弦脉冲 x(t) 原图（Class23 p18）](assets/ch03/ex04_c23_cos.png)",
               "hint_md": "二阶微分法要注意 $\\omega=\\pm 1$ 时分母 $1-\\omega^2=0$，需用洛必达法则单独求极限值！",
               "solution_md": "**方法一（乘积/余弦调制法）**：写成 $x(t)=\\cos t\\cdot p_\\pi(t)$。已知 $\\mathcal{F}\\{p_\\pi(t)\\}=\\pi\\,\\mathrm{Sa}\\!\\left(\\frac{\\pi\\omega}{2}\\right)$，由余弦调制（频移）特性得：\n$$X(\\mathrm{j}\\omega) = \\frac{\\pi}{2}\\left\\{\\mathrm{Sa}\\!\\left[\\frac{\\pi(\\omega-1)}{2}\\right] + \\mathrm{Sa}\\!\\left[\\frac{\\pi(\\omega+1)}{2}\\right]\\right\\}$$\n\n**方法二（二阶微分法）**：\n- 一阶导数：$x'(t) = -\\sin t\\cdot p_\\pi(t)$（在 $t=\\pm\\pi/2$ 连续，无冲激；但 $x'(-\\pi/2^+)=+1,\\ x'(\\pi/2^-)=-1$）；\n- 二阶导数（注意两个端点均产生 $+1$ 的跳跃）：\n  $$x''(t) = \\delta\\!\\left(t+\\frac{\\pi}{2}\\right) + \\delta\\!\\left(t-\\frac{\\pi}{2}\\right) - x(t)$$\n两边取 CTFT：\n$$(\\mathrm{j}\\omega)^2 X(\\mathrm{j}\\omega) = e^{\\mathrm{j}\\frac{\\pi}{2}\\omega} + e^{-\\mathrm{j}\\frac{\\pi}{2}\\omega} - X(\\mathrm{j}\\omega) = 2\\cos\\!\\left(\\frac{\\pi}{2}\\omega\\right) - X(\\mathrm{j}\\omega)$$\n移项得 $(1-\\omega^2)X(\\mathrm{j}\\omega) = 2\\cos\\!\\left(\\frac{\\pi}{2}\\omega\\right)$。\n对 $\\omega=\\pm 1$ 使用洛必达法则：$\\lim_{\\omega\\to 1}\\frac{-\\pi\\sin(\\pi\\omega/2)}{-2\\omega}=\\frac{\\pi}{2}$（由偶对称性 $\\omega=-1$ 处亦为 $\\frac{\\pi}{2}$）。综上：\n$$X(\\mathrm{j}\\omega) = \\begin{cases}\\dfrac{2\\cos\\!\\left(\\frac{\\pi}{2}\\omega\\right)}{1-\\omega^2}, & \\omega\\ne\\pm 1 \\\\[8pt] \\dfrac{\\pi}{2}, & \\omega=\\pm 1\\end{cases}$$\n*验算*：$\\omega=0$ 时两式均得 $X(\\mathrm{j}0)=2$，与 $\\int_{-\\pi/2}^{\\pi/2}\\cos t\\,\\mathrm{d}t=2$ 一致。"
-            },
-            {
-              "id": "ss_ch03_ex05",
-              "source_type": "slide_example",
-              "source_label": "Class20 p44-p48：单边指数与对称矩形序列的 DTFT",
-              "relevance": "core_match",
-              "linked_kp_ids": [
-                "ss_ch03_kp07"
-              ],
-              "question_md": "求下列两个离散非周期序列的 DTFT $X(e^{\\mathrm{j}\\Omega})$：\n1. $x_1[k] = \\alpha^k u[k]$（讨论 $|\\alpha|<1$ 与 $|\\alpha|>1$）；\n2. 宽度为 $2M+1$ 的对称矩形序列 $x_2[k]=\\begin{cases}1, & |k|\\le M\\\\ 0, & |k|>M\\end{cases}$。",
-              "hint_md": "直接套等比求和公式：无限项 $S=a_1/(1-q)$（$|q|<1$）；有限项 $S=a_1(1-q^N)/(1-q)$ 并上下同乘 $e^{\\mathrm{j}\\Omega/2}$ 凑成正弦比！",
-              "solution_md": "1. **单边指数序列**：\n   $$X_1(e^{\\mathrm{j}\\Omega}) = \\sum_{k=0}^{\\infty}\\alpha^k e^{-\\mathrm{j}\\Omega k} = \\sum_{k=0}^{\\infty}\\left(\\alpha e^{-\\mathrm{j}\\Omega}\\right)^k$$\n   - 当 $|\\alpha|<1$ 时，公比模 $|\\alpha e^{-\\mathrm{j}\\Omega}|=|\\alpha|<1$，级数收敛：\n     $$X_1(e^{\\mathrm{j}\\Omega}) = \\frac{1}{1-\\alpha e^{-\\mathrm{j}\\Omega}}$$\n   - 当 $|\\alpha|>1$ 时，不满足绝对可和条件，级数发散，DTFT 不存在。\n2. **对称矩形序列**：共 $N=2M+1$ 项，首项 $a_1=e^{\\mathrm{j}M\\Omega}$，公比 $q=e^{-\\mathrm{j}\\Omega}$：\n   $$X_2(e^{\\mathrm{j}\\Omega}) = \\sum_{k=-M}^{M}e^{-\\mathrm{j}\\Omega k} = \\frac{e^{\\mathrm{j}M\\Omega}\\left[1-e^{-\\mathrm{j}(2M+1)\\Omega}\\right]}{1-e^{-\\mathrm{j}\\Omega}} = \\frac{e^{\\mathrm{j}(M+1/2)\\Omega}-e^{-\\mathrm{j}(M+1/2)\\Omega}}{e^{\\mathrm{j}\\Omega/2}-e^{-\\mathrm{j}\\Omega/2}} = \\frac{\\sin\\!\\left[(M+\\frac{1}{2})\\Omega\\right]}{\\sin(\\Omega/2)}$$"
-            },
-            {
-              "id": "ss_ch03_ex06",
-              "source_type": "slide_example",
-              "source_label": "Class21 p27-p30：不求 DTFT 表达式直接计算频谱特征值",
-              "relevance": "suspected_exam",
-              "linked_kp_ids": [
-                "ss_ch03_kp07"
-              ],
-              "question_md": "已知有限长离散序列 $x[k]=\\{1,2,3,4\\}$（$k=0,1,2,3$，其余为 $0$），不计算 $X(e^{\\mathrm{j}\\Omega})$ 的闭式表达式，直接求：\n1. $X(e^{\\mathrm{j}0})$；\n2. $X(e^{\\mathrm{j}\\pi})$；\n3. $\\displaystyle\\int_{-\\pi}^{\\pi}X(e^{\\mathrm{j}\\Omega})\\mathrm{d}\\Omega$；\n4. $\\displaystyle\\int_{-\\pi}^{\\pi}|X(e^{\\mathrm{j}\\Omega})|^2\\mathrm{d}\\Omega$。",
-              "hint_md": "前两问直接代 DTFT 定义式，第三问逆用 IDTFT 在 $k=0$ 的表达式，第四问套帕斯瓦尔能量定理！",
-              "solution_md": "1. **直流分量**：\n   $$X(e^{\\mathrm{j}0}) = \\sum_{k=0}^{3}x[k] = 1+2+3+4 = 10$$\n2. **最高数字频率点（$\\Omega=\\pi$）**：\n   $$X(e^{\\mathrm{j}\\pi}) = \\sum_{k=0}^{3}x[k]e^{-\\mathrm{j}k\\pi} = \\sum_{k=0}^{3}(-1)^k x[k] = 1-2+3-4 = -2$$\n3. **频谱积分**：由 IDTFT $x[0]=\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}X(e^{\\mathrm{j}\\Omega})\\mathrm{d}\\Omega$ 得：\n   $$\\int_{-\\pi}^{\\pi}X(e^{\\mathrm{j}\\Omega})\\mathrm{d}\\Omega = 2\\pi x[0] = 2\\pi\\times 1 = 2\\pi$$\n4. **能量积分**：由帕斯瓦尔定理得：\n   $$\\int_{-\\pi}^{\\pi}|X(e^{\\mathrm{j}\\Omega})|^2\\mathrm{d}\\Omega = 2\\pi\\sum_{k=0}^{3}|x[k]|^2 = 2\\pi(1^2+2^2+3^2+4^2) = 60\\pi$$\n\n> 注：原课件 p29/p30 箭头印刷略偏右，但解答过程明确按 $x[0]=1,\\ k=0,1,2,3$ 计算。"
-            },
-            {
-              "id": "ss_ch03_ex07",
-              "source_type": "slide_example",
-              "source_label": "Class23 p29-p40：三角波贯通四种傅里叶分析（压轴综合大题）",
-              "relevance": "suspected_exam",
-              "linked_kp_ids": [
-                "ss_ch03_kp01",
-                "ss_ch03_kp03",
-                "ss_ch03_kp06",
-                "ss_ch03_kp07",
-                "ss_ch03_kp08",
-                "ss_ch03_kp09"
-              ],
-              "question_md": "已知连续时间三角波信号 $x(t)=\\begin{cases}1-|t|, & |t|\\le 1\\\\ 0, & |t|>1\\end{cases}$。试依次计算：\n1. $x(t)$ 的连续时间傅里叶变换 $X(\\mathrm{j}\\omega)$；\n2. 对 $x(t)$ 以 $T=0.1\\mathrm{s}$ 等间隔抽样得 $x[k]=x(kT)$，求其 DTFT $X(e^{\\mathrm{j}\\Omega})$；\n3. 将 $x(t)$ 以 $T_0=3\\mathrm{s}$ 为周期延拓得 $\\tilde{x}_{T_0}(t)=\\sum_{n=-\\infty}^{\\infty}x(t+nT_0)$，求其傅里叶级数系数 $C_n$；\n4. 对 $\\tilde{x}_{T_0}(t)$ 以 $T=0.1\\mathrm{s}$ 抽样得周期序列 $\\tilde{x}[k]$，求其离散傅里叶级数 $\\tilde{X}[m]$。",
-              "hint_md": "第 (1) 问写成 $p_1(t)*p_1(t)$；后续三问全部由 $X(\\mathrm{j}\\omega)$ 直接导出：抽样 $\\to$ 周期延拓乘 $1/T$；周期延拓 $\\to$ 采样乘 $1/T_0$；再抽样 $\\to$ 对 $C_n$ 按 $N=T_0/T=30$ 周期求和混叠！",
-              "solution_md": "1. **CTFT**：因为 $x(t)=p_1(t)*p_1(t)$，且 $p_1(t)\\leftrightarrow\\mathrm{Sa}(\\omega/2)$，所以\n   $$X(\\mathrm{j}\\omega) = \\mathrm{Sa}^2\\!\\left(\\frac{\\omega}{2}\\right)$$\n2. **DTFT**（时域抽样 $T=0.1\\mathrm{s} \\Rightarrow \\omega_{\\mathrm{sam}}=20\\pi$）：\n   $$X(e^{\\mathrm{j}\\Omega}) = \\frac{1}{T}\\sum_{n=-\\infty}^{\\infty}X\\!\\left[\\mathrm{j}\\left(\\frac{\\Omega-2\\pi n}{T}\\right)\\right] = 10\\sum_{n=-\\infty}^{\\infty}\\mathrm{Sa}^2(5\\Omega - 10n\\pi)$$\n3. **CTFS**（周期延拓 $T_0=3\\mathrm{s} \\Rightarrow \\omega_0=\\frac{2\\pi}{3}$，周期大于脉宽 $2$，单周期内 $\\tilde{x}_{T_0}(t)=x(t)$）：\n   $$C_n = \\frac{1}{T_0}\\int_{-T_0/2}^{T_0/2}x(t)e^{-\\mathrm{j}n\\omega_0 t}\\mathrm{d}t = \\frac{1}{T_0}X(\\mathrm{j}n\\omega_0) = \\frac{1}{3}\\mathrm{Sa}^2\\!\\left(\\frac{n\\pi}{3}\\right)$$\n4. **DFS**（$T=0.1\\mathrm{s}$，离散周期 $N=\\frac{T_0}{T}=30$）：由 $\\tilde{x}[k]=\\tilde{x}_{T_0}(kT)=\\sum_{n=-\\infty}^{\\infty}C_n e^{\\mathrm{j}\\frac{2\\pi nk}{30}}$，令 $n=m+30l$（$m=0,1,\\dots,29,\\ l\\in\\mathbb{Z}$），对比 IDFS $\\tilde{x}[k]=\\sum_{m=0}^{29}\\tilde{X}[m]e^{\\mathrm{j}\\frac{2\\pi mk}{30}}$ 得：\n   $$\\tilde{X}[m] = \\sum_{l=-\\infty}^{\\infty}C_{m+30l} = \\frac{1}{3}\\sum_{l=-\\infty}^{\\infty}\\mathrm{Sa}^2\\!\\left[\\frac{(m+30l)\\pi}{3}\\right]$$\n   > **纠错提醒**：原课件 p36 末行误将前置系数写为 $10$（混用了第 2 问的 $1/T=10$）；按本课 DFS 定义 $\\tilde{X}[m]=\\frac{1}{N}\\sum\\tilde{x}[k]e^{-\\mathrm{j}\\Omega_m k}$ 检验 $m=0$ 平均值：$\\frac{1}{30}\\sum_{k=-9}^{9}(1-|k|/10)=\\frac{10}{30}=\\frac{1}{3}$，故前置系数严格应为 $\\frac{1}{3}$。"
-            },
-            {
-              "id": "ss_ch03_ex08",
-              "source_type": "textbook",
-              "source_label": "奥本海姆《信号与系统》第 5 章习题 5.9（PDF p279）",
-              "relevance": "suspected_exam",
-              "linked_kp_ids": [
-                "ss_ch03_kp07"
-              ],
-              "question_md": "某实序列 $x[n]$ 的 DTFT 为 $X(e^{\\mathrm{j}\\Omega})$，已知满足以下四个条件：\n1. $x[n]=0,\\ n>0$；\n2. $x[0]>0$（注：原中译本排印为 $x[n]>0$，结合下述奇部条件应为 $x[0]>0$）；\n3. $\\mathrm{Im}\\{X(e^{\\mathrm{j}\\Omega})\\} = \\sin\\Omega - \\sin(2\\Omega)$；\n4. $\\displaystyle\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}|X(e^{\\mathrm{j}\\Omega})|^2\\mathrm{d}\\Omega = 3$。\n\n试唯一确定序列 $x[n]$。",
-              "hint_md": "实序列的 $\\mathrm{j}\\,\\mathrm{Im}\\{X(e^{\\mathrm{j}\\Omega})\\}$ 正好对应奇分量 $x_o[n]$ 的 DTFT；再配合 $x[n]=0\\,(n>0)$ 求出 $n<0$ 的值，最后用帕斯瓦尔定理 + 条件 2 确定 $x[0]$！",
-              "solution_md": "1. **由虚部求奇分量 $x_o[n]$**：因为 $x[n]$ 为实序列，有 $x_o[n]\\stackrel{\\mathrm{DTFT}}{\\longleftrightarrow}\\mathrm{j}\\,\\mathrm{Im}\\{X(e^{\\mathrm{j}\\Omega})\\}$：\n   $$\\mathrm{j}(\\sin\\Omega - \\sin 2\\Omega) = \\frac{e^{\\mathrm{j}\\Omega}-e^{-\\mathrm{j}\\Omega}}{2} - \\frac{e^{\\mathrm{j}2\\Omega}-e^{-\\mathrm{j}2\\Omega}}{2}$$\n   对比 $X_o(e^{\\mathrm{j}\\Omega})=\\sum x_o[n]e^{-\\mathrm{j}\\Omega n}$ 系数，得：\n   $$x_o[-1]=\\frac{1}{2},\\quad x_o[1]=-\\frac{1}{2},\\quad x_o[-2]=-\\frac{1}{2},\\quad x_o[2]=\\frac{1}{2}$$\n   其余 $x_o[n]=0$。\n2. **结合条件 1（$x[n]=0,\\ n>0$）恢复 $n<0$ 样点**：由于 $x_o[n]=\\frac{1}{2}(x[n]-x[-n])$，当 $n>0$ 时 $x_o[n]=-\\frac{1}{2}x[-n]$，即 $x[-n]=-2x_o[n]$：\n   - $x[-1] = -2x_o[1] = -2\\left(-\\frac{1}{2}\\right) = 1$；\n   - $x[-2] = -2x_o[2] = -2\\left(\\frac{1}{2}\\right) = -1$；\n   - $x[n] = 0,\\ n<-2$。\n3. **由帕斯瓦尔定理求 $x[0]$**：\n   $$\\sum_{n=-\\infty}^{\\infty}|x[n]|^2 = x^2[-2]+x^2[-1]+x^2[0] = 1+1+x^2[0] = 3 \\implies x[0]=\\pm 1$$\n   由条件 2（$x[0]>0$）得 $x[0]=1$。\n4. **最终结果**：\n   $$x[n] = -\\delta[n+2] + \\delta[n+1] + \\delta[n]$$"
             },
             {
               "id": "ss_ch03_ex09",
@@ -1311,7 +1230,7 @@
               "id": "ss_ch03_ex10",
               "source_type": "non_textbook",
               "source_label": "第四章自测题 大题1 & 大题2：周期信号傅里叶级数性质与功率",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch03_kp01",
                 "ss_ch03_kp02"
@@ -1337,7 +1256,7 @@
               "id": "ss_ch03_ex12",
               "source_type": "non_textbook",
               "source_label": "第四章自测题 大题5 & 大题6：离散非周期 DTFT 与最大抽样间隔",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch03_kp07",
                 "ss_ch03_kp09"
@@ -1345,6 +1264,31 @@
               "question_md": "1. （大题 5）试求出下列离散非周期序列的频谱：\n   - (1) $x_1[k]=\\alpha^k u[k]\\ (|\\alpha|<1)$；\n   - (2) $x_2[k]=\\alpha^k u[k-1]\\ (|\\alpha|<1)$。\n2. （大题 6）已知信号 $x(t)$ 的最高角频率为 $\\omega_m\\ \\mathrm{rad/s}$，若对下列信号进行时域抽样，试求其频谱不混叠的最大抽样间隔 $T_{\\max}$：\n   - (1) $x(t/4)$；(2) $x^2(t)$；(3) $x(t)*x(t)$；(4) $x(t)+x(t/4)$。",
               "hint_md": "大题 5(2) 写成 $\\alpha\\cdot\\alpha^{k-1}u[k-1]$ 用时移或直接用 $x_1[k]-\\delta[k]$；大题 6 先定出最高角频率 $\\omega_{\\max}$，再套 $T_{\\max}=\\pi/\\omega_{\\max}$。",
               "solution_md": "1. **大题 5**：\n   - (1) $X_1(e^{\\mathrm{j}\\Omega})=\\sum_{k=0}^{\\infty}\\alpha^k e^{-\\mathrm{j}\\Omega k}=\\dfrac{1}{1-\\alpha e^{-\\mathrm{j}\\Omega}}$；\n   - (2) 因为 $x_2[k]=\\alpha\\cdot\\alpha^{k-1}u[k-1]=\\alpha x_1[k-1]$，由时移性质得：\n     $$X_2(e^{\\mathrm{j}\\Omega})=\\frac{\\alpha e^{-\\mathrm{j}\\Omega}}{1-\\alpha e^{-\\mathrm{j}\\Omega}}$$\n2. **大题 6**（最大抽样间隔 $T_{\\max}=\\dfrac{\\pi}{\\omega_{\\max}}$）：\n   - (1) $x(t/4)$ 时域展宽 4 倍 $\\Rightarrow\\omega_{\\max}=\\dfrac{\\omega_m}{4}\\Rightarrow T_{\\max}=\\dfrac{4\\pi}{\\omega_m}$；\n   - (2) $x^2(t)$ 频域自卷积 $\\Rightarrow\\omega_{\\max}=2\\omega_m\\Rightarrow T_{\\max}=\\dfrac{\\pi}{2\\omega_m}$；\n   - (3) $x(t)*x(t)$ 频域相乘 $X^2(\\mathrm{j}\\omega)$，支撑不变 $\\Rightarrow\\omega_{\\max}=\\omega_m\\Rightarrow T_{\\max}=\\dfrac{\\pi}{\\omega_m}$；\n   - (4) $x(t)+x(t/4)$ 频谱叠加取并集 $\\omega_{\\max}=\\max(\\omega_m,\\omega_m/4)=\\omega_m\\Rightarrow T_{\\max}=\\dfrac{\\pi}{\\omega_m}$。"
+            },
+            {
+              "id": "ss_ch03_ex13",
+              "source_type": "textbook",
+              "source_label": "奥本海姆2e 习题4.21 & 4.22（PDF p237，去年第3题原题型）：CTFT 正变换与逆变换专项",
+              "relevance": "suspected_exam",
+              "linked_kp_ids": [
+                "ss_ch03_kp03",
+                "ss_ch03_kp04"
+              ],
+              "question_md": "**习题 4.21（精选，求连续时间傅里叶正变换 $X(\\mathrm{j}\\omega)$）**：\n- (a) $x(t) = [e^{-at}\\cos\\omega_0 t]u(t),\\quad a>0$\n- (b) $x(t) = e^{-3|t|}\\sin 2t$\n- (c) $x(t) = \\begin{cases}1+\\cos\\pi t, & |t|\\le 1 \\\\ 0, & |t|>1\\end{cases}$\n- (e) $x(t) = [te^{-2t}\\sin 4t]u(t)$\n- (f) $x(t) = \\left[\\dfrac{\\sin\\pi t}{\\pi t}\\right]\\left[\\dfrac{\\sin 2\\pi(t-1)}{\\pi(t-1)}\\right]$\n\n**习题 4.22（精选，求连续时间傅里叶逆变换 $x(t)$）**：\n- (a) $X(\\mathrm{j}\\omega) = \\dfrac{2\\sin[3(\\omega-2\\pi)]}{\\omega-2\\pi}$\n- (b) $X(\\mathrm{j}\\omega) = \\cos(4\\omega+\\pi/3)$\n- (d) $X(\\mathrm{j}\\omega) = 2[\\delta(\\omega-1)-\\delta(\\omega+1)] + 3[\\delta(\\omega-2\\pi)+\\delta(\\omega+2\\pi)]$",
+              "hint_md": "4.21 全部用性质秒解：调制、频域微分 $\\mathrm{j}\\frac{\\mathrm{d}}{\\mathrm{d}\\omega}$ 与频域卷积 $\\frac{1}{2\\pi}X_1*X_2$；4.22 用对偶性、频移与正余弦/复指数冲激对直查。",
+              "solution_md": "**习题 4.21（CTFT 正变换）**：\n- **(a)** 已知 $e^{-at}u(t)\\leftrightarrow\\frac{1}{a+\\mathrm{j}\\omega}$，利用余弦调制得：\n  $$X(\\mathrm{j}\\omega) = \\frac{1}{2}\\left[\\frac{1}{a+\\mathrm{j}(\\omega-\\omega_0)}+\\frac{1}{a+\\mathrm{j}(\\omega+\\omega_0)}\\right] = \\frac{a+\\mathrm{j}\\omega}{(a+\\mathrm{j}\\omega)^2+\\omega_0^2}$$\n- **(b)** 已知 $e^{-3|t|}\\leftrightarrow\\frac{6}{9+\\omega^2}$，利用正弦调制 $\\sin 2t=\\frac{e^{\\mathrm{j}2t}-e^{-\\mathrm{j}2t}}{2\\mathrm{j}}$ 得：\n  $$X(\\mathrm{j}\\omega) = \\frac{1}{2\\mathrm{j}}\\left[\\frac{6}{9+(\\omega-2)^2}-\\frac{6}{9+(\\omega+2)^2}\\right] = \\frac{-24\\mathrm{j}\\omega}{[9+(\\omega-2)^2][9+(\\omega+2)^2]}$$\n- **(c)** 写成 $(1+\\cos\\pi t)p_2(t)$，已知 $p_2(t)\\leftrightarrow 2\\mathrm{Sa}(\\omega)$：\n  $$X(\\mathrm{j}\\omega) = 2\\mathrm{Sa}(\\omega) + \\mathrm{Sa}(\\omega-\\pi) + \\mathrm{Sa}(\\omega+\\pi)$$\n  （注：在 $\\omega=\\pm\\pi$ 处取极限得 $X(\\pm\\mathrm{j}\\pi)=1$。）\n- **(e)** 由 $[e^{-2t}\\sin 4t]u(t)\\leftrightarrow\\frac{4}{(2+\\mathrm{j}\\omega)^2+16}$ 及频域微分 $tx(t)\\leftrightarrow \\mathrm{j}\\frac{\\mathrm{d}X(\\mathrm{j}\\omega)}{\\mathrm{d}\\omega}$：\n  $$X(\\mathrm{j}\\omega) = \\mathrm{j}\\frac{\\mathrm{d}}{\\mathrm{d}\\omega}\\left[\\frac{4}{(2+\\mathrm{j}\\omega)^2+16}\\right] = \\frac{8(2+\\mathrm{j}\\omega)}{\\big[(2+\\mathrm{j}\\omega)^2+16\\big]^2}$$\n- **(f)** 令 $x_1=\\frac{\\sin\\pi t}{\\pi t}\\leftrightarrow p_{2\\pi}(\\omega)$，$x_2=\\frac{\\sin 2\\pi(t-1)}{\\pi(t-1)}\\leftrightarrow p_{4\\pi}(\\omega)e^{-\\mathrm{j}\\omega}$。由频域卷积定理：\n  $$X(\\mathrm{j}\\omega) = \\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}p_{4\\pi}(\\omega-\\theta)e^{-\\mathrm{j}(\\omega-\\theta)}\\mathrm{d}\\theta \\xlongequal{u=\\omega-\\theta} \\frac{1}{2\\pi}\\int_{\\max(-2\\pi,\\,\\omega-\\pi)}^{\\min(2\\pi,\\,\\omega+\\pi)}e^{-\\mathrm{j}u}\\mathrm{d}u$$\n  分段求积分（注意 $|\\omega|\\le\\pi$ 时整周期 $[\\omega-\\pi,\\omega+\\pi]$ 积分恒为 $0$！）：\n  $$X(\\mathrm{j}\\omega) = \\begin{cases}\\dfrac{\\mathrm{j}}{2\\pi}\\big(1+e^{-\\mathrm{j}\\omega}\\big) = \\dfrac{\\mathrm{j}}{\\pi}e^{-\\mathrm{j}\\omega/2}\\cos\\!\\left(\\dfrac{\\omega}{2}\\right), & \\pi<\\omega<3\\pi \\\\[8pt] \\dfrac{-\\mathrm{j}}{2\\pi}\\big(1+e^{-\\mathrm{j}\\omega}\\big) = \\dfrac{-\\mathrm{j}}{\\pi}e^{-\\mathrm{j}\\omega/2}\\cos\\!\\left(\\dfrac{\\omega}{2}\\right), & -3\\pi<\\omega<-\\pi \\\\[8pt] 0, & \\text{其他}\\end{cases}$$\n\n**习题 4.22（CTFT 逆变换）**：\n- **(a)** 已知 $\\frac{2\\sin 3\\omega}{\\omega}\\leftrightarrow p_6(t)$（$|t|<3$ 为 $1$，其余为 $0$），频域右移 $2\\pi$ 对应时域乘 $e^{\\mathrm{j}2\\pi t}$：\n  $$x(t) = \\begin{cases}e^{\\mathrm{j}2\\pi t}, & |t|<3 \\\\ 0, & |t|>3\\end{cases}$$\n- **(b)** 用欧拉公式展开：$\\cos(4\\omega+\\pi/3)=\\frac{1}{2}e^{\\mathrm{j}\\pi/3}e^{\\mathrm{j}4\\omega}+\\frac{1}{2}e^{-\\mathrm{j}\\pi/3}e^{-\\mathrm{j}4\\omega}$，由时移对 $\\delta(t-t_0)\\leftrightarrow e^{-\\mathrm{j}\\omega t_0}$：\n  $$x(t) = \\frac{1}{2}e^{\\mathrm{j}\\pi/3}\\delta(t+4) + \\frac{1}{2}e^{-\\mathrm{j}\\pi/3}\\delta(t-4)$$\n- **(d)** 由 $\\cos\\omega_0 t\\leftrightarrow\\pi[\\delta(\\omega-\\omega_0)+\\delta(\\omega+\\omega_0)]$、$\\sin\\omega_0 t\\leftrightarrow\\frac{\\pi}{\\mathrm{j}}[\\delta(\\omega-\\omega_0)-\\delta(\\omega+\\omega_0)]$：\n  $$x(t) = \\frac{2\\mathrm{j}}{\\pi}\\sin t + \\frac{3}{\\pi}\\cos(2\\pi t)$$"
+            },
+            {
+              "id": "ss_ch03_ex14",
+              "source_type": "textbook",
+              "source_label": "奥本海姆2e 习题7.8 & 7.9（PDF p380，去年第5题原题型）：冲激串抽样频谱延拓、混叠与理想低通滤波",
+              "relevance": "suspected_exam",
+              "linked_kp_ids": [
+                "ss_ch03_kp09"
+              ],
+              "question_md": "1. **（习题 7.8）** 有一实值且为奇函数的周期信号 $x(t)$，其傅里叶级数表示为\n   $$x(t) = \\sum_{k=0}^{5}\\left(\\frac{1}{2}\\right)^k \\sin(k\\pi t)$$\n   令 $\\hat{x}(t)$ 代表采样周期 $T=0.2$ 的周期冲激串对 $x(t)$ 进行采样的结果：\n   - (a) 混叠会发生吗？\n   - (b) 若 $\\hat{x}(t)$ 通过一个截止频率为 $\\pi/T$ 和通带增益为 $T$ 的理想低通滤波器，求输出信号 $g(t)$ 的傅里叶级数表示。\n2. **（习题 7.9）** 考虑信号 $x(t) = \\left(\\dfrac{\\sin 50\\pi t}{\\pi t}\\right)^2$。现在想用采样频率 $\\omega_s = 150\\pi$ 对 $x(t)$ 进行采样，以得到一个信号 $g(t)$，其傅里叶变换为 $G(\\mathrm{j}\\omega)$。为确保\n   $$G(\\mathrm{j}\\omega) = 75 X(\\mathrm{j}\\omega),\\qquad |\\omega|\\le \\omega_0$$\n   求 $\\omega_0$ 的最大值（其中 $X(\\mathrm{j}\\omega)$ 为 $x(t)$ 的傅里叶变换）。",
+              "hint_md": "7.8 先算最高角频率 $\\omega_M=5\\pi$ 与采样角频率 $\\omega_s=2\\pi/T=10\\pi$，检查临界等号 $\\omega_s=2\\omega_M$ 对正弦项的影响！7.9 先把平方信号变频域自卷积（等腰三角谱），再按 $150\\pi$ 延拓找相邻副本开始重叠的频率点。",
+              "solution_md": "**1. 习题 7.8（临界采样与奇正弦消失）**：\n- **(a) 混叠判定**：\n  $x(t)$ 中 $k=0$ 项为 $0$，最高频率分量来自 $k=5$ 的 $\\frac{1}{32}\\sin(5\\pi t)$，即 $\\omega_M = 5\\pi$。采样周期 $T=0.2$ 对应的采样角频率为：\n  $$\\omega_s = \\frac{2\\pi}{T} = 10\\pi = 2\\omega_M$$\n  采样定理要求**严格大于** $\\omega_s > 2\\omega_M$（对含边界正弦的信号尤其关键）：虽然 $k=1,2,3,4$ 的谱线落在 $|\\omega|<5\\pi$ 内互不重叠，但 **$k=5$ 处正负频率冲激在延拓后恰在 $\\omega=\\pm 5\\pi$ 处重叠并反相抵消为 $0$**（时域上直接表现为 $\\sin(5\\pi\\cdot 0.2n)=\\sin(n\\pi)\\equiv 0$）。因此**发生边界混叠，无法无失真恢复 $k=5$ 分量**。\n- **(b) 理想低通输出 $g(t)$**：\n  滤波器截止频率为 $\\frac{\\pi}{T}=5\\pi$、通带增益为 $T=0.2$。$k=1,2,3,4$ 均完整落在通带内且经增益 $T$ 补偿 $\\frac{1}{T}$ 系数；$k=5$ 已在采样时抵消为 $0$。故输出信号的傅里叶级数表示为：\n  $$g(t) = \\sum_{k=1}^{4}\\left(\\frac{1}{2}\\right)^k \\sin(k\\pi t)$$\n\n**2. 习题 7.9（三角谱欠采样延拓与无混叠区间）**：\n- **原信号频谱 $X(\\mathrm{j}\\omega)$**：已知 $\\frac{\\sin 50\\pi t}{\\pi t}\\leftrightarrow p_{100\\pi}(\\omega)$（$|\\omega|\\le 50\\pi$ 内为 $1$），时域平方对应频域自卷积乘 $\\frac{1}{2\\pi}$：\n  $$X(\\mathrm{j}\\omega) = \\frac{1}{2\\pi}\\big[p_{100\\pi}(\\omega)*p_{100\\pi}(\\omega)\\big]$$\n  这是一个**底宽 $[-100\\pi,\\,100\\pi]$、在 $\\omega=0$ 处峰值为 $\\frac{100\\pi}{2\\pi}=50$ 的等腰三角谱**（最高角频率 $\\omega_M=100\\pi$）。\n- **采样延拓频谱 $G(\\mathrm{j}\\omega)$**：采样频率 $\\omega_s=150\\pi$，对应 $T=\\frac{2\\pi}{\\omega_s}=\\frac{1}{75}$，故 $\\frac{1}{T}=75$：\n  $$G(\\mathrm{j}\\omega) = 75\\sum_{n=-\\infty}^{\\infty} X[\\mathrm{j}(\\omega - 150\\pi n)]$$\n- **求无混叠区间最大值 $\\omega_0$**：\n  - 主副本（$n=0$）占据 $[-100\\pi,\\,100\\pi]$；\n  - 最近右侧副本（$n=1$）占据 $[150\\pi-100\\pi,\\,150\\pi+100\\pi] = [50\\pi,\\,250\\pi]$；\n  - 最近左侧副本（$n=-1$）占据 $[-250\\pi,\\,-50\\pi]$。\n  因此主副本未受相邻副本混叠干扰的最大对称区间为 $|\\omega|\\le 50\\pi$，即 **$(\\omega_0)_{\\max} = 50\\pi\\ \\mathrm{rad/s}$**。"
             }
           ],
           "excluded_audit": [
@@ -1373,7 +1317,7 @@
           "id": "ch04",
           "course_id": "signals-and-systems",
           "title": "第4章：LTI系统的频域分析（含滤波与幅度调制解调）",
-          "note": "本章节汇总课件 Class24~Class28（原课件标题为「第五章：系统的频域分析」）的全部非 MATLAB 核心考点、典型例题，以及奥本海姆教材第6章/第8章精选计算题。期末只考计算大题，已排除全部 MATLAB 计算内容（Class28 p25–38 等）。另：`第四章自测题.pdf.temp` 仅第1页完整、第2页局部损坏、第3–6页空白，且可读题均为前章（信号傅里叶分析）选择题，故未强行并入本章。",
+          "note": "本章节汇总课件 Class24~Class28（原课件标题为「第五章：系统的频域分析」）的全部非 MATLAB 核心考点、典型例题，已导入《第五章自测题.pdf》第 6–7 页全部 6 道计算大题（ex09–ex11，题号 1,2,3,4,6,8，跳过 p1–5 单选题），以及奥本海姆教材第6章/第8章精选计算题。期末只考计算大题，已排除全部 MATLAB 计算内容（Class28 p25–38 等）。",
           "knowledge_points": [
             {
               "id": "ss_ch04_kp01",
@@ -1469,15 +1413,16 @@
             {
               "id": "ss_ch04_kp04",
               "title": "理想模拟滤波器（LPF/HPF/BPF/BSF）与冲激/阶跃响应",
-              "tier": "A",
+              "tier": "S",
               "tags": [
                 "公式",
-                "计算"
+                "计算",
+                "必考"
               ],
               "source_ref": "Class26 p4-p21",
-              "priority_reason": "理想低通的冲激响应、阶跃响应及 Sa 信号傅里叶变换对是 Class28 大题和奥本海姆 Ch6 习题的基础。",
+              "priority_reason": "【命中去年期末第5题】频谱搬移后必经理想低通/带通滤波器截取通带，熟悉通带范围与增益是画图得分关键，由 A 级升为 S 级。",
               "summary": "线性相位理想低通在通带 $|\\omega|<\\omega_c$ 内 $H(j\\omega)=e^{-j\\omega t_d}$、阻带为 0。其冲激响应为 $h(t)=\\frac{\\omega_c}{\\pi}\\mathrm{Sa}[\\omega_c(t-t_d)]$（非因果、物理不可实现），阶跃响应上升时间与 $\\omega_c$ 成反比且存在约 **9% Gibbs 过冲**。",
-              "details_md": "1. **四类理想模拟滤波器（幅度为 1 或 0）**：\n   - 低通（LPF）：$|\\omega|<\\omega_c$ 通；高通（HPF）：$|\\omega|>\\omega_c$ 通；\n   - 带通（BPF）：$\\omega_1<|\\omega|<\\omega_2$ 通；带阻（BSF）：$|\\omega|<\\omega_1$ 或 $|\\omega|>\\omega_2$ 通。\n2. **线性相位理想低通的时域响应**（通带增益 $1$，延时 $t_d$，截止 $\\omega_c$）：\n   - **冲激响应**：\n     $$h(t)=\\frac{1}{2\\pi}\\int_{-\\omega_c}^{\\omega_c} e^{j\\omega(t-t_d)}\\mathrm{d}\\omega=\\frac{\\omega_c}{\\pi}\\mathrm{Sa}[\\omega_c(t-t_d)]$$\n     *由于 $t<0$ 时 $h(t)\\ne 0$，理想低通是**非因果、物理不可实现**系统；但可作滤波器设计标准。*\n   - **阶跃响应**（$\\mathrm{Si}$ 正弦积分形式）：\n     $$g(t)=\\int_{-\\infty}^{t}h(\\tau)\\mathrm{d}\\tau=\\frac{1}{2}+\\frac{1}{\\pi}\\int_{0}^{\\omega_c(t-t_d)}\\mathrm{Sa}(\\lambda)\\mathrm{d}\\lambda$$\n     - 延迟时间为 $t_d$（相位斜率的负值）；\n     - 上升时间 $t_r$ 与截止频率 $\\omega_c$ **成反比**（$\\omega_c$ 越大，过渡越陡）；\n     - **Gibbs 现象**：跳变点附近出现振荡，最大过冲约为阶跃值的 **9%**，不随 $\\omega_c$ 增大而减小。\n3. **高频反变换模板（Class28 p5）**：\n   $$\\mathrm{Sa}(bt)\\xleftrightarrow{\\mathcal{F}}\\frac{\\pi}{b}p_{2b}(\\omega)=\\begin{cases}\\dfrac{\\pi}{b}, & |\\omega|<b \\\\ 0, & |\\omega|>b\\end{cases}$$\n\n![理想低通滤波器幅频与相频特性（Class26 p6）](assets/ch04/kp04_ideal_lpf_h.png)\n![理想低通滤波器冲激响应 h(t)（Class26 p10）](assets/ch04/kp04_ideal_lpf_ht.png)",
+              "details_md": "1. **四类理想模拟滤波器（幅度为 1 或 0）**：\n   - 低通（LPF）：$|\\omega|<\\omega_c$ 通；高通（HPF）：$|\\omega|>\\omega_c$ 通；\n   - 带通（BPF）：$\\omega_1<|\\omega|<\\omega_2$ 通；带阻（BSF）：$|\\omega|<\\omega_1$ 或 $|\\omega|>\\omega_2$ 通。\n2. **线性相位理想低通的时域响应**（通带增益 $1$，延时 $t_d$，截止 $\\omega_c$）：\n   - **冲激响应**：\n     $$h(t)=\\frac{1}{2\\pi}\\int_{-\\omega_c}^{\\omega_c} e^{j\\omega(t-t_d)}\\mathrm{d}\\omega=\\frac{\\omega_c}{\\pi}\\mathrm{Sa}[\\omega_c(t-t_d)]$$\n     *由于 $t<0$ 时 $h(t)\\ne 0$，理想低通是**非因果、物理不可实现**系统；但可作滤波器设计标准。*\n   - **阶跃响应**（$\\mathrm{Si}$ 正弦积分形式）：\n     $$g(t)=\\int_{-\\infty}^{t}h(\\tau)\\mathrm{d}\\tau=\\frac{1}{2}+\\frac{1}{\\pi}\\int_{0}^{\\omega_c(t-t_d)}\\mathrm{Sa}(\\lambda)\\mathrm{d}\\lambda$$\n     - 延迟时间为 $t_d$（相位斜率的负值）；\n     - 上升时间 $t_r$ 与截止频率 $\\omega_c$ **成反比**（$\\omega_c$ 越大，过渡越陡）；\n     - **Gibbs 现象**：跳变点附近出现振荡，最大过冲约为阶跃值的 **9%**，不随 $\\omega_c$ 增大而减小。\n   - **理想带通（$\\omega_1<|\\omega|<\\omega_2$）冲激响应**：\n     $$h_{\\text{BP}}(t)=\\frac{\\omega_2}{\\pi}\\mathrm{Sa}(\\omega_2 t)-\\frac{\\omega_1}{\\pi}\\mathrm{Sa}(\\omega_1 t)=\\frac{2\\cos(\\omega_0 t)\\sin\\!\\left(\\frac{\\Delta\\omega}{2}t\\right)}{\\pi t}$$\n     其中中心角频率 $\\omega_0=\\frac{\\omega_1+\\omega_2}{2}$，带宽 $\\Delta\\omega=\\omega_2-\\omega_1$。\n3. **高频反变换模板（Class28 p5）**：\n   $$\\mathrm{Sa}(bt)\\xleftrightarrow{\\mathcal{F}}\\frac{\\pi}{b}p_{2b}(\\omega)=\\begin{cases}\\dfrac{\\pi}{b}, & |\\omega|<b \\\\ 0, & |\\omega|>b\\end{cases}$$\n\n![理想低通滤波器幅频与相频特性（Class26 p6）](assets/ch04/kp04_ideal_lpf_h.png)\n![理想低通滤波器冲激响应 h(t)（Class26 p10）](assets/ch04/kp04_ideal_lpf_ht.png)",
               "derivation_md": "理想带通滤波器可由两个理想低通相减得到：$H_{\\text{BP}}(j\\omega)=H_{\\text{LP2}}(j\\omega)-H_{\\text{LP1}}(j\\omega)$（或将低通频谱平移至 $\\pm\\omega_0$，时域乘 $2\\cos(\\omega_0 t)$），因此其冲激响应为两项 $\\mathrm{Sa}$ 函数之差，或写为抽样函数调制余弦的形式。",
               "key_formulas": [
                 {
@@ -1502,9 +1447,9 @@
                 "必考"
               ],
               "source_ref": "Class26 p25-p40; Class28 p16-p24",
-              "priority_reason": "Class28 用 9 页专门讲 QAM 大题，奥本海姆第8章核心计算也全部围绕频谱搬移与同步解调展开。",
+              "priority_reason": "【命中去年期末第5题】正/余弦载波频谱搬移 + 理想低通/带通滤波画图是去年第 5 题核心考法，亦覆盖 Class28 QAM 与奥本海姆第 8 章。",
               "summary": "实信号乘载波 $\\cos(\\omega_c t)$ 会将基带频谱左右各搬移 $\\pm\\omega_c$ 且幅度减半。**同步解调**再乘同频同相 $\\cos(\\omega_c t)$，经截止频率 $\\omega_m<\\omega_L<\\omega_c-\\omega_m$（通带增益 2）的低通滤波器即可无失真恢复原信号。",
-              "details_md": "1. **幅度调制（DSB-SC，抑载双边带）**：\n   $$y(t)=x(t)\\cos(\\omega_c t)\\xleftrightarrow{\\mathcal{F}} Y(j\\omega)=\\frac{1}{2}\\Big\\{X[j(\\omega+\\omega_c)]+X[j(\\omega-\\omega_c)]\\Big\\}$$\n   - 若用正弦载波 $y(t)=x(t)\\sin(\\omega_c t)$，则频谱为：\n     $$Y(j\\omega)=\\frac{1}{2j}\\Big\\{X[j(\\omega-\\omega_c)]-X[j(\\omega+\\omega_c)]\\Big\\}$$\n   - 无混叠条件：若 $x(t)$ 带限于 $|\\omega|<\\omega_m$，则要求 $\\omega_c>\\omega_m$。\n2. **同步解调（相干解调）**：\n   - 乘同频同相载波 $x_0(t)=y(t)\\cos(\\omega_c t)$，得：\n     $$X_0(j\\omega)=\\frac{1}{2}X(j\\omega)+\\frac{1}{4}\\Big\\{X[j(\\omega-2\\omega_c)]+X[j(\\omega+2\\omega_c)]\\Big\\}$$\n   - 经通带增益为 **2**、截止频率满足 $\\omega_m\\le\\omega_L\\le 2\\omega_c-\\omega_m$ 的理想低通滤波器，即得 $X(j\\omega)$（即恢复 $x(t)$）。\n   - **载波正交失配提醒**：若调制用 $\\sin(\\omega_c t)$ 而解调用 $\\cos(\\omega_c t)$，因 $\\sin(\\omega_c t)\\cos(\\omega_c t)=\\frac{1}{2}\\sin(2\\omega_c t)$ 仅含 $2\\omega_c$ 分量，低通后输出为 **0**！\n3. **正交幅度调制（QAM，Class28 p16–24）**：\n   - 同一载波频率同时传输两路带宽相同的实信号：$y(t)=x_1(t)\\cos(\\omega_c t)+x_2(t)\\sin(\\omega_c t)$。\n   - 接收端两路分别乘 $\\cos(\\omega_c t)$ 和 $\\sin(\\omega_c t)$ 并通过增益为 2 的低通滤波器，利用正交性即可各自独立恢复 $x_1(t)$ 与 $x_2(t)$。\n\n![DSB-SC 已调信号同步解调原理框图（Class26 p40）](assets/ch04/kp05_sync_demod.png)",
+              "details_md": "1. **幅度调制（DSB-SC，抑载双边带）**：\n   $$y(t)=x(t)\\cos(\\omega_c t)\\xleftrightarrow{\\mathcal{F}} Y(j\\omega)=\\frac{1}{2}\\Big\\{X[j(\\omega+\\omega_c)]+X[j(\\omega-\\omega_c)]\\Big\\}$$\n   - 若用正弦载波 $y(t)=x(t)\\sin(\\omega_c t)$，则频谱为：\n     $$Y(j\\omega)=\\frac{1}{2j}\\Big\\{X[j(\\omega-\\omega_c)]-X[j(\\omega+\\omega_c)]\\Big\\}$$\n   - 无混叠条件：若 $x(t)$ 带限于 $|\\omega|<\\omega_m$，则要求 $\\omega_c>\\omega_m$。\n2. **同步解调（相干解调）**：\n   - 乘同频同相载波 $x_0(t)=y(t)\\cos(\\omega_c t)$，得：\n     $$X_0(j\\omega)=\\frac{1}{2}X(j\\omega)+\\frac{1}{4}\\Big\\{X[j(\\omega-2\\omega_c)]+X[j(\\omega+2\\omega_c)]\\Big\\}$$\n   - 经通带增益为 **2**、截止频率满足 $\\omega_m\\le\\omega_L\\le 2\\omega_c-\\omega_m$ 的理想低通滤波器，即得 $X(j\\omega)$（即恢复 $x(t)$）。\n   - **载波正交失配提醒**：若调制用 $\\sin(\\omega_c t)$ 而解调用 $\\cos(\\omega_c t)$，因 $\\sin(\\omega_c t)\\cos(\\omega_c t)=\\frac{1}{2}\\sin(2\\omega_c t)$ 仅含 $2\\omega_c$ 分量，低通后输出为 **0**！\n3. **正交幅度调制（QAM，Class28 p16–24）**：\n   - 同一载波频率同时传输两路带宽相同的实信号：$y(t)=x_1(t)\\cos(\\omega_c t)+x_2(t)\\sin(\\omega_c t)$。\n   - 接收端两路分别乘 $\\cos(\\omega_c t)$ 和 $\\sin(\\omega_c t)$ 并通过增益为 2 的低通滤波器，利用正交性即可各自独立恢复 $x_1(t)$ 与 $x_2(t)$。\n\n**【去年第 5 题画图防错要点】**：\n- ① 先标清左右搬移中心 $\\pm\\omega_c$ 与上下边带边界 $\\pm\\omega_c\\pm\\omega_m$；\n- ② 乘 $\\cos(\\omega_c t)$ 幅度乘 $\\frac{1}{2}$、实谱属性不变；乘 $\\sin(\\omega_c t)$ 频谱乘 $\\pm\\frac{1}{2j}$ 变虚谱且正负频率处反号（画图时标明实/虚或幅度/相位）；\n- ③ 叠画理想低通/带通通带框时务必检查是否截断边带、是否产生混叠，并按通带增益缩放输出幅值。\n\n![DSB-SC 已调信号同步解调原理框图（Class26 p40）](assets/ch04/kp05_sync_demod.png)",
               "derivation_md": "时域积化和差直接验证同步解调：\n$$x_0(t)=x(t)\\cos^2(\\omega_c t)=\\frac{1}{2}x(t)[1+\\cos(2\\omega_c t)]=\\frac{1}{2}x(t)+\\frac{1}{2}x(t)\\cos(2\\omega_c t)$$\n第二项频谱位于 $\\pm 2\\omega_c$ 附近，被低通滤波器滤除；第一项乘增益 2 精确还原 $x(t)$。",
               "key_formulas": [
                 {
@@ -1522,15 +1467,15 @@
             {
               "id": "ss_ch04_kp06",
               "title": "单边带幅度调制（SSB / 希尔伯特变换器）与频分复用（FDM）",
-              "tier": "A",
+              "tier": "B",
               "tags": [
                 "概念",
                 "公式"
               ],
               "source_ref": "Class26 p42-p55",
-              "priority_reason": "理解 SSB 节省一半带宽的原理及希尔伯特变换器 $H(j\\omega)=-j\\,\\mathrm{sgn}(\\omega)$ 的公式表达，配合 FDM 系统框图读题。",
+              "priority_reason": "非去年期末 7 题主干，温和降为 B 级折叠；考前只需留个滤波法截 USB/LSB 与 $\\frac{1}{4}x(t)$ 系数的印象。",
               "summary": "DSB-SC 频谱占 $2\\omega_m$ 带宽且上下边带共轭冗余；**单边带（SSB）**仅保留上边带或下边带（带宽减半为 $\\omega_m$），工程上常用**希尔伯特变换器**实现。**频分复用（FDM）**则用不同载波频率将多路信号搬移到互不重叠的频段同时传输。",
-              "details_md": "1. **希尔伯特变换器**：\n   $$H(j\\omega)=-j\\,\\mathrm{sgn}(\\omega)=\\begin{cases}-j, & \\omega>0 \\\\ j, & \\omega<0\\end{cases},\\qquad h(t)=\\frac{1}{\\pi t}$$\n   - 物理意义：对所有正频率相移 $-90^\\circ$、负频率相移 $+90^\\circ$，幅度响应恒为 1。\n2. **SSB 实现框图（Class26 p45–51）**：\n   - 设 $x_h(t)=x(t)*\\frac{1}{\\pi t}$，其频谱 $X_h(j\\omega)=-jX(j\\omega)\\,\\mathrm{sgn}(\\omega)$。\n   - 下边带已调信号：$y_s(t)=x(t)\\cos(\\omega_c t)+x_h(t)\\sin(\\omega_c t)$（若改减号则为上边带）。\n3. **频分复用（FDM）**：\n   - 发送端：各路基带信号 $x_i(t)$ 分别乘不同载波 $\\cos(\\omega_{ci}t)$ 后相加，要求相邻载波间隔大于两路带宽之和。\n   - 接收端：先用各路对应**带通滤波器**选出目标信道，再乘同频 $\\cos(\\omega_{ci}t)$ 并过**低通滤波器**解调。\n\n![希尔伯特变换单边带（SSB）调制框图（Class26 p45）](assets/ch04/kp06_ssb_hilbert.png)",
+              "details_md": "1. **希尔伯特变换器**：\n   $$H(j\\omega)=-j\\,\\mathrm{sgn}(\\omega)=\\begin{cases}-j, & \\omega>0 \\\\ j, & \\omega<0\\end{cases},\\qquad h(t)=\\frac{1}{\\pi t}$$\n   - 物理意义：对所有正频率相移 $-90^\\circ$、负频率相移 $+90^\\circ$，幅度响应恒为 1。\n2. **SSB 实现方式**：\n   - **相移法 / 希尔伯特变换框图（Class26 p45–51）**：设 $x_h(t)=x(t)*\\frac{1}{\\pi t}$，其频谱 $X_h(j\\omega)=-jX(j\\omega)\\,\\mathrm{sgn}(\\omega)$；下边带已调信号为 $y_s(t)=x(t)\\cos(\\omega_c t)+x_h(t)\\sin(\\omega_c t)$（改减号则为上边带）。\n   - **滤波法（DSB-SC + 理想带通）与同步解调**：先做 DSB-SC 调制 $x(t)\\cos(\\omega_c t)$，再经理想带通滤波器截出上边带（USB：$\\omega_c<|\\omega|<\\omega_c+\\omega_m$）或下边带（LSB：$\\omega_c-\\omega_m<|\\omega|<\\omega_c$）；接收端再乘 $\\cos(\\omega_c t)$ 并过理想低通（$|\\omega|<\\omega_m$），由于调制与解调各乘一次 $\\frac{1}{2}$ 且正负单边带恰拼接为完整基带，低通增益为 $1$ 时输出为 $\\dfrac{1}{4}x(t)$（需增益 $4$ 还原 $x(t)$）。\n3. **频分复用（FDM）**：\n   - 发送端：各路基带信号 $x_i(t)$ 分别乘不同载波 $\\cos(\\omega_{ci}t)$ 后相加，要求相邻载波间隔大于两路带宽之和。\n   - 接收端：先用各路对应**带通滤波器**选出目标信道，再乘同频 $\\cos(\\omega_{ci}t)$ 并过**低通滤波器**解调。\n\n![希尔伯特变换单边带（SSB）调制框图（Class26 p45）](assets/ch04/kp06_ssb_hilbert.png)",
               "derivation_md": "",
               "key_formulas": [
                 {
@@ -1594,7 +1539,7 @@
               "id": "ss_ch04_ex01",
               "source_type": "slide_example",
               "source_label": "Class24 p32-33, p37-39, p43-45：三种方法求连续系统 H(jω)",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch04_kp01"
               ],
@@ -1603,23 +1548,10 @@
               "solution_md": "1. **由 $h(t)$ 求 FT**：\n   $$H(j\\omega)=\\mathcal{F}\\{(e^{-t}-e^{-2t})u(t)\\}=\\frac{1}{j\\omega+1}-\\frac{1}{j\\omega+2}=\\frac{1}{(j\\omega)^2+3(j\\omega)+2}$$\n2. **由微分方程求 FT**：两边取傅里叶变换并整理得\n   $$H(j\\omega)=\\frac{(j\\omega)^2+(2\\pi f_0)^2}{(j\\omega)^2+(2\\pi f_w)(j\\omega)+(2\\pi f_0)^2}$$\n   当 $f=0$ 与 $f\\to\\infty$ 时 $|H|=1$；当 $f=f_0$ 时 $|H|=0$。故为**中心频率 $f_0$、3dB 带宽 $f_w$ 的二阶带阻滤波器**。\n3. **由 RC 频域等效电路模型**：\n   $$H(j\\omega)=\\frac{\\frac{1}{j\\omega C}}{R+\\frac{1}{j\\omega C}}=\\frac{1}{1+j\\omega RC}=\\frac{1/RC}{j\\omega+1/RC}$$\n   反变换得冲激响应：\n   $$h(t)=\\frac{1}{RC}e^{-t/(RC)}u(t)$$\n   令 $|H(j\\omega_c)|=\\frac{1}{\\sqrt{1+(\\omega_c RC)^2}}=\\frac{1}{\\sqrt{2}}$，得 **3dB 截止频率 $\\omega_c=\\dfrac{1}{RC}$**（低通滤波器）。"
             },
             {
-              "id": "ss_ch04_ex02",
-              "source_type": "slide_example",
-              "source_label": "Class25 p9-12：微分方程频域法求非周期信号零状态响应",
-              "relevance": "suspected_exam",
-              "linked_kp_ids": [
-                "ss_ch04_kp01",
-                "ss_ch04_kp02"
-              ],
-              "question_md": "已知某连续时间 LTI 系统的微分方程为\n$$y''(t)+3y'(t)+2y(t)=3x'(t)+4x(t)$$\n输入激励为 $x(t)=e^{-3t}u(t)$，试用频域法求系统的零状态响应 $y_{zs}(t)$。",
-              "hint_md": "先求 $X(j\\omega)$ 和 $H(j\\omega)$，相乘后用部分分式展开为三个一阶项，再逐项反变换。",
-              "solution_md": "1. **求输入频谱与系统频响**：\n   $$X(j\\omega)=\\frac{1}{j\\omega+3},\\qquad H(j\\omega)=\\frac{3j\\omega+4}{(j\\omega)^2+3j\\omega+2}=\\frac{3j\\omega+4}{(j\\omega+1)(j\\omega+2)}$$\n2. **频域相乘并部分分式展开**：\n   $$Y_{zs}(j\\omega)=H(j\\omega)X(j\\omega)=\\frac{3j\\omega+4}{(j\\omega+1)(j\\omega+2)(j\\omega+3)}=\\frac{A}{j\\omega+1}+\\frac{B}{j\\omega+2}+\\frac{C}{j\\omega+3}$$\n   用留数法（令 $s=j\\omega$）计算各系数：\n   - $A=\\left.\\dfrac{3s+4}{(s+2)(s+3)}\\right|_{s=-1}=\\dfrac{1}{1\\times 2}=\\dfrac{1}{2}$\n   - $B=\\left.\\dfrac{3s+4}{(s+1)(s+3)}\\right|_{s=-2}=\\dfrac{-2}{(-1)\\times 1}=2$\n   - $C=\\left.\\dfrac{3s+4}{(s+1)(s+2)}\\right|_{s=-3}=\\dfrac{-5}{(-2)\\times(-1)}=-\\dfrac{5}{2}$\n   （检验：$A+B+C=\\frac{1}{2}+2-\\frac{5}{2}=0$，正确。）\n3. **傅里叶反变换**：\n   $$y_{zs}(t)=\\mathcal{F}^{-1}\\{Y_{zs}(j\\omega)\\}=\\left(\\frac{1}{2}e^{-t}+2e^{-2t}-\\frac{5}{2}e^{-3t}\\right)u(t)$$"
-            },
-            {
               "id": "ss_ch04_ex03",
               "source_type": "slide_example",
               "source_label": "Class25 p43-48（兼对应 Oppenheim 6.3）：全通系统无失真判定与正弦稳态响应",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch04_kp02",
                 "ss_ch04_kp03"
@@ -1629,35 +1561,10 @@
               "solution_md": "1. **幅频、相频与群时延**：\n   $$|H(j\\omega)|=\\frac{\\sqrt{1+\\omega^2}}{\\sqrt{1+\\omega^2}}=1$$\n   $$\\varphi(\\omega)=\\angle(1-j\\omega)-\\angle(1+j\\omega)=-\\arctan\\omega-\\arctan\\omega=-2\\arctan\\omega$$\n   $$\\tau(\\omega)=-\\frac{\\mathrm{d}\\varphi(\\omega)}{\\mathrm{d}\\omega}=\\frac{2}{1+\\omega^2}>0$$\n   **判定**：幅度响应 $|H(j\\omega)|=1$ 虽为常数（无幅度失真），但相位响应 $\\varphi(\\omega)$ 不是 $\\omega$ 的线性函数（群时延随频率变化），故该系统**不是无失真传输系统**，存在**相位失真**。\n2. **正弦稳态响应**：分别计算两个角频率处的响应：\n   - $\\omega_1=1$：$|H(j1)|=1$，$\\varphi(1)=-2\\arctan 1=-\\dfrac{\\pi}{2}$；\n   - $\\omega_2=3$：$|H(j3)|=1$，$\\varphi(3)=-2\\arctan 3\\approx -0.7952\\pi$。\n   因此：\n   $$y(t)=\\sin\\!\\left(t-\\frac{\\pi}{2}\\right)+\\sin(3t-2\\arctan 3)\\approx\\sin\\!\\left(t-\\frac{\\pi}{2}\\right)+\\sin(3t-0.7952\\pi)$$"
             },
             {
-              "id": "ss_ch04_ex04",
-              "source_type": "slide_example",
-              "source_label": "Class28 p3-15：理想模拟低通滤波器对 Sa 信号与周期方波的响应",
-              "relevance": "suspected_exam",
-              "linked_kp_ids": [
-                "ss_ch04_kp02",
-                "ss_ch04_kp04"
-              ],
-              "question_md": "已知理想模拟低通滤波器的频率响应为\n$$H(j\\omega)=\\begin{cases}e^{-j2\\omega}, & |\\omega|<2\\pi \\\\ 0, & |\\omega|>2\\pi\\end{cases}$$\n求以下三种输入分别通过该系统时的输出响应：\n1. $x_1(t)=\\mathrm{Sa}(\\pi t)$；\n2. $x_2(t)=\\mathrm{Sa}(3\\pi t)$；\n3. $x_3(t)$ 为奇对称周期矩形方波，周期 $T_0=2$，在一个周期内 $x_3(t)=\\begin{cases}1, & 0<t<1 \\\\ -1, & 1<t<2\\end{cases}$。",
-              "hint_md": "前两问使用 $\\mathrm{Sa}(bt)\\leftrightarrow \\frac{\\pi}{b}p_{2b}(\\omega)$ 截断频带后再乘 $e^{-j2\\omega}$ 反变换；第三问计算基波 $\\omega_0=\\pi$ 的傅里叶级数，只保留 $|n\\omega_0|<2\\pi$ 的谐波。",
-              "solution_md": "1. **$x_1(t)=\\mathrm{Sa}(\\pi t)$**：\n   $X_1(j\\omega)=\\frac{\\pi}{\\pi}p_{2\\pi}(\\omega)=p_{2\\pi}(\\omega)$（频带 $|\\omega|<\\pi$ 完全落在通带 $|\\omega|<2\\pi$ 内），故：\n   $$Y_1(j\\omega)=H(j\\omega)X_1(j\\omega)=p_{2\\pi}(\\omega)e^{-j2\\omega}\\implies y_1(t)=\\mathrm{Sa}[\\pi(t-2)]$$\n2. **$x_2(t)=\\mathrm{Sa}(3\\pi t)$**：\n   $X_2(j\\omega)=\\frac{1}{3}p_{6\\pi}(\\omega)$（频带 $|\\omega|<3\\pi$），通过 $|\\omega|<2\\pi$ 低通后频带被截断为 $p_{4\\pi}(\\omega)$：\n   $$Y_2(j\\omega)=\\frac{1}{3}p_{4\\pi}(\\omega)e^{-j2\\omega}$$\n   利用 $\\mathcal{F}^{-1}\\{p_{4\\pi}(\\omega)\\}=2\\mathrm{Sa}(2\\pi t)$ 及频域相移特性，得：\n   $$y_2(t)=\\frac{2}{3}\\mathrm{Sa}[2\\pi(t-2)]$$\n3. **周期方波 $x_3(t)$**：\n   基波角频率 $\\omega_0=\\frac{2\\pi}{T_0}=\\pi$。因截止频率为 $2\\pi$，只有满足 $|n\\pi|<2\\pi$ 的分量（$n=-1,0,1$）能通过。由奇对称性知直流分量 $C_0=0$，计算一次谐波系数：\n   $$C_1=\\frac{1}{2}\\int_0^2 x_3(t)e^{-j\\pi t}\\mathrm{d}t=\\frac{1}{2}\\left[\\int_0^1 e^{-j\\pi t}\\mathrm{d}t-\\int_1^2 e^{-j\\pi t}\\mathrm{d}t\\right]=\\frac{2}{j\\pi},\\qquad C_{-1}=C_1^*=-\\frac{2}{j\\pi}$$\n   因此输出响应为：\n   $$y_3(t)=C_{-1}H(-j\\pi)e^{-j\\pi t}+C_1 H(j\\pi)e^{j\\pi t}=\\frac{2}{j\\pi}\\left[e^{j\\pi(t-2)}-e^{-j\\pi(t-2)}\\right]=\\frac{4}{\\pi}\\sin[\\pi(t-2)]=\\frac{4}{\\pi}\\sin(\\pi t)$$"
-            },
-            {
-              "id": "ss_ch04_ex05",
-              "source_type": "slide_example",
-              "source_label": "Class28 p16-24：正交幅度调制（QAM）与同步解调频谱计算",
-              "relevance": "suspected_exam",
-              "linked_kp_ids": [
-                "ss_ch04_kp05"
-              ],
-              "question_md": "如图所示正交幅度调制（QAM）与同步解调系统：两个实基带信号 $x_1(t),x_2(t)$ 的频谱 $X_1(j\\omega),X_2(j\\omega)$ 均为实偶三角谱（底宽 $[-10,10]$、峰值 $1$）。\n- 调制端：$y(t)=x_1(t)\\cos(100t)+x_2(t)\\sin(100t)$；\n- 解调上支路：$a(t)=y(t)\\cos(100t)$，再经理想低通滤波器 $H(j\\omega)=2\\,(|\\omega|<20)$ 得 $y_1(t)$；\n- 解调下支路：$b(t)=y(t)\\sin(100t)$，再经同一理想低通滤波器 $H(j\\omega)=2\\,(|\\omega|<20)$ 得 $y_2(t)$。\n\n求 $Y(j\\omega), A(j\\omega), B(j\\omega)$ 的表达式（分离实部与虚部），以及输出频谱 $Y_1(j\\omega), Y_2(j\\omega)$。\n\n![正交幅度调制（QAM）与同步解调系统原图（Class28 p16）](assets/ch04/ex05_c28_qam.png)",
-              "hint_md": "用 $\\frac{1}{2j}=-\\frac{j}{2}$ 分离 $\\mathrm{Re}\\{Y\\}$ 与 $\\mathrm{Im}\\{Y\\}$；在基带 $|\\omega|<20$ 内观察虚部/实部是否相互抵消。",
-              "solution_md": "1. **已调信号频谱 $Y(j\\omega)$**：\n   $$Y(j\\omega)=\\frac{1}{2}\\Big\\{X_1[j(\\omega-100)]+X_1[j(\\omega+100)]\\Big\\}+\\frac{1}{2j}\\Big\\{X_2[j(\\omega-100)]-X_2[j(\\omega+100)]\\Big\\}$$\n   由于 $X_1,X_2$ 为实函数，分离实虚部得：\n   - $\\mathrm{Re}\\{Y(j\\omega)\\}=\\frac{1}{2}\\big\\{X_1[j(\\omega-100)]+X_1[j(\\omega+100)]\\big\\}$\n   - $\\mathrm{Im}\\{Y(j\\omega)\\}=\\frac{1}{2}\\big\\{-X_2[j(\\omega-100)]+X_2[j(\\omega+100)]\\big\\}$\n2. **上支路 $A(j\\omega)$ 与 $Y_1(j\\omega)$**：\n   $$A(j\\omega)=\\frac{1}{2}\\Big\\{Y[j(\\omega-100)]+Y[j(\\omega+100)]\\Big\\}$$\n   展开实虚部：\n   - $\\mathrm{Re}\\{A(j\\omega)\\}=\\frac{1}{2}X_1(j\\omega)+\\frac{1}{4}\\big\\{X_1[j(\\omega-200)]+X_1[j(\\omega+200)]\\big\\}$\n   - $\\mathrm{Im}\\{A(j\\omega)\\}=\\frac{1}{4}\\big\\{X_2[j(\\omega-200)]-X_2[j(\\omega+200)]\\big\\}$（基带 $|\\omega|<20$ 处 $\\pm X_2(j\\omega)$ 恰好抵消为 $0$！）\n   经过通带 $|\\omega|<20$、增益为 $2$ 的低通滤波器后，滤除 $\\pm 200$ 高频分量：\n   $$Y_1(j\\omega)=H(j\\omega)A(j\\omega)=X_1(j\\omega)\\implies y_1(t)=x_1(t)$$\n3. **下支路 $B(j\\omega)$ 与 $Y_2(j\\omega)$**：\n   $$B(j\\omega)=\\frac{1}{2j}\\Big\\{Y[j(\\omega-100)]-Y[j(\\omega+100)]\\Big\\}$$\n   分离实虚部：\n   - $\\mathrm{Re}\\{B(j\\omega)\\}=\\frac{1}{2}\\big\\{\\mathrm{Im}\\{Y[j(\\omega-100)]\\}-\\mathrm{Im}\\{Y[j(\\omega+100)]\\}\\big\\}=\\frac{1}{2}X_2(j\\omega)-\\frac{1}{4}\\big\\{X_2[j(\\omega-200)]+X_2[j(\\omega+200)]\\big\\}$\n   - $\\mathrm{Im}\\{B(j\\omega)\\}=\\frac{1}{2}\\big\\{-\\mathrm{Re}\\{Y[j(\\omega-100)]\\}+\\mathrm{Re}\\{Y[j(\\omega+100)]\\}\\big\\}=\\frac{1}{4}\\big\\{X_1[j(\\omega+200)]-X_1[j(\\omega-200)]\\big\\}$（基带处 $X_1(j\\omega)$ 恰好抵消为 $0$！）\n   经低通滤波器 $H(j\\omega)=2\\,(|\\omega|<20)$ 后：\n   $$Y_2(j\\omega)=H(j\\omega)B(j\\omega)=X_2(j\\omega)\\implies y_2(t)=x_2(t)$$"
-            },
-            {
               "id": "ss_ch04_ex06",
               "source_type": "slide_example",
               "source_label": "Class27 p34-39：离散时间 LTI 系统差分方程 DTFT 频域法求解",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch04_kp07"
               ],
@@ -1681,7 +1588,7 @@
               "id": "ss_ch04_ex08",
               "source_type": "textbook",
               "source_label": "奥本海姆第8章习题 8.4（PDF p423 / 书 p401）：正弦幅度调制与解调边界分析",
-              "relevance": "core_match",
+              "relevance": "suspected_exam",
               "linked_kp_ids": [
                 "ss_ch04_kp05"
               ],
@@ -1719,7 +1626,7 @@
               "id": "ss_ch04_ex11",
               "source_type": "non_textbook",
               "source_label": "第五章自测题 大题6（10分）& 大题8（15分）：离散系统频响/冲激响应与上边带调制解调",
-              "relevance": "suspected_exam",
+              "relevance": "extended",
               "linked_kp_ids": [
                 "ss_ch04_kp05",
                 "ss_ch04_kp06",
@@ -1768,7 +1675,7 @@
                 "必考"
               ],
               "source_ref": "Class29 p10-p45",
-              "priority_reason": "复频域分析的计算地基，所有化简与反变换都依赖熟练背诵常见单边拉氏变换对及其收敛域（ROC）。",
+              "priority_reason": "【命中去年期末第3题】复频域分析的计算地基，所有化简与反变换都依赖熟练背诵常见单边拉氏变换对及其收敛域（ROC）。",
               "summary": "单边拉氏变换积分下限取 $0^-$（可完整包住 $t=0$ 处的冲激），把信号分解为复指数 $e^{st}$ 线性组合；其 ROC 恒为某个竖直右半平面 $\\mathrm{Re}\\{s\\}>\\sigma_0$（有限长/冲激信号为全平面 $\\mathrm{Re}\\{s\\}>-\\infty$）。",
               "details_md": "1. **单边拉氏变换定义（Class29 p16–p19）**：\n   - 正变换（$0^-$ 定义，能包容 $\\delta(t)$）：\n     $$X(s) = \\mathcal{L}[x(t)] = \\int_{0^-}^{\\infty} x(t)e^{-st}\\mathrm{d}t, \\quad s = \\sigma + j\\omega$$\n   - 反变换（布朗威奇积分，计算通常用部分分式代替）：\n     $$x(t) = \\mathcal{L}^{-1}[X(s)] = \\frac{1}{2\\pi j}\\int_{\\sigma-j\\infty}^{\\sigma+j\\infty} X(s)e^{st}\\mathrm{d}s$$\n   - 存在充要条件：$\\int_{0^-}^{\\infty} |x(t)e^{-\\sigma t}|\\mathrm{d}t < \\infty$，成立的 $\\sigma=\\mathrm{Re}\\{s\\}$ 范围即**收敛域（ROC）**。\n2. **高频常见单边拉氏变换对（务必熟背）**：\n\n| 时域信号 $x(t)$ | 象函数 $X(s)$ | 收敛域 ROC |\n|---|---|---|\n| $\\delta(t)$ | $1$ | 全 $s$ 平面 |\n| $\\delta^{(n)}(t)$ | $s^n$ | 全 $s$ 平面 |\n| $u(t)$ | $\\dfrac{1}{s}$ | $\\mathrm{Re}\\{s\\}>0$ |\n| $t^n u(t)$ | $\\dfrac{n!}{s^{n+1}}$ | $\\mathrm{Re}\\{s\\}>0$ |\n| $e^{\\lambda t}u(t)$ | $\\dfrac{1}{s-\\lambda}$ | $\\mathrm{Re}\\{s\\}>\\mathrm{Re}\\{\\lambda\\}$ |\n| $t^n e^{-at}u(t)$ | $\\dfrac{n!}{(s+a)^{n+1}}$ | $\\mathrm{Re}\\{s\\}>-\\mathrm{Re}\\{a\\}$ |\n| $\\cos(\\omega_0 t)u(t)$ | $\\dfrac{s}{s^2+\\omega_0^2}$ | $\\mathrm{Re}\\{s\\}>0$ |\n| $\\sin(\\omega_0 t)u(t)$ | $\\dfrac{\\omega_0}{s^2+\\omega_0^2}$ | $\\mathrm{Re}\\{s\\}>0$ |\n| $e^{-at}\\cos(\\omega_0 t)u(t)$ | $\\dfrac{s+a}{(s+a)^2+\\omega_0^2}$ | $\\mathrm{Re}\\{s\\}>-a$ |\n| $e^{-at}\\sin(\\omega_0 t)u(t)$ | $\\dfrac{\\omega_0}{(s+a)^2+\\omega_0^2}$ | $\\mathrm{Re}\\{s\\}>-a$ |\n\n3. **与傅里叶变换的联系**：当 $x(t)$ 为因果信号且 ROC 包含虚轴（$\\sigma_0<0$）时，令 $s=j\\omega$ 即得傅里叶变换 $X(j\\omega)=X(s)|_{s=j\\omega}$；如 $e^{2t}u(t)$ 无傅里叶变换，但存在拉氏变换 $\\frac{1}{s-2}\\ (\\mathrm{Re}\\{s\\}>2)$。",
               "derivation_md": "**指数信号推导**：$\\mathcal{L}[e^{\\lambda t}u(t)] = \\int_{0^-}^{\\infty} e^{(\\lambda-s)t}\\mathrm{d}t = \\left.\\frac{e^{(\\lambda-s)t}}{\\lambda-s}\\right|_{0^-}^{\\infty} = \\frac{1}{s-\\lambda}$，上界收敛要求 $\\mathrm{Re}\\{\\lambda-s\\}<0 \\iff \\mathrm{Re}\\{s\\}>\\mathrm{Re}\\{\\lambda\\}$。\n**正余弦推导**：由欧拉公式 $\\cos(\\omega_0 t)u(t) = \\frac{1}{2}(e^{j\\omega_0 t}+e^{-j\\omega_0 t})u(t)$，套用复指数变换对即得 $\\frac{1}{2}\\left(\\frac{1}{s-j\\omega_0}+\\frac{1}{s+j\\omega_0}\\right) = \\frac{s}{s^2+\\omega_0^2}$。",
@@ -1796,9 +1703,9 @@
                 "易错"
               ],
               "source_ref": "Class30 p4-p70",
-              "priority_reason": "解微分方程、求复合信号变换及判断初/终值的核心工具；Class36 大题 1、2、3 全部直接考察性质应用与两大定理前提陷阱。",
+              "priority_reason": "【命中去年期末第3题】解微分方程、求复合信号变换及判断初/终值的核心工具；Class36 大题 1、2、3 全部直接考察性质应用与两大定理前提陷阱。",
               "summary": "重点掌握时移、频移（指数加权）、尺度、$s$ 域微分（线性加权）、时域微积分（**统一带 $0^-$ 初始值**）、卷积定理以及初值/终值定理的**适用前提**（初值要求真分式；终值要求 $sX(s)$ 的 ROC 含虚轴）。",
-              "details_md": "设 $x(t)\\leftrightarrow X(s)\\ (\\mathrm{Re}\\{s\\}>\\sigma_0)$：\n\n| 性质 | 时域 | 复频域 | 收敛域 / 前提 |\n|---|---|---|---|\n| 线性 | $\\alpha x_1(t)+\\beta x_2(t)$ | $\\alpha X_1(s)+\\beta X_2(s)$ | $\\mathrm{Re}\\{s\\}>\\max(\\sigma_1,\\sigma_2)$ |\n| 时移（右移） | $x(t-t_0)u(t-t_0)\\ (t_0>0)$ | $e^{-st_0}X(s)$ | $\\mathrm{Re}\\{s\\}>\\sigma_0$ |\n| 展缩（尺度） | $x(at)\\ (a>0)$ | $\\dfrac{1}{a}X\\!\\left(\\dfrac{s}{a}\\right)$ | $\\mathrm{Re}\\{s\\}>a\\sigma_0$ |\n| 复频移（指数加权） | $e^{-\\lambda t}x(t)$ | $X(s+\\lambda)$ | $\\mathrm{Re}\\{s\\}>\\sigma_0-\\mathrm{Re}\\{\\lambda\\}$ |\n| $s$ 域微分（线性加权） | $t\\,x(t)$ | $-\\dfrac{\\mathrm{d}X(s)}{\\mathrm{d}s}$ | $\\mathrm{Re}\\{s\\}>\\sigma_0$ |\n| 时域一阶微分 | $x'(t)$ | $sX(s)-x(0^-)$ | $\\mathrm{Re}\\{s\\}>\\sigma_0$ |\n| 时域二阶微分 | $x''(t)$ | $s^2X(s)-sx(0^-)-x'(0^-)$ | $\\mathrm{Re}\\{s\\}>\\sigma_0$ |\n| 时域 $n$ 阶微分 | $x^{(n)}(t)$ | $s^n X(s)-\\sum_{k=0}^{n-1}s^{n-1-k}x^{(k)}(0^-)$ | $\\mathrm{Re}\\{s\\}>\\sigma_0$ |\n| 时域积分 | $\\int_{-\\infty}^t x(\\tau)\\mathrm{d}\\tau$ | $\\dfrac{X(s)}{s}+\\dfrac{x^{(-1)}(0^-)}{s}$ | $\\mathrm{Re}\\{s\\}>\\max(\\sigma_0,0)$ |\n| 时域卷积 | $x_1(t)*x_2(t)$ | $X_1(s)X_2(s)$ | $\\mathrm{Re}\\{s\\}>\\max(\\sigma_1,\\sigma_2)$（$x_1,x_2$ 须为因果） |\n\n**初值定理与终值定理（高频陷阱）**：\n1. **初值定理**：若 $x(t)$ 在 $t=0$ 处不含冲激及其各阶导数（对有理分式等价于 **$X(s)$ 为真分式**，即分子阶数 $<$ 分母阶数），则：\n   $$x(0^+) = \\lim_{s\\to\\infty} sX(s)$$\n   - **假分式处理**：先做多项式长除法写成 $X(s)=P(s)+X_{\\text{真}}(s)$，常数/多项式项对应冲激，再对真分式部分求 $x(0^+)=\\lim_{s\\to\\infty}sX_{\\text{真}}(s)$。\n2. **终值定理**：当且仅当 **$sX(s)$ 的 ROC 包含虚轴**（等价于 $sX(s)$ 的全部极点严格位于左半平面 $\\mathrm{Re}\\{p_i\\}<0$），则：\n   $$x(\\infty) = \\lim_{s\\to 0} sX(s)$$\n   - 若 $sX(s)$ 有虚轴极点（如 $\\pm j\\omega_0$）或右半平面极点，终值**不存在**，不可硬套极限！",
+              "details_md": "设 $x(t)\\leftrightarrow X(s)\\ (\\mathrm{Re}\\{s\\}>\\sigma_0)$：\n\n| 性质 | 时域 | 复频域 | 收敛域 / 前提 |\n|---|---|---|---|\n| 线性 | $\\alpha x_1(t)+\\beta x_2(t)$ | $\\alpha X_1(s)+\\beta X_2(s)$ | $\\mathrm{Re}\\{s\\}>\\max(\\sigma_1,\\sigma_2)$ |\n| 时移（右移） | $x(t-t_0)u(t-t_0)\\ (t_0>0)$ | $e^{-st_0}X(s)$ | $\\mathrm{Re}\\{s\\}>\\sigma_0$ |\n| 展缩（尺度） | $x(at)\\ (a>0)$ | $\\dfrac{1}{a}X\\!\\left(\\dfrac{s}{a}\\right)$ | $\\mathrm{Re}\\{s\\}>a\\sigma_0$ |\n| 复频移（指数加权） | $e^{-\\lambda t}x(t)$ | $X(s+\\lambda)$ | $\\mathrm{Re}\\{s\\}>\\sigma_0-\\mathrm{Re}\\{\\lambda\\}$ |\n| $s$ 域微分（线性加权） | $t\\,x(t)$ | $-\\dfrac{\\mathrm{d}X(s)}{\\mathrm{d}s}$ | $\\mathrm{Re}\\{s\\}>\\sigma_0$ |\n| 时域一阶微分 | $x'(t)$ | $sX(s)-x(0^-)$ | $\\mathrm{Re}\\{s\\}>\\sigma_0$ |\n| 时域二阶微分 | $x''(t)$ | $s^2X(s)-sx(0^-)-x'(0^-)$ | $\\mathrm{Re}\\{s\\}>\\sigma_0$ |\n| 时域 $n$ 阶微分 | $x^{(n)}(t)$ | $s^n X(s)-\\sum_{k=0}^{n-1}s^{n-1-k}x^{(k)}(0^-)$ | $\\mathrm{Re}\\{s\\}>\\sigma_0$ |\n| 时域积分 | $\\int_{-\\infty}^t x(\\tau)\\mathrm{d}\\tau$ | $\\dfrac{X(s)}{s}+\\dfrac{x^{(-1)}(0^-)}{s}$ | $\\mathrm{Re}\\{s\\}>\\max(\\sigma_0,0)$ |\n| 时域卷积 | $x_1(t)*x_2(t)$ | $X_1(s)X_2(s)$ | $\\mathrm{Re}\\{s\\}>\\max(\\sigma_1,\\sigma_2)$（$x_1,x_2$ 须为因果） |\n\n> **展缩 + 时移组合防错**：如 $x(at-b)=x\\big[a(t-b/a)\\big]\\ (a>0)$，须先提公因子 $a$（按展缩性质得 $\\frac{1}{a}X(s/a)$），再右移 $b/a$（乘 $e^{-sb/a}$），切勿直接乘 $e^{-sb}$。\n\n**初值定理与终值定理（高频陷阱）**：\n1. **初值定理**：若 $x(t)$ 在 $t=0$ 处不含冲激及其各阶导数（对有理分式等价于 **$X(s)$ 为真分式**，即分子阶数 $<$ 分母阶数），则：\n   $$x(0^+) = \\lim_{s\\to\\infty} sX(s)$$\n   - **非真分式修正（假分式处理）**：若 $X(s)$ 为假分式（常见分子分母同阶，含常数项 $k$，对应 $x(t)$ 含 $k\\delta(t)$），须先做长除分离常数项/多项式化为真分式 $X_1(s)=X(s)-k$（一般情形 $X(s)=P(s)+X_{\\text{真}}(s)$），再求 $x(0^+)=\\lim_{s\\to\\infty}s[X(s)-k]$（即对真分式部分取极限）。\n2. **终值定理（「有初值不一定有终值」）**：当且仅当 **$sX(s)$ 的 ROC 包含虚轴**（等价于 $sX(s)$ 的全部极点均严格位于开左半平面 $\\mathrm{Re}\\{p_i\\}<0$，即 **$X(s)$ 除原点最多有一个单极点外，其余极点全在开左半平面**），则：\n   $$x(\\infty) = \\lim_{s\\to 0} sX(s)$$\n   - 若 $X(s)$ 在右半平面、虚轴非原点（如 $\\pm j\\omega_0$）或原点处有重极点，终值定理**失效**（终值不存在），不可硬套极限！",
               "derivation_md": "**微分性质证明**（分部积分）：\n$$\\mathcal{L}[x'(t)] = \\int_{0^-}^{\\infty} x'(t)e^{-st}\\mathrm{d}t = \\Big[x(t)e^{-st}\\Big]_{0^-}^{\\infty} + s\\int_{0^-}^{\\infty} x(t)e^{-st}\\mathrm{d}t = sX(s) - x(0^-)$$\n**周期因果信号技巧（Class30 p15–p18）**：若 $x(t)$ 从 $t=0$ 开始、周期为 $T$，首周期为 $x_1(t)\\leftrightarrow X_1(s)$，则利用时移与等比级数求和：\n$$X(s) = \\sum_{n=0}^{\\infty} X_1(s)e^{-nsT} = \\frac{X_1(s)}{1-e^{-sT}},\\quad \\mathrm{Re}\\{s\\}>0$$",
               "key_formulas": [
                 {
@@ -1823,7 +1730,7 @@
                 "必考"
               ],
               "source_ref": "Class31 p11-p43",
-              "priority_reason": "计算大题必用基本功：覆盖假分式分离、单实极点、重极点求导公式、共轭复极点配方以及含延时因子 $e^{-st_0}$ 的分段反变换。",
+              "priority_reason": "【命中去年期末第3题】计算大题必用基本功：覆盖假分式分离、单实极点、重极点求导公式、共轭复极点配方以及含延时因子 $e^{-st_0}$ 的分段反变换。",
               "summary": "有理分式求单边反变换统一按四步走：**① 假分式先长除分离多项式** → **② 分母因式分解** → **③ 按单极点 / 重极点 / 共轭复极点展开** → **④ 逐项查表乘以 $u(t)$**（含 $e^{-st_0}$ 的项分开反变换再右移 $t_0$）。",
               "details_md": "设 $X(s)=\\dfrac{N(s)}{D(s)}$ 为有理函数（单边反变换默认 ROC 在所有极点右侧）：\n\n1. **假分式（$\\deg N \\ge \\deg D$）**：先用多项式长除法：\n   $$X(s) = B_0 + B_1 s + \\cdots + B_{m-n}s^{m-n} + \\frac{N_1(s)}{D(s)}$$\n   多项式部分直接对应冲激及其导数：$B_0\\delta(t) + B_1\\delta'(t) + \\cdots + B_{m-n}\\delta^{(m-n)}(t)$；真分式 $N_1/D$ 按下面三种情形展开。\n2. **单实极点** $p_1, p_2, \\dots, p_n$：\n   $$X(s) = \\sum_{i=1}^{n}\\frac{k_i}{s-p_i}, \\qquad k_i = \\Big[(s-p_i)X(s)\\Big]_{s=p_i}$$\n   对应 $x(t) = \\left(\\sum_{i=1}^{n} k_i e^{p_i t}\\right)u(t)$。\n3. **$r$ 重实极点** $p_1$（展开项含 $\\frac{k_1}{(s-p_1)^r}+\\frac{k_2}{(s-p_1)^{r-1}}+\\cdots+\\frac{k_r}{s-p_1}$）：\n   $$k_i = \\left.\\frac{1}{(i-1)!}\\frac{\\mathrm{d}^{i-1}}{\\mathrm{d}s^{i-1}}\\Big[(s-p_1)^r X(s)\\Big]\\right|_{s=p_1} \\quad (i=1,2,\\dots,r)$$\n   - 最高次项系数 $k_1$ 直接代值（不用求导）；低一次项求一阶导即可。\n   - 对应时域：$\\frac{k}{(s-p)^m} \\leftrightarrow \\frac{k}{(m-1)!}t^{m-1}e^{pt}u(t)$。\n4. **共轭复极点** $(s+\\alpha)^2+\\omega_0^2$（**推荐配方法，比复数留数快且不易错**）：\n   把分子凑成 $A(s+\\alpha)+B\\omega_0$：\n   $$\\frac{A(s+\\alpha)+B\\omega_0}{(s+\\alpha)^2+\\omega_0^2} \\leftrightarrow e^{-\\alpha t}\\big[A\\cos(\\omega_0 t)+B\\sin(\\omega_0 t)\\big]u(t)$$\n5. **含指数延迟项 $e^{-st_0}X_1(s)$**：先去掉 $e^{-st_0}$ 求 $x_1(t)=\\mathcal{L}^{-1}[X_1(s)]$，再直接写成 $x_1(t-t_0)u(t-t_0)$（**切勿把 $e^{-st_0}$ 混入部分分式系数求值**）。",
               "derivation_md": "**留数法（了解备查）**：$x(t)=\\sum_{k} \\mathrm{Res}_{s=p_k}[X(s)e^{st}]\\ (t>0)$，其中单极点留数为 $[(s-p_k)X(s)e^{st}]|_{s=p_k}$，$m$ 重极点留数为 $\\frac{1}{(m-1)!}\\frac{\\mathrm{d}^{m-1}}{\\mathrm{d}s^{m-1}}[(s-p_k)^m X(s)e^{st}]|_{s=p_k}$。有理分式计算中部分分式展开法更简洁。\n**快速验算技巧**：展开后随便代一个简单数值（如 $s=0$ 或 $s=1$）核对左右两边是否相等，10 秒即可排除算术错误。",
@@ -1851,9 +1758,9 @@
                 "易错"
               ],
               "source_ref": "Class31 p45-p59; Class32 p3-p20",
-              "priority_reason": "同样的有理式 $X(s)$ 搭配不同 ROC 会得到完全不同的时域信号（左边/右边/双边），是 Class36 题5 与奥本海姆 9.22/9.31 的核心考点。",
+              "priority_reason": "【命中去年期末第3题】同样的有理式 $X(s)$ 搭配不同 ROC 会得到完全不同的时域信号（左边/右边/双边），是 Class36 题5 与奥本海姆 9.21/9.22/9.31 的核心考点。",
               "summary": "双边拉氏变换积分上下限为 $(-\\infty,+\\infty)$，**必须连同 ROC 一起唯一确定时域信号**：极点在 ROC **左侧**对应**右边信号** $e^{pt}u(t)$；极点在 ROC **右侧**对应**左边信号** $-e^{pt}u(-t)$。",
-              "details_md": "1. **定义与唯一性**：\n   $$X(s) = \\int_{-\\infty}^{\\infty} x(t)e^{-st}\\mathrm{d}t$$\n   双边拉氏变换必须同时给出**表达式 + ROC** 才能唯一反变换。\n2. **四类信号的 ROC 形状规则**：\n   - **有限长信号**（绝对可积）：全 $s$ 平面（$\\mathrm{Re}\\{s\\}>-\\infty$）；\n   - **右边信号**（$t<t_1$ 为 0）：最右极点右侧的右半平面 $\\mathrm{Re}\\{s\\}>\\sigma_{\\max}$；\n   - **左边信号**（$t>t_2$ 为 0）：最左极点左侧的左半平面 $\\mathrm{Re}\\{s\\}<\\sigma_{\\min}$；\n   - **双边信号**：两个相邻极点之间的竖直带状区域 $\\sigma_1<\\mathrm{Re}\\{s\\}<\\sigma_2$（若交集为空则变换不存在，如 $e^{-2t}u(-t)+e^{-t}u(t)$）；\n   - **核心铁律**：ROC 内**绝不包含任何极点**，且边界由极点竖直线决定。\n3. **双边反变换两步法**：\n   先做部分分式展开（同单边），然后**对每个极点 $p$ 逐项判断它在给定 ROC 的左边还是右边**：\n   - 若 ROC 位于该极点**右侧**（$\\mathrm{Re}\\{s\\}>\\mathrm{Re}\\{p\\}$） $\\Rightarrow$ **右边项**：\n     $$\\frac{1}{s-p}\\leftrightarrow e^{pt}u(t),\\qquad \\frac{1}{(s-p)^2}\\leftrightarrow t e^{pt}u(t)$$\n   - 若 ROC 位于该极点**左侧**（$\\mathrm{Re}\\{s\\}<\\mathrm{Re}\\{p\\}$） $\\Rightarrow$ **左边项（带负号！）**：\n     $$\\frac{1}{s-p}\\leftrightarrow -e^{pt}u(-t),\\qquad \\frac{1}{(s-p)^2}\\leftrightarrow -t e^{pt}u(-t)$$\n4. **双边 vs 单边性质差异**：双边微分 $\\frac{\\mathrm{d}x}{\\mathrm{d}t}\\leftrightarrow sX(s)$（无 $x(0^-)$ 项）；双边时移 $x(t-t_0)\\leftrightarrow e^{-st_0}X(s)$（对任意实数 $t_0$ 成立，ROC 不变）。",
+              "details_md": "1. **定义与唯一性**：\n   $$X(s) = \\int_{-\\infty}^{\\infty} x(t)e^{-st}\\mathrm{d}t$$\n   双边拉氏变换必须同时给出**表达式 + ROC** 才能唯一反变换。\n2. **四类信号的 ROC 形状规则**：\n   - **有限长信号**（绝对可积）：全 $s$ 平面（$\\mathrm{Re}\\{s\\}>-\\infty$）；\n   - **右边信号**（$t<t_1$ 为 0）：最右极点右侧的右半平面 $\\mathrm{Re}\\{s\\}>\\sigma_{\\max}$；\n   - **左边信号**（$t>t_2$ 为 0）：最左极点左侧的左半平面 $\\mathrm{Re}\\{s\\}<\\sigma_{\\min}$；\n   - **双边信号**：两个相邻极点之间的竖直带状区域 $\\sigma_1<\\mathrm{Re}\\{s\\}<\\sigma_2$（若交集为空则变换不存在，如 $e^{-2t}u(-t)+e^{-t}u(t)$）；\n   - **核心铁律**：ROC 内**绝不包含任何极点**，且边界由极点竖直线决定。\n3. **双边反变换两步法**：\n   先做部分分式展开（同单边），然后**对每个极点 $p$ 逐项判断它在给定 ROC 的左边还是右边**：\n   - 若 ROC 位于该极点**右侧**（$\\mathrm{Re}\\{s\\}>\\mathrm{Re}\\{p\\}$） $\\Rightarrow$ **右边项**：\n     $$\\frac{1}{s-p}\\leftrightarrow e^{pt}u(t),\\qquad \\frac{1}{(s-p)^2}\\leftrightarrow t e^{pt}u(t)$$\n   - 若 ROC 位于该极点**左侧**（$\\mathrm{Re}\\{s\\}<\\mathrm{Re}\\{p\\}$） $\\Rightarrow$ **左边项（带负号！）**：\n     $$\\frac{1}{s-p}\\leftrightarrow -e^{pt}u(-t),\\qquad \\frac{1}{(s-p)^2}\\leftrightarrow -t e^{pt}u(-t)$$\n     共轭复极点 / 正余弦同理：当 ROC 位于极点左侧（如 $\\mathrm{Re}\\{s\\}<0$ 或 $\\mathrm{Re}\\{s\\}<-a$）时，同样整体添负号并将 $u(t)$ 换为 $u(-t)$，如 $\\frac{s}{s^2+\\omega_0^2}\\leftrightarrow -\\cos(\\omega_0 t)u(-t)$、$\\frac{s+a}{(s+a)^2+\\omega_0^2}\\leftrightarrow -e^{-at}\\cos(\\omega_0 t)u(-t)$。\n4. **双边 vs 单边性质差异**：双边微分 $\\frac{\\mathrm{d}x}{\\mathrm{d}t}\\leftrightarrow sX(s)$（无 $x(0^-)$ 项）；双边时移 $x(t-t_0)\\leftrightarrow e^{-st_0}X(s)$（对任意实数 $t_0$ 成立，ROC 不变）。",
               "derivation_md": "**左边信号符号验证**：\n$$\\int_{-\\infty}^{0} -e^{pt}e^{-st}\\mathrm{d}t = -\\left.\\frac{e^{(p-s)t}}{p-s}\\right|_{-\\infty}^{0} = -\\frac{1}{p-s} = \\frac{1}{s-p}$$\n收敛要求 $t\\to -\\infty$ 时 $e^{(p-s)t}\\to 0$，即 $\\mathrm{Re}\\{p-s\\}>0 \\iff \\mathrm{Re}\\{s\\}<\\mathrm{Re}\\{p\\}$。",
               "key_formulas": [
                 {
@@ -1873,7 +1780,7 @@
                 "必考"
               ],
               "source_ref": "Class32 p22-p40; Class35 p10-p28",
-              "priority_reason": "把时域微积分方程直接代数化为 $s$ 域方程，并可直接从含初始储能的电路画出 $s$ 域等效模型求解电压/电流。",
+              "priority_reason": "【命中去年期末第6题（每年必考）】把时域微积分方程直接代数化为 $s$ 域方程，并可直接从含初始储能的电路画出 $s$ 域等效模型求解电压/电流。",
               "summary": "常系数微分方程两边取单边拉氏变换后自然分离为**零输入响应 $Y_{zi}(s)$**（仅含 $0^-$ 初始条件）和**零状态响应 $Y_{zs}(s)=H(s)X(s)$**；RLC 元件用 $s$ 域等效阻抗与附加初始源替换后即可套用基尔霍夫定律求解。",
               "details_md": "1. **微分方程 $s$ 域化（Class32 p22–p25；Class35 p10–p17）**：\n   设系统方程为 $\\sum_{k=0}^{n}a_k y^{(k)}(t) = \\sum_{r=0}^{m}b_r x^{(r)}(t)$（因果激励下 $x^{(r)}(0^-)=0$），两边取单边拉氏变换后整理：\n   $$Y(s) = \\underbrace{\\frac{M(s)}{A(s)}}_{Y_{zi}(s)\\text{（仅由 }y^{(k)}(0^-)\\text{ 决定）}} + \\underbrace{\\frac{B(s)}{A(s)}X(s)}_{Y_{zs}(s)=H(s)X(s)}$$\n   其中 $A(s)=\\sum_{k=0}^n a_k s^k$（特征多项式），$B(s)=\\sum_{r=0}^m b_r s^r$。\n2. **系统函数 $H(s)$ 的三种求法（Class32 p29）**：\n   - 由冲激响应求：$H(s) = \\mathcal{L}[h(t)]$；\n   - 由零状态输入输出求：$H(s) = \\dfrac{Y_{zs}(s)}{X(s)}$；\n   - 由微分方程求：$H(s) = \\dfrac{B(s)}{A(s)}$。\n3. **RLC 元件的 $s$ 域等效电路模型（Class30 p52/p59；Class35 p26）**：\n\n| 元件 | 时域关系 | $s$ 域电压关系（串联模型） | 附加电压源极性（顺着电流方向） |\n|---|---|---|---|\n| 电阻 $R$ | $v_R=Ri_R$ | $V_R(s) = R\\,I_R(s)$ | 无 |\n| 电感 $L$ | $v_L=L\\dfrac{\\mathrm{d}i_L}{\\mathrm{d}t}$ | $V_L(s) = sL\\,I_L(s) - L\\,i_L(0^-)$ | 阻抗 $sL$ 串联 $-Li_L(0^-)$（压升） |\n| 电容 $C$ | $v_C=\\dfrac{1}{C}\\int_{-\\infty}^{t}i_C\\mathrm{d}\\tau$ | $V_C(s) = \\dfrac{1}{sC}I_C(s) + \\dfrac{1}{s}v_C(0^-)$ | 阻抗 $\\dfrac{1}{sC}$ 串联 $+\\dfrac{v_C(0^-)}{s}$（压降） |",
               "derivation_md": "**电感/电容模型验证**：\n- 电感：$V_L(s) = L\\mathcal{L}[i_L'(t)] = L[sI_L(s)-i_L(0^-)] = sLI_L(s)-Li_L(0^-)$。\n- 电容：$V_C(s) = \\frac{1}{C}\\left[\\frac{I_C(s)}{s}+\\frac{i_C^{(-1)}(0^-)}{s}\\right] = \\frac{1}{sC}I_C(s)+\\frac{v_C(0^-)}{s}$（因 $q(0^-)=Cv_C(0^-)$）。\n画好 $s$ 域等效电路后直接列 KVL/KCL 或分压公式即可，注意附加源极性别画反！",
@@ -1924,7 +1831,7 @@
               "source_ref": "Class33 p23-p29; Class36 p16-p17, p34",
               "priority_reason": "Class36 题7（10分）与奥本海姆习题 9.10/9.25 均要求由零极点图定性判断低通/高通/带通/带阻并画出幅频曲线。",
               "summary": "当系统**稳定**（ROC 含虚轴）时，令 $s=j\\omega$ 得频率响应 $H(j\\omega)$。几何上，幅度等于增益 $|K|$ 乘以**零点矢量长度之积除以极点矢量长度之积**，相位等于**零点矢量相角之和减去极点矢量相角之和**。",
-              "details_md": "1. **代数定义**：仅当系统稳定时，$H(j\\omega) = H(s)\\big|_{s=j\\omega} = |H(j\\omega)|e^{j\\varphi(\\omega)}$。\n2. **零极点矢量几何公式（Class33 p26–p27）**：\n   设 $(j\\omega-z_j)=N_j e^{j\\psi_j}$、$(j\\omega-p_i)=D_i e^{j\\theta_i}$，则：\n   $$|H(j\\omega)| = |K|\\frac{\\prod_{j=1}^{m} N_j}{\\prod_{i=1}^{n} D_i}, \\qquad \\varphi(\\omega) = \\angle K + \\sum_{j=1}^{m}\\psi_j - \\sum_{i=1}^{n}\\theta_i$$\n   - $N_j$：从零点 $z_j$ 指向虚轴点 $j\\omega$ 的距离；\n   - $D_i$：从极点 $p_i$ 指向虚轴点 $j\\omega$ 的距离。\n3. **定性判断滤波类型口诀**：\n   - 动点 $j\\omega$ 靠近**极点** $\\Rightarrow$ $D_i$ 变小 $\\Rightarrow$ 幅频曲线出现**峰值**；\n   - 动点 $j\\omega$ 靠近**零点** $\\Rightarrow$ $N_j$ 变小 $\\Rightarrow$ 幅频曲线出现**谷值/零点**；\n   - 无有限零点、极点在负实轴（如 $\\frac{1}{(s+1)(s+2)}$）：$\\omega=0$ 最大、$\\omega\\to\\infty$ 衰减到 $0$ $\\Rightarrow$ **低通**；\n   - 原点有零点、负实轴有极点（如 $\\frac{s}{s+1}$）：$\\omega=0$ 为 $0$、$\\omega\\to\\infty$ 趋于常数 $\\Rightarrow$ **高通**。",
+              "details_md": "1. **代数定义**：仅当系统稳定时，$H(j\\omega) = H(s)\\big|_{s=j\\omega} = |H(j\\omega)|e^{j\\varphi(\\omega)}$。\n2. **零极点矢量几何公式（Class33 p26–p27）**：\n   设 $(j\\omega-z_j)=N_j e^{j\\psi_j}$、$(j\\omega-p_i)=D_i e^{j\\theta_i}$，则：\n   $$|H(j\\omega)| = |K|\\frac{\\prod_{j=1}^{m} N_j}{\\prod_{i=1}^{n} D_i}, \\qquad \\varphi(\\omega) = \\angle K + \\sum_{j=1}^{m}\\psi_j - \\sum_{i=1}^{n}\\theta_i$$\n   - $N_j$：从零点 $z_j$ 指向虚轴点 $j\\omega$ 的距离；\n   - $D_i$：从极点 $p_i$ 指向虚轴点 $j\\omega$ 的距离。\n3. **定性判断滤波类型口诀**：\n   - 动点 $j\\omega$ 靠近**极点** $\\Rightarrow$ $D_i$ 变小 $\\Rightarrow$ 幅频曲线出现**峰值**；\n   - 动点 $j\\omega$ 靠近**零点** $\\Rightarrow$ $N_j$ 变小 $\\Rightarrow$ 幅频曲线出现**谷值/零点**；\n   - 无有限零点、极点在负实轴（如 $\\frac{1}{(s+1)(s+2)}$）：$\\omega=0$ 最大、$\\omega\\to\\infty$ 衰减到 $0$ $\\Rightarrow$ **低通**；\n   - 原点有零点、负实轴有极点（如 $\\frac{s}{s+1}$）：$\\omega=0$ 为 $0$、$\\omega\\to\\infty$ 趋于常数 $\\Rightarrow$ **高通**。\n4. **全通系统与最小相移系统**：\n   - **全通系统**：极点位于左半平面、零点位于右半平面且零极点关于虚轴互为镜像（故对任意 $\\omega$ 均有对应零极点矢量长度相等 $N_j=D_i$），幅频响应 $|H(j\\omega)|=\\text{const}$ 恒定，仅改变相位；\n   - **最小相移系统**：系统函数零点全部位于左半平面或虚轴上（无右半平面零点），在相同幅频特性下具有最小的相位滞后与群时延。",
               "derivation_md": "",
               "key_formulas": [
                 {
@@ -1937,13 +1844,13 @@
             {
               "id": "ss_ch05_kp08",
               "title": "连续系统的模拟框图（直接Ⅰ/Ⅱ型、级联型、并联型）",
-              "tier": "A",
+              "tier": "B",
               "tags": [
                 "方法",
                 "计算"
               ],
               "source_ref": "Class34 p16-p34",
-              "priority_reason": "Class34 专门讲解三种框图画法并在综合题中作为第 (3) 问出现；Class36 选择题 13/15 也考框图反推 $H(s)$ 与稳定性。",
+              "priority_reason": "非去年期末 7 题主干，温和降为 B 级折叠；掌握直接Ⅱ型「分母取负反馈、分子取正前馈」的归一化写法即可。",
               "summary": "基本单元为加法器、数乘器和积分器 $s^{-1}$。写框图前**先将 $H(s)$ 分子分母同除最高次幂 $s^n$ 化为 $s^{-1}$ 的有理式**（使分母常数项为 $1$），**分母系数取负号做反馈，分子系数取正号做前馈**。",
               "details_md": "1. **基本互连公式（Class34 p17–p20）**：\n   - 级联：$H(s) = H_1(s)H_2(s)$；\n   - 并联：$H(s) = H_1(s)+H_2(s)$；\n   - 负反馈：$H(s) = \\dfrac{K(s)}{1+\\beta(s)K(s)}$（正反馈分母取减号）。\n2. **直接型（Class34 p22–p28 重点画直接Ⅱ型 / 典范型）**：\n   将 $H(s)$ 分子分母同除 $s^n$（分母常数项归一为 $1$）：\n   $$H(s) = \\frac{b_n+b_{n-1}s^{-1}+\\cdots+b_0 s^{-n}}{1+a_{n-1}s^{-1}+\\cdots+a_0 s^{-n}} = \\frac{W(s)}{X(s)}\\cdot\\frac{Y(s)}{W(s)}$$\n   - **直接Ⅱ型（典范型，共用 $n$ 个积分器）**：左半部为分母反馈回路（各 $s^{-1}$ 节点乘 $-a_k$ 反馈回输入加法器），右半部为分子前馈通路（各 $s^{-1}$ 节点乘 $b_k$ 汇总到输出加法器）。\n   - **直接Ⅰ型（非典范型，最多 $2n$ 个积分器）**：分子与分母分别独立用积分器链实现（先做前馈后做反馈，或先反馈后前馈），适合直接对照输入输出微分方程直观搭建。\n3. **级联型（Class34 p29）**：将分子分母分解为一阶/二阶实系数因子之积 $H(s)=H_1(s)H_2(s)\\cdots H_k(s)$，每个子系统画直接型后**首尾串联**。\n4. **并联型（Class34 p30）**：将 $H(s)$ 做**部分分式展开**为 $H(s)=C+H_1(s)+H_2(s)+\\cdots+H_k(s)$，各子系统画直接型后**并联相加**。\n5. **由框图反推 $H(s)$（防错法）**：给每个积分器输出命名辅助变量（或直接用 $W(s)$），从左到右列出代数方程消元即可。",
               "derivation_md": "",
@@ -1965,7 +1872,7 @@
                 "必考"
               ],
               "source_ref": "Class34 p35-p47; Class35 p9-p29",
-              "priority_reason": "期末计算压轴大题（15 分左右）标准题型：给出微分方程、$0^-$ 初值和激励 $x(t)$，一站式求 $y_{zi}$、$y_{zs}$、$y$、$H(s)$、$h(t)$、稳定性和框图。",
+              "priority_reason": "【命中去年期末第6题（每年必考）】期末计算压轴大题（15 分左右）标准题型：给出微分方程、$0^-$ 初值和激励 $x(t)$，一站式求 $y_{zi}$、$y_{zs}$、$y$、$H(s)$、$h(t)$ 与稳定性。",
               "summary": "标准五步流水线：**① 方程两边单边拉氏变换（带 $0^-$ 初值）** → **② 拆分为 $Y_{zi}(s)+Y_{zs}(s)$** → **③ 求 $X(s)$ 代入** → **④ 分别部分分式展开并反变换** → **⑤ 相加得 $y(t)$，并顺手给出 $H(s)=Y_{zs}(s)/X(s)$、$h(t)$ 及稳定性结论**。",
               "details_md": "**完整答题五步模板**：\n1. **列 $s$ 域方程**：利用 $\\mathcal{L}[y'(t)]=sY(s)-y(0^-)$、$\\mathcal{L}[y''(t)]=s^2Y(s)-sy(0^-)-y'(0^-)$ 代入微分方程，移项把含 $Y(s)$ 的项留在左边。\n2. **分离零输入与零状态**：\n   $$Y(s) = \\underbrace{\\frac{\\text{仅含 }y(0^-),y'(0^-)\\text{ 项}}{A(s)}}_{Y_{zi}(s)} + \\underbrace{\\frac{B(s)}{A(s)}X(s)}_{Y_{zs}(s)}$$\n3. **求激励变换**：对 $x(t)$ 取单边拉氏变换 $X(s)$。若激励延时（如 $x(t)=2e^{-2(t-1)}u(t-1)$），先利用线性/时不变性直接由原 $y_{zs}(t)$ 缩放+延时更快。\n4. **部分分式展开反变换**：分别展开 $Y_{zi}(s)$ 和 $Y_{zs}(s)$，逐项反变换得 $y_{zi}(t)$ 与 $y_{zs}(t)$（标注 $u(t)$ 或 $t\\ge 0$），相加得全响应 $y(t)=y_{zi}(t)+y_{zs}(t)$。\n5. **附加问速收**：\n   - 系统函数 $H(s)=\\frac{B(s)}{A(s)}$（不随激励改变！）；\n   - 冲激响应 $h(t)=\\mathcal{L}^{-1}[H(s)]$（同样不随激励改变！）；\n   - 因果系统查 $A(s)=0$ 全部根实部是否严格 $<0$，全为负则稳定。\n   - **自检技巧**：若 $Y_{zs}(s)$ 是真分式，检查 $y_{zi}(0^+)+y_{zs}(0^+)$ 是否等于 $y(0^-)$（无冲激驱动时应连续！）。",
               "derivation_md": "**时移激励捷径（对应 Class36 题9(3)）**：\n若原激励 $x_1(t)$ 的零状态响应为 $y_{zs1}(t)$，当新激励为 $x_2(t)=c\\,x_1(t-t_0)$ 时：\n- 零输入响应 $y_{zi}(t)$ 仅由初值决定，**完全不变**；\n- 系统函数 $H(s)$ 与 $h(t)$ 仅由系统决定，**完全不变**；\n- 零状态响应直接写出 $y_{zs2}(t) = c\\,y_{zs1}(t-t_0)$，无需重算部分分式！",
@@ -1980,23 +1887,10 @@
           ],
           "exercises": [
             {
-              "id": "ss_ch05_ex01",
-              "source_type": "slide_example",
-              "source_label": "Class36 p32 题1（8分）：单边拉普拉斯变换与收敛域",
-              "relevance": "suspected_exam",
-              "linked_kp_ids": [
-                "ss_ch05_kp01",
-                "ss_ch05_kp02"
-              ],
-              "question_md": "试求下列信号的单边 Laplace 变换及其收敛域：\n1. $x_1(t) = e^{-3t}u(t-1)$\n2. $x_2(t) = \\dfrac{\\mathrm{d}}{\\mathrm{d}t}\\big[e^{-2t}u(t)\\big]$\n3. $x_3(t) = t e^{\\lambda t}\\cos(\\omega_0 t)u(t)$\n4. $x_4(t) = \\displaystyle\\int_0^t e^{-\\lambda(t-\\tau)}\\cos(\\omega_0\\tau)\\mathrm{d}\\tau,\\quad t\\ge 0$",
-              "hint_md": "第(1)题先凑成 $e^{-3}e^{-3(t-1)}u(t-1)$ 再用时移；第(2)题注意 $f(0^-)=0$；第(3)题用 $s$ 域微分 $-X'(s)$；第(4)题看成卷积积分！",
-              "solution_md": "1. **凑时移形式**：\n   $$e^{-3t}u(t-1) = e^{-3}e^{-3(t-1)}u(t-1)$$\n   由 $e^{-3t}u(t)\\leftrightarrow\\frac{1}{s+3}\\ (\\mathrm{Re}\\{s\\}>-3)$ 及右移性质得：\n   $$X_1(s) = \\frac{e^{-(s+3)}}{s+3},\\qquad \\mathrm{Re}\\{s\\}>-3$$\n2. **微分性质（$0^-$ 约定）**：设 $f(t)=e^{-2t}u(t)$，则 $f(0^-)=0$、$F(s)=\\frac{1}{s+2}\\ (\\mathrm{Re}\\{s\\}>-2)$，故：\n   $$X_2(s) = sF(s)-f(0^-) = \\frac{s}{s+2},\\qquad \\mathrm{Re}\\{s\\}>-2$$\n   （校验：时域求导得 $\\delta(t)-2e^{-2t}u(t)\\leftrightarrow 1-\\frac{2}{s+2}=\\frac{s}{s+2}$，一致。）\n3. **复频移 + $s$ 域微分**：先有 $F(s)=\\mathcal{L}[e^{\\lambda t}\\cos(\\omega_0 t)u(t)] = \\dfrac{s-\\lambda}{(s-\\lambda)^2+\\omega_0^2}\\ (\\mathrm{Re}\\{s\\}>\\mathrm{Re}\\{\\lambda\\})$。再利用 $\\mathcal{L}[t f(t)]=-F'(s)$：\n   $$X_3(s) = -\\frac{\\mathrm{d}}{\\mathrm{d}s}\\!\\left[\\frac{s-\\lambda}{(s-\\lambda)^2+\\omega_0^2}\\right] = \\frac{(s-\\lambda)^2-\\omega_0^2}{\\big[(s-\\lambda)^2+\\omega_0^2\\big]^2},\\qquad \\mathrm{Re}\\{s\\}>\\mathrm{Re}\\{\\lambda\\}$$\n4. **卷积性质**：对 $t\\ge 0$，该积分恰好是两个因果信号的卷积 $x_4(t) = [e^{-\\lambda t}u(t)] * [\\cos(\\omega_0 t)u(t)]$，故：\n   $$X_4(s) = \\frac{1}{s+\\lambda}\\cdot\\frac{s}{s^2+\\omega_0^2} = \\frac{s}{(s+\\lambda)(s^2+\\omega_0^2)},\\qquad \\mathrm{Re}\\{s\\}>\\max\\big(-\\mathrm{Re}\\{\\lambda\\},\\,0\\big)$$"
-            },
-            {
               "id": "ss_ch05_ex02",
               "source_type": "slide_example",
               "source_label": "Class36 p32 题2（12分）：利用拉氏变换性质求解复合变换",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch05_kp02"
               ],
@@ -2008,7 +1902,7 @@
               "id": "ss_ch05_ex03",
               "source_type": "slide_example",
               "source_label": "Class36 p33 题3（8分）& 题4（10分）：初终值定理陷阱与部分分式反变换",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch05_kp02",
                 "ss_ch05_kp03"
@@ -2021,7 +1915,7 @@
               "id": "ss_ch05_ex04",
               "source_type": "slide_example",
               "source_label": "Class36 p33–34 题5（10分）& 题7（10分）：双边反变换与零极点系统分析",
-              "relevance": "suspected_exam",
+              "relevance": "extended",
               "linked_kp_ids": [
                 "ss_ch05_kp04",
                 "ss_ch05_kp06",
@@ -2047,23 +1941,10 @@
               "solution_md": "**(1) 零输入、零状态与全响应**\n\n对微分方程两边取单边拉氏变换（因果激励 $x(0^-)=0$）：\n$$\\big[s^2Y(s)-sy(0^-)-y'(0^-)\\big] + 5\\big[sY(s)-y(0^-)\\big] + 4Y(s) = (2s+5)X(s)$$\n代入 $y(0^-)=1,\\ y'(0^-)=2$ 并整理（注意 $s^2+5s+4=(s+1)(s+4)$）：\n$$Y(s) = \\underbrace{\\frac{s+7}{(s+1)(s+4)}}_{Y_{zi}(s)} + \\underbrace{\\frac{2s+5}{(s+1)(s+4)}X(s)}_{Y_{zs}(s)}$$\n- **零输入响应**：\n  $$Y_{zi}(s) = \\frac{s+7}{(s+1)(s+4)} = \\frac{2}{s+1} - \\frac{1}{s+4} \\implies y_{zi}(t) = \\big(2e^{-t}-e^{-4t}\\big)u(t)\\ (t\\ge 0)$$\n- **零状态响应**：$X(s)=\\dfrac{1}{s+2}$，故：\n  $$Y_{zs}(s) = \\frac{2s+5}{(s+1)(s+2)(s+4)} = \\frac{k_1}{s+1} + \\frac{k_2}{s+2} + \\frac{k_3}{s+4}$$\n  其中 $k_1 = \\frac{3}{1\\times 3}=1$，$k_2 = \\frac{1}{(-1)\\times 2}=-\\frac{1}{2}$，$k_3 = \\frac{-3}{(-3)\\times(-2)}=-\\frac{1}{2}$。\n  反变换得：\n  $$y_{zs}(t) = \\left(e^{-t} - \\frac{1}{2}e^{-2t} - \\frac{1}{2}e^{-4t}\\right)u(t)$$\n- **全响应**：\n  $$y(t) = y_{zi}(t) + y_{zs}(t) = \\left(3e^{-t} - \\frac{1}{2}e^{-2t} - \\frac{3}{2}e^{-4t}\\right)u(t)\\quad (t\\ge 0)$$\n  （自检：$y(0^+)=3-0.5-1.5=1=y(0^-)$，正确！）\n\n**(2) 系统函数、冲激响应与稳定性**\n$$H(s) = \\frac{Y_{zs}(s)}{X(s)} = \\frac{2s+5}{(s+1)(s+4)} = \\frac{1}{s+1} + \\frac{1}{s+4},\\qquad \\mathrm{Re}\\{s\\}>-1$$\n$$h(t) = \\big(e^{-t} + e^{-4t}\\big)u(t)$$\n该因果系统全部极点为 $p_1=-1,\\ p_2=-4$，均严格位于开左半平面，故**系统稳定**。\n\n**(3) 激励改为 $x_{\\text{新}}(t) = 2e^{-2(t-1)}u(t-1) = 2x(t-1)$**\n- 零输入响应仅由初始状态决定，**不变**：$y_{zi,\\text{新}}(t) = \\big(2e^{-t}-e^{-4t}\\big)u(t)\\ (t\\ge 0)$；\n- 由线性时不变性，零状态响应为原零状态响应的 2 倍且右移 1：\n  $$y_{zs,\\text{新}}(t) = 2y_{zs}(t-1) = \\big(2e^{-(t-1)} - e^{-2(t-1)} - e^{-4(t-1)}\\big)u(t-1)$$\n- 新全响应：\n  $$y_{\\text{新}}(t) = \\big(2e^{-t}-e^{-4t}\\big)u(t) + \\big(2e^{-(t-1)} - e^{-2(t-1)} - e^{-4(t-1)}\\big)u(t-1)\\quad (t\\ge 0)$$\n- 系统函数 $H(s)$、冲激响应 $h(t)$ 及稳定性仅取决于系统本身，**均保持不变**。"
             },
             {
-              "id": "ss_ch05_ex06",
-              "source_type": "slide_example",
-              "source_label": "Class35 p27–28 & Class34 p31–34：RC 电路 s 域求解与三种模拟框图",
-              "relevance": "suspected_exam",
-              "linked_kp_ids": [
-                "ss_ch05_kp05",
-                "ss_ch05_kp08"
-              ],
-              "question_md": "**第一部分（Class35 p27–28，电路 $s$ 域分析）**：\n串联 RC 电路由电压源 $Eu(t)$ 激励，电阻为 $R$、电容为 $C$，已知电容初始电压 $v_C(0^-)=-E$。用复频域等效电路模型求电容两端电压 $v_C(t)\\ (t\\ge 0)$。\n\n![串联 RC 电路原图（Class35 p27）](assets/ch05/ex06_c35_rc.png)\n\n**第二部分（Class34 p31–34，系统模拟框图）**：\n已知某连续时间 LTI 系统的系统函数为：\n$$H(s) = \\frac{5s+5}{s^3+7s^2+10s}$$\n写出该系统的（1）直接Ⅱ型、（2）级联型、（3）并联型 的标准化 $s^{-1}$ 表达式与框图连接关系。",
-              "hint_md": "第一部分画电容串联模型 $\\frac{1}{sC}$ 与附加源 $\\frac{v_C(0^-)}{s}=-\\frac{E}{s}$；第二部分直接型先同除 $s^3$，级联型做因式分解，并联型做部分分式展开。",
-              "solution_md": "**第一部分：RC 电路 $s$ 域求解**\n\n将激励 $Eu(t)$ 变换为 $\\frac{E}{s}$，电容用阻抗 $\\frac{1}{sC}$ 串联附加压降源 $\\frac{v_C(0^-)}{s}=-\\frac{E}{s}$ 表示（正极朝向电流 $I(s)$ 流入端）。\n\n由 KVL 列回路方程：\n$$RI(s) + \\frac{1}{sC}I(s) - \\frac{E}{s} = \\frac{E}{s} \\implies \\left(R+\\frac{1}{sC}\\right)I(s) = \\frac{2E}{s}$$\n解得回路电流：\n$$I(s) = \\frac{2E}{s\\left(R+\\dfrac{1}{sC}\\right)} = \\frac{2E}{R\\left(s+\\dfrac{1}{RC}\\right)}$$\n电容电压：\n$$V_C(s) = \\frac{I(s)}{sC} - \\frac{E}{s} = \\frac{2E}{RC\\,s\\left(s+\\dfrac{1}{RC}\\right)} - \\frac{E}{s} = E\\left(\\frac{1}{s} - \\frac{2}{s+\\dfrac{1}{RC}}\\right)$$\n拉氏反变换得：\n$$v_C(t) = E\\left(1 - 2e^{-\\frac{1}{RC}t}\\right)u(t)\\quad (t\\ge 0)$$\n（校验：$v_C(0^+)=-E=v_C(0^-)$，$v_C(\\infty)=E$，正确。）\n\n**第二部分：三种模拟框图（$s^{-1}$ 积分器实现）**\n1. **直接Ⅱ型（典范型）**：分子分母同除 $s^3$：\n   $$H(s) = \\frac{5s^{-2}+5s^{-3}}{1+7s^{-1}+10s^{-2}}$$\n   结构：输入 $X(s)$ 经加法器后串联 **3 个积分器 $s^{-1}$**；第 1、2 个积分器输出分别乘以 **$-7$、$-10$** 反馈回输入加法器；第 2、3 个积分器输出分别乘以 **$+5$、$+5$** 相加输出 $Y(s)$。\n2. **级联型**：因式分解 $s^3+7s^2+10s = s(s+2)(s+5)$：\n   $$H(s) = \\frac{5s+5}{s}\\cdot\\frac{1}{s+2}\\cdot\\frac{1}{s+5} = \\big(5+5s^{-1}\\big)\\cdot\\frac{s^{-1}}{1+2s^{-1}}\\cdot\\frac{s^{-1}}{1+5s^{-1}}$$\n   结构：依次串联三个一阶子系统——（a）前馈型：$X\\to$ 乘 $5$，并行一路直通（乘 $1$）与一路经 $s^{-1}$ 后相加；（b）反馈型：$s^{-1}$ 配 $-2$ 负反馈；（c）反馈型：$s^{-1}$ 配 $-5$ 负反馈输出 $Y$。\n3. **并联型**：部分分式展开：\n   $$H(s) = \\frac{1/2}{s} + \\frac{5/6}{s+2} - \\frac{4/3}{s+5} = \\frac{0.5\\,s^{-1}}{1} + \\frac{(5/6)s^{-1}}{1+2s^{-1}} - \\frac{(4/3)s^{-1}}{1+5s^{-1}}$$\n   结构：输入 $X(s)$ 同时送入三条支路后汇总到输出加法器——（a）系数 $0.5$ 接 $s^{-1}$（加）；（b）系数 $5/6$ 接带 $-2$ 负反馈的 $s^{-1}$（加）；（c）带 $-5$ 负反馈的 $s^{-1}$ 后乘 $4/3$（减）。\n\n![直接Ⅱ型模拟框图参考解（Class34 p32）](assets/ch05/ex06_c34_dir.png)\n![级联型模拟框图参考解（Class34 p33）](assets/ch05/ex06_c34_cas.png)\n![并联型模拟框图参考解（Class34 p34）](assets/ch05/ex06_c34_par.png)"
-            },
-            {
               "id": "ss_ch05_ex07",
               "source_type": "textbook",
               "source_label": "奥本海姆2e 习题9.22（PDF p485–486）：ROC 与拉普拉斯反变换综合专项（7小题）",
-              "relevance": "core_match",
+              "relevance": "suspected_exam",
               "linked_kp_ids": [
                 "ss_ch05_kp03",
                 "ss_ch05_kp04"
@@ -2086,6 +1967,20 @@
               "question_md": "**习题 9.31**：连续时间 LTI 系统满足微分方程：\n$$\\frac{\\mathrm{d}^2 y(t)}{\\mathrm{d}t^2} - \\frac{\\mathrm{d}y(t)}{\\mathrm{d}t} - 2y(t) = x(t)$$\n- (a) 求系统函数 $H(s)$ 并指出零极点位置；\n- (b) 分别求以下三种情况的单位冲激响应 $h(t)$：(i) 系统稳定；(ii) 系统因果；(iii) 系统既不稳定也不因果。\n\n**习题 9.40**：系统由三阶微分方程表征：\n$$\\frac{\\mathrm{d}^3 y(t)}{\\mathrm{d}t^3} + 6\\frac{\\mathrm{d}^2 y(t)}{\\mathrm{d}t^2} + 11\\frac{\\mathrm{d}y(t)}{\\mathrm{d}t} + 6y(t) = x(t)$$\n- (a) 当输入 $x(t)=e^{-4t}u(t)$ 时，求系统零状态响应 $y_{zs}(t)$；\n- (b) 已知 $y(0^-)=1,\\ y'(0^-)=-1,\\ y''(0^-)=1$，求 $t>0^-$ 时零输入响应 $y_{zi}(t)$；\n- (c) 求同时满足 (a)、(b) 条件的完全响应 $y(t)$。",
               "hint_md": "9.31 两个极点分别在 $-1$ 和 $+2$，对应三种 ROC；9.40 分母因式分解为 $(s+1)(s+2)(s+3)$，注意 (b) 中分子会巧合消去两项！",
               "solution_md": "**习题 9.31**\n- **(a)** 取拉氏变换得 $(s^2-s-2)Y(s)=X(s)$，因此：\n  $$H(s) = \\frac{1}{s^2-s-2} = \\frac{1}{(s+1)(s-2)} = \\frac{-1/3}{s+1} + \\frac{1/3}{s-2}$$\n  **零极点**：无有限零点，两个单实极点为 **$p_1=-1,\\ p_2=2$**（无穷远处有 2 个零点）。\n- **(b)** 三种可能的 ROC 及其冲激响应：\n  - **(i) 稳定**：ROC 须包含虚轴 $\\Rightarrow -1<\\mathrm{Re}\\{s\\}<2$（$-1$ 在左取 $+u(t)$，$2$ 在右取 $-u(-t)$）：\n    $$h(t) = -\\frac{1}{3}e^{-t}u(t) - \\frac{1}{3}e^{2t}u(-t)$$\n  - **(ii) 因果**：ROC 为最右极点右侧 $\\Rightarrow \\mathrm{Re}\\{s\\}>2$：\n    $$h(t) = \\left(-\\frac{1}{3}e^{-t} + \\frac{1}{3}e^{2t}\\right)u(t)$$\n  - **(iii) 既不稳定也不因果**：ROC 为最左极点左侧 $\\Rightarrow \\mathrm{Re}\\{s\\}<-1$（不含虚轴且非右半平面）：\n    $$h(t) = \\left(\\frac{1}{3}e^{-t} - \\frac{1}{3}e^{2t}\\right)u(-t)$$\n\n**习题 9.40**\n\n特征多项式分解：$s^3+6s^2+11s+6 = (s+1)(s+2)(s+3)$。\n- **(a) 零状态响应**：$X(s)=\\dfrac{1}{s+4}$，故：\n  $$Y_{zs}(s) = \\frac{1}{(s+1)(s+2)(s+3)(s+4)} = \\frac{k_1}{s+1}+\\frac{k_2}{s+2}+\\frac{k_3}{s+3}+\\frac{k_4}{s+4}$$\n  逐点求系数：$k_1=\\frac{1}{1\\cdot 2\\cdot 3}=\\frac{1}{6}$，$k_2=\\frac{1}{(-1)\\cdot 1\\cdot 2}=-\\frac{1}{2}$，$k_3=\\frac{1}{(-2)(-1)\\cdot 1}=\\frac{1}{2}$，$k_4=\\frac{1}{(-3)(-2)(-1)}=-\\frac{1}{6}$。\n  反变换得：\n  $$y_{zs}(t) = \\left(\\frac{1}{6}e^{-t} - \\frac{1}{2}e^{-2t} + \\frac{1}{2}e^{-3t} - \\frac{1}{6}e^{-4t}\\right)u(t)$$\n- **(b) 零输入响应**：方程两边取单边拉氏变换（$X(s)=0$）：\n  $$\\big[s^3Y-s^2y(0^-)-sy'(0^-)-y''(0^-)\\big]+6\\big[s^2Y-sy(0^-)-y'(0^-)\\big]+11\\big[sY-y(0^-)\\big]+6Y=0$$\n  代入 $y(0^-)=1,\\ y'(0^-)=-1,\\ y''(0^-)=1$，把常数移至右边：\n  $$(s^3+6s^2+11s+6)Y_{zi}(s) = (s^2-s+1)+(6s-6)+11 = s^2+5s+6 = (s+2)(s+3)$$\n  巧合公因子相消：\n  $$Y_{zi}(s) = \\frac{(s+2)(s+3)}{(s+1)(s+2)(s+3)} = \\frac{1}{s+1} \\implies y_{zi}(t) = e^{-t}\\quad (t>0^-)$$\n  （校验：$y_{zi}(t)=e^{-t}$ 恰好满足 $y(0)=1, y'(0)=-1, y''(0)=1$ 且满足齐次方程！）\n- **(c) 完全响应**（$t>0^-$）：\n  $$y(t) = y_{zi}(t) + y_{zs}(t) = \\left(\\frac{7}{6}e^{-t} - \\frac{1}{2}e^{-2t} + \\frac{1}{2}e^{-3t} - \\frac{1}{6}e^{-4t}\\right)u(t)$$"
+            },
+            {
+              "id": "ss_ch05_ex09",
+              "source_type": "textbook",
+              "source_label": "奥本海姆2e 习题9.21（PDF p485，去年第3题原题型）：拉普拉斯正变换与收敛域",
+              "relevance": "suspected_exam",
+              "linked_kp_ids": [
+                "ss_ch05_kp01",
+                "ss_ch05_kp02",
+                "ss_ch05_kp04"
+              ],
+              "question_md": "确定下列时间函数的双边拉普拉斯变换 $X(s)$ 及相应的收敛域（ROC）（精选自课本 **9.21**，书 p463）：\n- (a) $x(t) = e^{-2t}u(t) + e^{-3t}u(t)$\n- (b) $x(t) = e^{-4t}u(t) + e^{-5t}(\\sin 5t)u(t)$\n- (c) $x(t) = e^{2t}u(-t) + e^{3t}u(-t)$\n- (d) $x(t) = t e^{-2|t|}$\n- (g) $x(t) = \\begin{cases}1, & 0\\le t\\le 1 \\\\ 0, & \\text{其他}\\end{cases}$\n- (i) $x(t) = \\delta(t) + u(t)$\n- (j) $x(t) = \\delta(3t) + u(3t)$",
+              "hint_md": "注意左边项 $e^{at}u(-t)\\leftrightarrow\\frac{-1}{s-a}\\ (\\mathrm{Re}\\{s\\}<a)$；(d) 拆成 $t>0$ 和 $t<0$ 两段用 $s$ 域微分；(j) 别漏冲激展缩系数 $\\delta(3t)=\\frac{1}{3}\\delta(t)$，而阶跃 $u(3t)=u(t)$ 无缩放系数！",
+              "solution_md": "- **(a)** 右边信号之和，ROC 取交集 $\\max(-2,-3)=-2$：\n  $$X(s) = \\frac{1}{s+2} + \\frac{1}{s+3} = \\frac{2s+5}{(s+2)(s+3)},\\qquad \\mathrm{Re}\\{s\\}>-2$$\n- **(b)** 右边信号之和，ROC 取交集 $\\max(-4,-5)=-4$：\n  $$X(s) = \\frac{1}{s+4} + \\frac{5}{(s+5)^2+25},\\qquad \\mathrm{Re}\\{s\\}>-4$$\n- **(c)** 左边信号之和（两项均带负号），ROC 取交集 $\\min(2,3)=2$：\n  $$X(s) = -\\frac{1}{s-2} - \\frac{1}{s-3} = \\frac{-(2s-5)}{(s-2)(s-3)},\\qquad \\mathrm{Re}\\{s\\}<2$$\n- **(d)** 拆分为右半部 $t e^{-2t}u(t)$ 与左半部 $t e^{2t}u(-t)$：\n  - $t e^{-2t}u(t) \\leftrightarrow \\dfrac{1}{(s+2)^2},\\quad \\mathrm{Re}\\{s\\}>-2$；\n  - $t e^{2t}u(-t) = -\\big(-t e^{2t}u(-t)\\big) \\leftrightarrow -\\dfrac{1}{(s-2)^2},\\quad \\mathrm{Re}\\{s\\}<2$。\n  合并得：\n  $$X(s) = \\frac{1}{(s+2)^2} - \\frac{1}{(s-2)^2} = \\frac{-8s}{(s^2-4)^2},\\qquad -2<\\mathrm{Re}\\{s\\}<2$$\n- **(g)** 有限长矩形脉冲（全 $s$ 平面收敛）：\n  $$X(s) = \\int_0^1 e^{-st}\\mathrm{d}t = \\frac{1-e^{-s}}{s},\\qquad \\text{全 }s\\text{ 平面}$$\n  （注：$s=0$ 为可去奇点，极限值 $X(0)=1$。）\n- **(i)** $\\delta(t)$ 为全平面，$u(t)$ 为 $\\mathrm{Re}\\{s\\}>0$，交集为 $\\mathrm{Re}\\{s\\}>0$：\n  $$X(s) = 1 + \\frac{1}{s} = \\frac{s+1}{s},\\qquad \\mathrm{Re}\\{s\\}>0$$\n- **(j)** 利用展缩性 $\\delta(3t)=\\frac{1}{3}\\delta(t)$、$u(3t)=u(t)$：\n  $$X(s) = \\frac{1}{3} + \\frac{1}{s} = \\frac{s+3}{3s},\\qquad \\mathrm{Re}\\{s\\}>0$$"
             }
           ],
           "excluded_audit": [
@@ -2132,9 +2027,9 @@
                 "基础"
               ],
               "source_ref": "Class37 p1-p46; Class43 p3-p4",
-              "priority_reason": "整个离散 z 域分析的地基，所有差分方程求解、系统函数与反变换都依赖这组变换对（课件统一记号为 x[k], u[k]）。",
+              "priority_reason": "【命中去年期末第3题】整个离散 z 域分析的地基，所有差分方程求解、系统函数与反变换都依赖这组变换对（课件统一记号为 x[k], u[k]）。",
               "summary": "单边 z 变换对 $k\\ge 0$ 求和：$X(z)=\\sum_{k=0}^{\\infty}x[k]z^{-k}$，其收敛域（ROC）为圆外区域 $|z|>R_x$（不含任何极点）。牢记指数、阶跃、斜坡与正弦类序列的变换对（含 $z^{-1}$ 与正幂 $z$ 两种等价形式）。",
-              "details_md": "1. **单边 z 变换定义**：\n   $$X(z) = \\mathcal{Z}\\{x[k]\\} = \\sum_{k=0}^{\\infty} x[k]z^{-k},\\qquad |z| > R_x$$\n   - 反变换定义（了解）：$x[k] = \\frac{1}{2\\pi j}\\oint_C X(z)z^{k-1}\\mathrm{d}z$，其中围线 $C$ 位于收敛域内并逆时针环绕原点。\n2. **常见序列单边 z 变换对（Class43 p4，跟课件记号 `[k]`）**：\n\n| 序列 $x[k]$ | $z^{-1}$ 形式 | $z$ 正幂形式 | 收敛域 ROC |\n|---|---|---|---|\n| $\\delta[k]$ | $1$ | $1$ | $|z|\\ge 0$ |\n| $u[k]$ | $\\dfrac{1}{1-z^{-1}}$ | $\\dfrac{z}{z-1}$ | $|z|>1$ |\n| $ku[k]$ | $\\dfrac{z^{-1}}{(1-z^{-1})^2}$ | $\\dfrac{z}{(z-1)^2}$ | $|z|>1$ |\n| $a^k u[k]$ | $\\dfrac{1}{1-az^{-1}}$ | $\\dfrac{z}{z-a}$ | $|z|>|a|$ |\n| $ka^k u[k]$ | $\\dfrac{az^{-1}}{(1-az^{-1})^2}$ | $\\dfrac{az}{(z-a)^2}$ | $|z|>|a|$ |\n| $e^{j\\Omega_0 k}u[k]$ | $\\dfrac{1}{1-e^{j\\Omega_0}z^{-1}}$ | $\\dfrac{z}{z-e^{j\\Omega_0}}$ | $|z|>1$ |\n| $e^{(\\alpha+j\\Omega_0)k}u[k]$ | $\\dfrac{1}{1-e^{(\\alpha+j\\Omega_0)}z^{-1}}$ | $\\dfrac{z}{z-e^{(\\alpha+j\\Omega_0)}}$ | $|z|>e^{\\alpha}$ |\n| $\\cos(\\Omega_0 k)u[k]$ | $\\dfrac{1-\\cos(\\Omega_0)z^{-1}}{1-2\\cos(\\Omega_0)z^{-1}+z^{-2}}$ | $\\dfrac{z^2-\\cos(\\Omega_0)z}{z^2-2\\cos(\\Omega_0)z+1}$ | $|z|>1$ |\n| $\\sin(\\Omega_0 k)u[k]$ | $\\dfrac{\\sin(\\Omega_0)z^{-1}}{1-2\\cos(\\Omega_0)z^{-1}+z^{-2}}$ | $\\dfrac{\\sin(\\Omega_0)z}{z^2-2\\cos(\\Omega_0)z+1}$ | $|z|>1$ |\n\n3. **核心结论（Class37 p46）**：\n   - 只有 $X(z)$ 的代数表达式**连同收敛域 ROC 一起**，才能唯一确定原序列 $x[k]$；\n   - ROC 是以原点为中心的圆环区域，且**不包含任何极点**。",
+              "details_md": "1. **单边 z 变换定义**：\n   $$X(z) = \\mathcal{Z}\\{x[k]\\} = \\sum_{k=0}^{\\infty} x[k]z^{-k},\\qquad |z| > R_x$$\n   - 反变换定义（了解）：$x[k] = \\frac{1}{2\\pi j}\\oint_C X(z)z^{k-1}\\mathrm{d}z$，其中围线 $C$ 位于收敛域内并逆时针环绕原点。\n2. **常见序列单边 z 变换对（Class43 p4，跟课件记号 `[k]`）**：\n\n| 序列 $x[k]$ | $z^{-1}$ 形式 | $z$ 正幂形式 | 收敛域 ROC |\n|---|---|---|---|\n| $\\delta[k]$ | $1$ | $1$ | $|z|\\ge 0$ |\n| $u[k]$ | $\\dfrac{1}{1-z^{-1}}$ | $\\dfrac{z}{z-1}$ | $|z|>1$ |\n| $ku[k]$ | $\\dfrac{z^{-1}}{(1-z^{-1})^2}$ | $\\dfrac{z}{(z-1)^2}$ | $|z|>1$ |\n| $a^k u[k]$ | $\\dfrac{1}{1-az^{-1}}$ | $\\dfrac{z}{z-a}$ | $|z|>|a|$ |\n| $ka^k u[k]$ | $\\dfrac{az^{-1}}{(1-az^{-1})^2}$ | $\\dfrac{az}{(z-a)^2}$ | $|z|>|a|$ |\n| $(k+1)a^k u[k]$ | $\\dfrac{1}{(1-az^{-1})^2}$ | $\\dfrac{z^2}{(z-a)^2}$ | $|z|>|a|$ |\n| $e^{j\\Omega_0 k}u[k]$ | $\\dfrac{1}{1-e^{j\\Omega_0}z^{-1}}$ | $\\dfrac{z}{z-e^{j\\Omega_0}}$ | $|z|>1$ |\n| $e^{(\\alpha+j\\Omega_0)k}u[k]$ | $\\dfrac{1}{1-e^{(\\alpha+j\\Omega_0)}z^{-1}}$ | $\\dfrac{z}{z-e^{(\\alpha+j\\Omega_0)}}$ | $|z|>e^{\\alpha}$ |\n| $\\cos(\\Omega_0 k)u[k]$ | $\\dfrac{1-\\cos(\\Omega_0)z^{-1}}{1-2\\cos(\\Omega_0)z^{-1}+z^{-2}}$ | $\\dfrac{z^2-\\cos(\\Omega_0)z}{z^2-2\\cos(\\Omega_0)z+1}$ | $|z|>1$ |\n| $\\sin(\\Omega_0 k)u[k]$ | $\\dfrac{\\sin(\\Omega_0)z^{-1}}{1-2\\cos(\\Omega_0)z^{-1}+z^{-2}}$ | $\\dfrac{\\sin(\\Omega_0)z}{z^2-2\\cos(\\Omega_0)z+1}$ | $|z|>1$ |\n\n3. **核心结论（Class37 p46）**：\n   - 只有 $X(z)$ 的代数表达式**连同收敛域 ROC 一起**，才能唯一确定原序列 $x[k]$；\n   - ROC 是以原点为中心的圆环区域，且**不包含任何极点**。\n4. **S 平面 → Z 平面映射速查（笔记 p61）**：\n   由 $z = e^{sT} = r e^{\\mathrm{j}\\omega}$（$s = \\sigma + \\mathrm{j}\\Omega$）：\n   - 虚轴 $\\sigma = 0 \\to$ 单位圆 $|z| = 1$（频率响应 $H(e^{\\mathrm{j}\\omega}) = H(z)\\big|_{z=e^{\\mathrm{j}\\omega}}$）；\n   - 左半 $s$ 平面 $\\sigma < 0 \\to$ 单位圆内 $|z| < 1$；\n   - 右半 $s$ 平面 $\\sigma > 0 \\to$ 单位圆外 $|z| > 1$（直观打通因果稳定判据：连续 $\\mathrm{Re}(s)<0 \\iff$ 离散 $|z|<1$）。",
               "derivation_md": "对单边指数序列 $x[k]=a^k u[k]$，利用等比级数求和：\n$$X(z) = \\sum_{k=0}^{\\infty} a^k z^{-k} = \\sum_{k=0}^{\\infty}(az^{-1})^k = \\frac{1}{1-az^{-1}} = \\frac{z}{z-a}$$\n收敛条件为公比 $|az^{-1}|<1 \\iff |z|>|a|$。再结合 $z$ 域微分性质 $-z\\frac{\\mathrm{d}}{\\mathrm{d}z}$ 即可立刻推出 $ka^k u[k] \\leftrightarrow \\frac{az}{(z-a)^2}$。",
               "key_formulas": [
                 {
@@ -2159,9 +2054,9 @@
                 "必考"
               ],
               "source_ref": "Class38 p1-p50; Class41 p13; Class43 p5",
-              "priority_reason": "解含非零初始条件的差分方程时，单边 z 变换的右移/左移公式直接决定了零输入响应是否正确，是计算大题第一步。",
+              "priority_reason": "【命中去年期末第3题】解含非零初始条件的差分方程时，单边 z 变换的右移/左移公式直接决定了零输入响应是否正确，是计算大题第一步。",
               "summary": "重点掌握单边 z 变换**移位性质（带初值项！）**、卷积定理、$z$ 域微分（乘 $k$）、求和性质，以及初值定理与终值定理（及终值定理适用条件：$(z-1)X(z)$ 的 ROC 含单位圆）。",
-              "details_md": "| 性质 | 时域序列 | 单边 z 变换 | 收敛域 / 条件 |\n|---|---|---|---|\n| 线性 | $ax_1[k]+bx_2[k]$ | $aX_1(z)+bX_2(z)$ | $|z|>\\max(R_{x1},R_{x2})$ |\n| **因果右移** | $x[k-m]u[k-m]$ | $z^{-m}X(z)$ | $|z|>R_x$ |\n| **一般右移（解差分方程高频！）** | $x[k-m]$ ($m\\ge 1$) | $z^{-m}X(z)+\\sum_{r=1}^{m}x[-r]z^{r-m}$ | 含初值 $x[-1],\\dots,x[-m]$ |\n| **一般左移（超前）** | $x[k+m]$ ($m\\ge 1$) | $z^{m}X(z)-\\sum_{r=0}^{m-1}x[r]z^{m-r}$ | 含初值 $x[0],\\dots,x[m-1]$ |\n| 卷积 | $x_1[k]u[k]*x_2[k]u[k]$ | $X_1(z)X_2(z)$ | $|z|>\\max(R_{x1},R_{x2})$ |\n| 累加求和 | $\\sum_{i=0}^{k}x[i]$ | $\\dfrac{1}{1-z^{-1}}X(z)$ | $|z|>\\max(R_x,1)$ |\n| 指数加权 | $a^k x[k]u[k]$ | $X(z/a)$ | $|z|>|a|R_x$ |\n| $z$ 域微分 | $kx[k]$ | $-z\\dfrac{\\mathrm{d}X(z)}{\\mathrm{d}z}$ | $|z|>R_x$ |\n| 初值定理 | $x[0]$ | $\\lim_{z\\to\\infty} X(z)$ | 因果序列 |\n| 终值定理 | $x[+\\infty]$ | $\\lim_{z\\to 1}(z-1)X(z)$ | $(z-1)X(z)$ 的 ROC **包含单位圆** |\n\n- **移位展开速查（最常用 $m=1,2$）**：\n  - 右移：$\\mathcal{Z}\\{y[k-1]\\} = z^{-1}Y(z) + y[-1]$；$\\mathcal{Z}\\{y[k-2]\\} = z^{-2}Y(z) + z^{-1}y[-1] + y[-2]$。\n  - 左移：$\\mathcal{Z}\\{y[k+1]\\} = zY(z) - zy[0]$；$\\mathcal{Z}\\{y[k+2]\\} = z^2Y(z) - z^2y[0] - zy[1]$。\n- **终值定理条件提醒（Class43 p41）**：若 $(z-1)X(z)$ 在单位圆上或单位圆外仍有极点（如 $\\frac{z}{z+1}$ 对应 $(-1)^k u[k]$ 在 $z=-1$ 有极点），则**终值不存在**，不能直接代 $z=1$。",
+              "details_md": "| 性质 | 时域序列 | 单边 z 变换 | 收敛域 / 条件 |\n|---|---|---|---|\n| 线性 | $ax_1[k]+bx_2[k]$ | $aX_1(z)+bX_2(z)$ | $|z|>\\max(R_{x1},R_{x2})$ |\n| **因果右移** | $x[k-m]u[k-m]$ | $z^{-m}X(z)$ | $|z|>R_x$ |\n| **一般右移（解差分方程高频！）** | $x[k-m]$ ($m\\ge 1$) | $z^{-m}X(z)+\\sum_{r=1}^{m}x[-r]z^{r-m}$ | 含初值 $x[-1],\\dots,x[-m]$ |\n| **一般左移（超前）** | $x[k+m]$ ($m\\ge 1$) | $z^{m}X(z)-\\sum_{r=0}^{m-1}x[r]z^{m-r}$ | 含初值 $x[0],\\dots,x[m-1]$ |\n| 卷积 | $x_1[k]u[k]*x_2[k]u[k]$ | $X_1(z)X_2(z)$ | $|z|>\\max(R_{x1},R_{x2})$ |\n| 累加求和 | $\\sum_{i=0}^{k}x[i]$ | $\\dfrac{1}{1-z^{-1}}X(z)$ | $|z|>\\max(R_x,1)$ |\n| 指数加权 | $a^k x[k]u[k]$ | $X(z/a)$ | $|z|>|a|R_x$ |\n| $z$ 域微分 | $kx[k]$ | $-z\\dfrac{\\mathrm{d}X(z)}{\\mathrm{d}z}$ | $|z|>R_x$ |\n| 初值定理 | $x[0]$ | $\\lim_{z\\to\\infty} X(z)$ | 因果序列 |\n| 终值定理 | $x[+\\infty]$ | $\\lim_{z\\to 1}(z-1)X(z)$ | $(z-1)X(z)$ 的 ROC **包含单位圆** |\n\n- **移位展开速查（最常用 $m=1,2$）**：\n  - 右移：$\\mathcal{Z}\\{y[k-1]\\} = z^{-1}Y(z) + y[-1]$；$\\mathcal{Z}\\{y[k-2]\\} = z^{-2}Y(z) + z^{-1}y[-1] + y[-2]$。\n  - 左移：$\\mathcal{Z}\\{y[k+1]\\} = zY(z) - zy[0]$；$\\mathcal{Z}\\{y[k+2]\\} = z^2Y(z) - z^2y[0] - zy[1]$。\n- **终值定理条件提醒（Class43 p41）**：若 $(z-1)X(z)$ 在单位圆上或单位圆外仍有极点（如 $\\frac{z}{z+1}$ 对应 $(-1)^k u[k]$ 在 $z=-1$ 有极点），则**终值不存在**，不能直接代 $z=1$。\n- **单边 vs 双边移序特性陷阱辨析（笔记 p68–69）**：\n  - 区分「整体平移后的因果序列 $f[n-k]u[n-k]$」与「双边序列平移后再截断 $f[n-k]u[n]$」：前者 $n\\ge 0$ 区间内有效样本未增减，无论单边还是双边右移均为 $z^{-k}F(z)$（不额外加负时刻初值）；后者右移会把原 $n<0$ 样本移入 $n\\ge 0$，故须加上 $\\sum_{i=1}^{k} f[-i]z^{-k+i}$；\n  - 左移 $f[n+k]u[n]$ 会丢失 $0\\sim k-1$ 样本，须减去 $\\sum_{i=0}^{k-1} f[i]z^{k-i}$。\n  - **口诀**：以 $n\\ge 0$ 区间内有效样本是否增减作为唯一判定条件。",
               "derivation_md": "**右移公式推导**（$m=1$）：\n$$\\mathcal{Z}\\{x[k-1]\\} = \\sum_{k=0}^{\\infty}x[k-1]z^{-k} = x[-1] + \\sum_{k=1}^{\\infty}x[k-1]z^{-k} \\xlongequal{r=k-1} x[-1] + z^{-1}\\sum_{r=0}^{\\infty}x[r]z^{-r} = z^{-1}X(z) + x[-1]$$\n**左移公式推导**（$m=1$）：\n$$\\mathcal{Z}\\{x[k+1]\\} = \\sum_{k=0}^{\\infty}x[k+1]z^{-k} \\xlongequal{r=k+1} z\\sum_{r=1}^{\\infty}x[r]z^{-r} = z\\big(X(z)-x[0]\\big) = zX(z) - zx[0]$$",
               "key_formulas": [
                 {
@@ -2191,9 +2086,9 @@
                 "必考"
               ],
               "source_ref": "Class39 p1-p30; Class43 p6",
-              "priority_reason": "期末每道 z 域计算大题最后都要做 z 反变换，部分分式展开法是绝对主力，长除法用来验算或求前几项样值非常顺手。",
+              "priority_reason": "【命中去年期末第3题】期末每道 z 域计算大题最后都要做 z 反变换，部分分式展开法是绝对主力，长除法用来验算或求前几项样值非常顺手。",
               "summary": "有理分式求逆变换首选**部分分式展开法**（可用 $X(z)/z$ 展开为正幂，也可直接用 $z^{-1}$ 形式展开，后者往往更快！）；**长除法（幂级数展开）**适合求前几项 $x[0],x[1],x[2]$；**留数法**做了解，适合高阶重极点或概念补充。",
-              "details_md": "1. **部分分式展开法（主力方法）**：\n   - **写法 A（正幂 $X(z)/z$ 法）**：当 $X(z)$ 分子至少含一个因子 $z$ 时，先对 $\\dfrac{X(z)}{z}$ 展开：\n     $$\\frac{X(z)}{z} = \\frac{A_1}{z-p_1} + \\frac{A_2}{z-p_2} + \\dots \\implies X(z) = \\frac{A_1 z}{z-p_1} + \\frac{A_2 z}{z-p_2} + \\dots$$\n     对单极点 $p_i$，系数 $A_i = \\left.(z-p_i)\\frac{X(z)}{z}\\right|_{z=p_i}$，反变换即 $\\sum_i A_i p_i^k u[k]$。\n   - **写法 B（$z^{-1}$ 多项式法，推荐！）**：直接将分子分母写成 $z^{-1}$ 多项式（若分子次数 $\\ge$ 分母次数，先长除出常数/延时项 $\\delta[k-m]$），然后按因子 $(1-p_i z^{-1})$ 展开：\n     $$X(z) = \\frac{C_1}{1-p_1 z^{-1}} + \\frac{C_2}{1-p_2 z^{-1}} + \\dots \\implies x[k] = \\sum_i C_i p_i^k u[k]$$\n     （对单极点直接令 $z^{-1} = 1/p_i$ 遮盖求系数即可。）\n2. **长除法（幂级数展开法）**：\n   - **因果/右边序列（$|z|>R_x$）**：分子分母均按 **$z^{-1}$ 升幂**（即 $z$ 降幂）排列做多项式长除，得到 $X(z)=x[0]+x[1]z^{-1}+x[2]z^{-2}+\\cdots$，直接读出前几项系数。\n   - 例如：$X(z)=\\frac{1}{1-0.5z^{-1}}=1+0.5z^{-1}+0.25z^{-2}+\\cdots \\Rightarrow x[k]=\\{1,0.5,0.25,\\dots\\}$。\n   - **反因果/左边序列（$|z|<R_x$）**：按 **$z$ 升幂**排列做长除，得到负下标项 $x[-1]z+x[-2]z^2+\\cdots$。\n3. **留数计算法（了解）**：\n   $$x[k] = \\frac{1}{2\\pi j}\\oint_C X(z)z^{k-1}\\mathrm{d}z = \\sum_{i}\\mathrm{Res}_{z=p_i}\\big[X(z)z^{k-1}\\big]$$\n   - 单极点：$(z-p_i)X(z)z^{k-1}\\big|_{z=p_i}$；\n   - $n$ 阶重极点：$\\frac{1}{(n-1)!}\\left[\\frac{\\mathrm{d}^{n-1}}{\\mathrm{d}z^{n-1}}(z-p_i)^n X(z)z^{k-1}\\right]_{z=p_i}$。\n   *注：当 $k=0$ 时原点 $z=0$ 可能引入额外极点，留数法须单独检查 $z=0$。*",
+              "details_md": "1. **部分分式展开法（主力方法）**：\n   - **写法 A（正幂 $X(z)/z$ 法）**：当 $X(z)$ 分子至少含一个因子 $z$ 时，先对 $\\dfrac{X(z)}{z}$ 展开：\n     $$\\frac{X(z)}{z} = \\frac{A_1}{z-p_1} + \\frac{A_2}{z-p_2} + \\dots \\implies X(z) = \\frac{A_1 z}{z-p_1} + \\frac{A_2 z}{z-p_2} + \\dots$$\n     对单极点 $p_i$，系数 $A_i = \\left.(z-p_i)\\frac{X(z)}{z}\\right|_{z=p_i}$，反变换即 $\\sum_i A_i p_i^k u[k]$。\n   - **写法 B（$z^{-1}$ 多项式法，推荐！）**：直接将分子分母写成 $z^{-1}$ 多项式（若分子次数 $\\ge$ 分母次数，先长除出常数/延时项 $\\delta[k-m]$），然后按因子 $(1-p_i z^{-1})$ 展开：\n     $$X(z) = \\frac{C_1}{1-p_1 z^{-1}} + \\frac{C_2}{1-p_2 z^{-1}} + \\dots \\implies x[k] = \\sum_i C_i p_i^k u[k]$$\n     （对单极点直接令 $z^{-1} = 1/p_i$ 遮盖求系数即可。）\n     - **二阶实因子展开提示**（用于并联型分解与共轭复极点）：若分母含不可拆实的二阶因子 $1+c_1 z^{-1}+c_2 z^{-2}$，对应分子设为 $C+Bz^{-1}$，通分后按幂次比较系数求解。\n2. **长除法（幂级数展开法）**：\n   - **因果/右边序列（$|z|>R_x$）**：分子分母均按 **$z^{-1}$ 升幂**（即 $z$ 降幂）排列做多项式长除，得到 $X(z)=x[0]+x[1]z^{-1}+x[2]z^{-2}+\\cdots$，直接读出前几项系数。\n   - 例如：$X(z)=\\frac{1}{1-0.5z^{-1}}=1+0.5z^{-1}+0.25z^{-2}+\\cdots \\Rightarrow x[k]=\\{1,0.5,0.25,\\dots\\}$。\n   - **反因果/左边序列（$|z|<R_x$）**：按 **$z$ 升幂**排列做长除，得到负下标项 $x[-1]z+x[-2]z^2+\\cdots$。\n3. **留数计算法（了解）**：\n   $$x[k] = \\frac{1}{2\\pi j}\\oint_C X(z)z^{k-1}\\mathrm{d}z = \\sum_{i}\\mathrm{Res}_{z=p_i}\\big[X(z)z^{k-1}\\big]$$\n   - 单极点：$(z-p_i)X(z)z^{k-1}\\big|_{z=p_i}$；\n   - $n$ 阶重极点：$\\frac{1}{(n-1)!}\\left[\\frac{\\mathrm{d}^{n-1}}{\\mathrm{d}z^{n-1}}(z-p_i)^n X(z)z^{k-1}\\right]_{z=p_i}$。\n   *注：当 $k=0$ 时原点 $z=0$ 可能引入额外极点，留数法须单独检查 $z=0$。*",
               "derivation_md": "利用**留数法与部分分式展开的等价性**：对于单极点因果序列 $X(z)=\\frac{A z}{z-p}$，有 $X(z)z^{k-1}=\\frac{A z^k}{z-p}$。当 $k\\ge 0$ 时唯一极点为 $z=p$，其留数正是 $A p^k$，即 $x[k]=Ap^k u[k]$。",
               "key_formulas": [
                 {
@@ -2206,16 +2101,17 @@
             {
               "id": "ss_ch06_kp04",
               "title": "双边 z 变换与收敛域（ROC）判定规则",
-              "tier": "A",
+              "tier": "S",
               "tags": [
                 "概念",
                 "方法",
+                "必考",
                 "易错"
               ],
               "source_ref": "Class39 p31-p60; Class43 p7",
-              "priority_reason": "双边 z 变换与 ROC 是奥本海姆课本（如 10.35）和课件（Class43 p44）的常考题型：同一个 $X(z)$ 在不同 ROC 下反变换结果完全不同。",
+              "priority_reason": "【命中去年期末第3/7题】双边 z 变换与 ROC 是去年第 3 题逆变换与第 7 题按 ROC 判因果/稳定的核心，由 A 级升为 S 级。",
               "summary": "双边 z 变换对 $k\\in(-\\infty,+\\infty)$ 求和，其 ROC 随序列支撑集分为四类：**有限长**（几乎全平面）、**右边序列**（圆外）、**左边序列**（圆内）、**双边序列**（圆环）。牢记反因果基准对 $-b^k u[-k-1] \\leftrightarrow \\frac{1}{1-bz^{-1}}=\\frac{z}{z-b},\\ |z|<|b|$。",
-              "details_md": "1. **定义**：$X(z) = \\sum_{k=-\\infty}^{\\infty} x[k]z^{-k}$。\n2. **四类序列的 ROC 规律（Class43 p7）**：\n   - **有限长序列**（$N_1\\le k\\le N_2$）：ROC 至少为 $0<|z|<\\infty$（若 $N_1\\ge 0$ 还包含 $\\infty$；若 $N_2\\le 0$ 还包含 $0$）。\n   - **右边序列**（$k\\ge N_1$）：ROC 为圆外 $|z|>R_{x-}$（若 $N_1<0$ 则不含 $\\infty$，即 $R_{x-}<|z|<\\infty$）。\n   - **左边序列**（$k\\le N_2$）：ROC 为圆内 $|z|<R_{x+}$（若 $N_2>0$ 则不含 $0$，即 $0<|z|<R_{x+}$）。\n   - **双边序列**：ROC 为圆环 $R_{x-}<|z|<R_{x+}$（若 $R_{x-}\\ge R_{x+}$ 则 $z$ 变换**不存在**）。\n3. **双边反变换必背对（反因果符号别忘负号！）**：\n   $$a^k u[k] \\xleftrightarrow{\\mathcal{Z}} \\frac{1}{1-az^{-1}} = \\frac{z}{z-a},\\quad |z|>|a|$$\n   $$-b^k u[-k-1] \\xleftrightarrow{\\mathcal{Z}} \\frac{1}{1-bz^{-1}} = \\frac{z}{z-b},\\quad |z|<|b|$$\n   **判定口诀**：某一项极点为 $p$，若给定的 ROC 在圆外（$|z|>|p|$）→ 取**右边因果项** $p^k u[k]$；若 ROC 在圆内（$|z|<|p|$）→ 取**左边反因果项** $-p^k u[-k-1]$。\n\n![右边序列 z 变换圆外收敛域（Class39 p45）](assets/ch06/kp04_zroc_right.png)\n![左边序列 z 变换圆内收敛域（Class39 p48）](assets/ch06/kp04_zroc_left.png)\n![双边序列 z 变换圆环收敛域（Class39 p51）](assets/ch06/kp04_zroc_ring.png)",
+              "details_md": "1. **定义**：$X(z) = \\sum_{k=-\\infty}^{\\infty} x[k]z^{-k}$。\n2. **四类序列的 ROC 规律（Class43 p7）**：\n   - **有限长序列**（$N_1\\le k\\le N_2$）：ROC 至少为 $0<|z|<\\infty$（若 $N_1\\ge 0$ 还包含 $\\infty$；若 $N_2\\le 0$ 还包含 $0$）。\n   - **右边序列**（$k\\ge N_1$）：ROC 为圆外 $|z|>R_{x-}$（若 $N_1<0$ 则不含 $\\infty$，即 $R_{x-}<|z|<\\infty$）。\n   - **左边序列**（$k\\le N_2$）：ROC 为圆内 $|z|<R_{x+}$（若 $N_2>0$ 则不含 $0$，即 $0<|z|<R_{x+}$）。\n   - **双边序列**：ROC 为圆环 $R_{x-}<|z|<R_{x+}$（若 $R_{x-}\\ge R_{x+}$ 则 $z$ 变换**不存在**）。\n3. **双边反变换必背对（反因果符号别忘负号！）**：\n   $$a^k u[k] \\xleftrightarrow{\\mathcal{Z}} \\frac{1}{1-az^{-1}} = \\frac{z}{z-a},\\quad |z|>|a|$$\n   $$-b^k u[-k-1] \\xleftrightarrow{\\mathcal{Z}} \\frac{1}{1-bz^{-1}} = \\frac{z}{z-b},\\quad |z|<|b|$$\n   **判定口诀**：某一项极点为 $p$，若给定的 ROC 在圆外（$|z|>|p|$）→ 取**右边因果项** $p^k u[k]$；若 ROC 在圆内（$|z|<|p|$）→ 取**左边反因果项** $-p^k u[-k-1]$。\n4. **双边移位性质**：$x[k-m]\\leftrightarrow z^{-m}X(z)$（**无初值项**，对任意整数 $m$ 成立；ROC 与原 ROC 相同，至多在 $z=0$ 或 $z=\\infty$ 处增加或删去一点）。\n5. **时间反转性质（笔记 p68）**：$f[-n] \\leftrightarrow F(1/z)$，收敛域由 $R$ 变为 $1/R$（如 $|z|>|a| \\to |z|<1/|a|$）。由此可速推左边序列：$a^{-n}u[-n] \\leftrightarrow \\dfrac{1}{1-az}$、$a^{-n}u[-n-1] \\leftrightarrow -\\dfrac{z}{z-a^{-1}}$（$|z|<|a|^{-1}$）。\n\n![右边序列 z 变换圆外收敛域（Class39 p45）](assets/ch06/kp04_zroc_right.png)\n![左边序列 z 变换圆内收敛域（Class39 p48）](assets/ch06/kp04_zroc_left.png)\n![双边序列 z 变换圆环收敛域（Class39 p51）](assets/ch06/kp04_zroc_ring.png)",
               "derivation_md": "对左边序列 $x[k]=-b^k u[-k-1]$：\n$$X(z) = -\\sum_{k=-\\infty}^{-1} b^k z^{-k} \\xlongequal{m=-k} -\\sum_{m=1}^{\\infty}(b^{-1}z)^m = -\\frac{b^{-1}z}{1-b^{-1}z} = \\frac{z}{z-b} = \\frac{1}{1-bz^{-1}}$$\n收敛条件为 $|b^{-1}z|<1 \\iff |z|<|b|$。",
               "key_formulas": [
                 {
@@ -2235,9 +2131,9 @@
                 "必考"
               ],
               "source_ref": "Class40 p1-p49; Class43 p8-p9",
-              "priority_reason": "几乎每道综合计算大题都要先求 $H(z)$，再画零极点图、求 $h[k]$、判断稳定性或求频率响应 $H(e^{j\\Omega})$。",
+              "priority_reason": "【命中去年期末第7题】几乎每道综合计算大题都要先求 $H(z)$，再按 ROC 判因果与稳定、求 $h[k]$ 或求频率响应 $H(e^{j\\Omega})$。",
               "summary": "系统函数 $H(z)=\\frac{Y_{zs}(z)}{X(z)}=\\mathcal{Z}\\{h[k]\\}$。由**收敛域包含单位圆**判定 BIBO 稳定（对因果系统等价于**全部极点在单位圆 $|z|<1$ 内**）；对稳定系统令 $z=e^{j\\Omega}$ 即得系统频率响应 $H(e^{j\\Omega})$。",
-              "details_md": "1. **求系统函数 $H(z)$ 的三大途径（Class40 p11）**：\n   - 由单位脉冲响应：$H(z) = \\mathcal{Z}\\{h[k]\\}$；\n   - 由零状态输入输出：$H(z) = \\dfrac{Y_{zs}(z)}{X(z)}$；\n   - 由常系数线性差分方程 $\\sum_{i=0}^n a_i y[k-i] = \\sum_{j=0}^m b_j x[k-j]$：\n     $$H(z) = \\frac{Y_{zs}(z)}{X(z)} = \\frac{b_0 + b_1 z^{-1} + \\cdots + b_m z^{-m}}{a_0 + a_1 z^{-1} + \\cdots + a_n z^{-n}} = K\\frac{\\prod_{j=1}^m (z-z_j)}{\\prod_{i=1}^n (z-p_i)}$$\n2. **零极点分布与时域特性**：\n   - 极点位置决定自然响应模态 $p_i^k u[k]$：\n     - $|p_i|<1$：衰减（稳定）；$|p_i|=1$：等幅/振荡（临界稳定，注意单极点在单位圆上仍 BIBO 不稳定）；$|p_i|>1$：发散（不稳定）。\n     - 正实轴极点单调变化；负实轴极点正负交替；共轭复极点振荡（极角决定振荡频率 $\\Omega_0$）。\n3. **因果性与稳定性判据（高频必考）**：\n   - **因果性**：$h[k]=0\\,(k<0) \\iff$ ROC 为最外层极点之外 $|z|>|p_{\\max}|$（含 $\\infty$，即正幂写法分子次数 $\\le$ 分母次数）。\n   - **BIBO 稳定性**：$\\sum_{k=-\\infty}^{\\infty}|h[k]|<\\infty \\iff$ **$H(z)$ 的 ROC 包含单位圆 $|z|=1$**。\n   - **因果且稳定**：$H(z)$ 的**全部极点严格位于单位圆内**（$|p_i|<1$）。\n4. **频率响应 $H(e^{j\\Omega})$（仅对稳定系统成立！）**：\n   $$H(e^{j\\Omega}) = H(z)\\big|_{z=e^{j\\Omega}} = |H(e^{j\\Omega})|\\,e^{j\\varphi(\\Omega)}$$\n   几何解释：$|H(e^{j\\Omega})|=K\\frac{\\prod N_j}{\\prod D_i}$（零点向量模乘积 / 极点向量模乘积），相频为各零点向量角之和减极点向量角之和。单位圆上某处靠近极点出现**峰（通带）**，靠近零点出现**谷（阻带）**。\n\n![z 平面极点位置与时域序列形态总览（Class40 p32）](assets/ch06/kp05_z_pole_resp.png)\n![z 平面单位圆零极点向量几何求频响（Class40 p36）](assets/ch06/kp05_z_freq_geo.png)",
+              "details_md": "1. **求系统函数 $H(z)$ 的三大途径（Class40 p11）**：\n   - 由单位脉冲响应：$H(z) = \\mathcal{Z}\\{h[k]\\}$；\n   - 由零状态输入输出：$H(z) = \\dfrac{Y_{zs}(z)}{X(z)}$；\n   - 由常系数线性差分方程 $\\sum_{i=0}^n a_i y[k-i] = \\sum_{j=0}^m b_j x[k-j]$：\n     $$H(z) = \\frac{Y_{zs}(z)}{X(z)} = \\frac{b_0 + b_1 z^{-1} + \\cdots + b_m z^{-m}}{a_0 + a_1 z^{-1} + \\cdots + a_n z^{-n}} = K\\frac{\\prod_{j=1}^m (z-z_j)}{\\prod_{i=1}^n (z-p_i)}$$\n2. **零极点分布与时域特性**：\n   - 极点位置决定自然响应模态 $p_i^k u[k]$：\n     - $|p_i|<1$：衰减（稳定）；$|p_i|=1$：等幅/振荡（临界稳定，注意单极点在单位圆上仍 BIBO 不稳定）；$|p_i|>1$：发散（不稳定）。\n     - 正实轴极点单调变化；负实轴极点正负交替；共轭复极点振荡（极角决定振荡频率 $\\Omega_0$）。\n3. **因果性与稳定性判据（高频必考）**：\n   - **因果性**：$h[k]=0\\,(k<0) \\iff$ ROC 为最外层极点之外 $|z|>|p_{\\max}|$（含 $\\infty$，即正幂写法分子次数 $\\le$ 分母次数）。\n   - **BIBO 稳定性**：$\\sum_{k=-\\infty}^{\\infty}|h[k]|<\\infty \\iff$ **$H(z)$ 的 ROC 包含单位圆 $|z|=1$**。\n   - **因果且稳定**：$H(z)$ 的**全部极点严格位于单位圆内**（$|p_i|<1$）。\n4. **频率响应 $H(e^{j\\Omega})$（仅对稳定系统成立！）**：\n   $$H(e^{j\\Omega}) = H(z)\\big|_{z=e^{j\\Omega}} = |H(e^{j\\Omega})|\\,e^{j\\varphi(\\Omega)}$$\n   几何解释：$|H(e^{j\\Omega})|=K\\frac{\\prod N_j}{\\prod D_i}$（零点向量模乘积 / 极点向量模乘积），相频为各零点向量角之和减极点向量角之和。单位圆上某处靠近极点出现**峰（通带）**，靠近零点出现**谷（阻带）**。\n   - **零极点位置对幅频特性的定性影响表（笔记 p70）**：\n\n| 位置 | 极点靠近该位置 | 零点靠近该位置 |\n|---|---|---|\n| $z = 1$（$\\omega = 0$，低频） | **低通**（增强低频） | **高通 / 抑低频**（在单位圆上直流为零） |\n| $z = -1$（$\\omega = \\pi$，高频） | **高通**（增强高频） | **低通 / 抑高频**（在单位圆上高频为零） |\n| $z = e^{\\pm\\mathrm{j}\\omega_0}$ | **带通**（越近单位圆峰越尖锐） | **带阻**（在单位圆上 $\\omega_0$ 处幅度为零） |\n\n![z 平面极点位置与时域序列形态总览（Class40 p32）](assets/ch06/kp05_z_pole_resp.png)\n![z 平面单位圆零极点向量几何求频响（Class40 p36）](assets/ch06/kp05_z_freq_geo.png)",
               "derivation_md": "因为 DTFT 定义为 $H(e^{j\\Omega}) = \\sum_{k=-\\infty}^{\\infty} h[k]e^{-j\\Omega k}$，恰好等于 $H(z)=\\sum h[k]z^{-k}$ 在单位圆 $z=e^{j\\Omega}$ 上的取值。只有单位圆落入 $H(z)$ 的 ROC 内，该级数才绝对收敛，从而存在稳定的频率响应 $H(e^{j\\Omega})$。",
               "key_formulas": [
                 {
@@ -2262,9 +2158,9 @@
                 "必考"
               ],
               "source_ref": "Class41 p10-p23; Class43 p11",
-              "priority_reason": "期末计算大题最经典的模板题：给出二阶差分方程 + 初值 $y[-1], y[-2]$ + 输入 $x[k]$，要求分别求 $y_{zi}[k]$、$y_{zs}[k]$ 与全响应 $y[k]$。",
+              "priority_reason": "【命中去年期末第7题】期末计算大题最经典的模板题：给出二阶差分方程 + 初值 $y[-1], y[-2]$ + 输入 $x[k]$，要求分别求 $y_{zi}[k]$、$y_{zs}[k]$ 与全响应 $y[k]$。",
               "summary": "标准化四步法：① 方程两边取单边 $z$ 变换（代入移位初值项）；② 整理分离出 $Y(z)=Y_{zi}(z)+Y_{zs}(z)$；③ 对 $Y_{zi}(z)$ 与 $Y_{zs}(z)=H(z)X(z)$ 分别做部分分式展开；④ 反变换得到 $y_{zi}[k],\\ y_{zs}[k]$ 并相加得全响应 $y[k]$。",
-              "details_md": "以二阶因果差分方程 $y[k]+a_1 y[k-1]+a_2 y[k-2]=b_0 x[k]+b_1 x[k-1]$（初值 $y[-1], y[-2]$，输入因果故 $x[-1]=0$）为例：\n\n1. **两边取单边 z 变换**：\n   $$Y(z) + a_1\\big(z^{-1}Y(z)+y[-1]\\big) + a_2\\big(z^{-2}Y(z)+z^{-1}y[-1]+y[-2]\\big) = (b_0+b_1 z^{-1})X(z)$$\n2. **合并 $Y(z)$ 并拆分零输入/零状态**：\n   $$Y(z) = \\underbrace{\\frac{-a_1 y[-1]-a_2 z^{-1}y[-1]-a_2 y[-2]}{1+a_1 z^{-1}+a_2 z^{-2}}}_{Y_{zi}(z)} + \\underbrace{\\frac{b_0+b_1 z^{-1}}{1+a_1 z^{-1}+a_2 z^{-2}}X(z)}_{Y_{zs}(z)}$$\n   - 也可以先求系统函数 $H(z)=\\frac{b_0+b_1 z^{-1}}{1+a_1 z^{-1}+a_2 z^{-2}}$，则 $Y_{zs}(z)=H(z)X(z)$。\n3. **分别部分分式展开 + 反变换**：求出 $y_{zi}[k]$（$k\\ge 0$）和 $y_{zs}[k]$（$k\\ge 0$）。\n4. **全响应与快速验算**：$y[k]=y_{zi}[k]+y_{zs}[k]$。算完把 $k=0, 1$ 代回原差分方程核对两个数值，能立刻揪出正负号或通分失误！",
+              "details_md": "以二阶因果差分方程 $y[k]+a_1 y[k-1]+a_2 y[k-2]=b_0 x[k]+b_1 x[k-1]$（初值 $y[-1], y[-2]$，输入因果故 $x[-1]=0$）为例：\n\n1. **两边取单边 z 变换**：\n   $$Y(z) + a_1\\big(z^{-1}Y(z)+y[-1]\\big) + a_2\\big(z^{-2}Y(z)+z^{-1}y[-1]+y[-2]\\big) = (b_0+b_1 z^{-1})X(z)$$\n2. **合并 $Y(z)$ 并拆分零输入/零状态**：\n   $$Y(z) = \\underbrace{\\frac{-a_1 y[-1]-a_2 z^{-1}y[-1]-a_2 y[-2]}{1+a_1 z^{-1}+a_2 z^{-2}}}_{Y_{zi}(z)} + \\underbrace{\\frac{b_0+b_1 z^{-1}}{1+a_1 z^{-1}+a_2 z^{-2}}X(z)}_{Y_{zs}(z)}$$\n   - 也可以先求系统函数 $H(z)=\\frac{b_0+b_1 z^{-1}}{1+a_1 z^{-1}+a_2 z^{-2}}$，则 $Y_{zs}(z)=H(z)X(z)$。\n   - **零极点对消防错提醒**：即便 $H(z)$ 发生零极点对消（如简化为 $1$），只要初始状态非零，**零输入响应仍由原差分方程的特征极点决定，不会消失**。\n3. **分别部分分式展开 + 反变换**：求出 $y_{zi}[k]$（$k\\ge 0$）和 $y_{zs}[k]$（$k\\ge 0$）。\n4. **全响应与快速验算**：$y[k]=y_{zi}[k]+y_{zs}[k]$。算完把 $k=0, 1$ 代回原差分方程核对两个数值，能立刻揪出正负号或通分失误！\n5. **后向差分方程 vs 前向差分方程的 z 域全响应公式对照（笔记 p70–71）**：\n   - **后向差分** $\\sum_{i=0}^{n} a_i y[k-i] = \\sum_{l=0}^{m} b_l e[k-l]$：用**右移性质**，零输入代入初始条件 $y[-1],\\dots,y[-n]$；\n   - **前向差分** $\\sum_{i=0}^{n} a_i y[k+i] = \\sum_{l=0}^{m} b_l e[k+l]$：用**左移性质**，零输入代入初始条件 $y[0],\\dots,y[n-1]$；注意右端激励左移项 $e[k+l]$ 若 $l\\ge 1$ 也会带出 $e[0],\\dots,e[l-1]$，须与零输入项分开整理后再分别求 $Y_{zi}(z)$ 与 $Y_{zs}(z)=H(z)E(z)$。",
               "derivation_md": "",
               "key_formulas": [
                 {
@@ -2277,14 +2173,14 @@
             {
               "id": "ss_ch06_kp07",
               "title": "离散系统联接与模拟框图（直接Ⅰ/Ⅱ型、级联、并联）",
-              "tier": "A",
+              "tier": "B",
               "tags": [
                 "方法",
                 "作图",
                 "计算"
               ],
               "source_ref": "Class41 p25-p59; Class43 p10",
-              "priority_reason": "Class41 后半段重点讲解系统互联与三种模拟框图，常与系统函数 $H(z)$ 互推考察（如 Class41 p50–53 与 Class43 p55–56）。",
+              "priority_reason": "非去年期末 7 题主干，温和降为 B 级折叠；掌握直接Ⅱ型「左反馈 $-a_i$、右前馈 $+b_j$」及串联/并联公式即可。",
               "summary": "熟练掌握级联 $H_1 H_2$、并联 $H_1+H_2$、反馈环路 $\\frac{K}{1+\\beta K}$ 三种互联公式，以及给定 $H(z)$ 画**直接型**（最简延时单元）、**级联型**（一/二阶实因子乘积）、**并联型**（一/二阶部分分式和）模拟框图。",
               "details_md": "1. **基本互联公式（Class41 p26–p38）**：\n   - 级联：$H(z) = H_1(z)H_2(z)$\n   - 并联：$H(z) = H_1(z)+H_2(z)$\n   - 负反馈（前向 $K(z)$，反馈 $\\beta(z)$）：$H(z) = \\dfrac{K(z)}{1+\\beta(z)K(z)}$（若为正反馈则分母为 $1-\\beta(z)K(z)$）。\n2. **由框图反求 $H(z)$ 的万能套路**：引入延时链入口或加法器出口的中间变量 $G(z)$（或 $W(z)$），列写每个加法器方程，消元即得 $H(z)=Y(z)/X(z)$。\n3. **三种模拟框图结构（以 $H(z)=\\frac{\\sum_{j=0}^m b_j z^{-j}}{1+\\sum_{i=1}^n a_i z^{-i}}$ 为例）**：\n   - **直接型（典型/直接Ⅱ型，课件主讲）**：将系统看作 $H_1(z)=\\frac{1}{1+\\sum a_i z^{-i}}$ 与 $H_2(z)=\\sum b_j z^{-j}$ 级联，共用一条 $z^{-1}$ 延时链（只需 $\\max(m,n)$ 个延时单元）；**左反馈系数取 $-a_i$**，**右前馈系数取 $+b_j$**。\n     - *直接Ⅰ型*：先做前馈 $\\sum b_j z^{-j}$ 再做反馈 $\\frac{1}{1+\\sum a_i z^{-i}}$，需 $m+n$ 个延时器（理解即可，直接Ⅱ型更省单元）。\n   - **级联型**：分子分母分解为实系数一阶或二阶因子之积 $H(z)=H_1(z)H_2(z)\\cdots H_r(z)$，各子系统用直接Ⅱ型实现后再串联。\n   - **并联型**：展开为实系数一阶或二阶部分分式之和 $H(z)=c_0+H_1(z)+H_2(z)+\\cdots+H_r(z)$，各子系统用直接Ⅱ型实现后再并联相加。\n   - **优缺点速记**：直接型结构简单但调试困难、对系数误差敏感；级联/并联可直接看出极点（或零极点），调试方便、延时更短。\n\n![离散 LTI 系统级联/并联/反馈互联框图（Class41 p38）](assets/ch06/kp07_z_interconnect.png)",
               "derivation_md": "引入中间变量 $W(z) = \\frac{1}{1+\\sum_{i=1}^n a_i z^{-i}}X(z)$，则：\n$$W(z) = X(z) - \\sum_{i=1}^n a_i z^{-i}W(z),\\qquad Y(z) = \\sum_{j=0}^m b_j z^{-j}W(z)$$\n这就是直接Ⅱ型模拟框图中「左侧反馈取 $-a_i$、右侧前馈取 $+b_j$、共用同一条 $z^{-1}$ 延时链」的来源。",
@@ -2339,7 +2235,7 @@
               "id": "ss_ch06_ex02",
               "source_type": "slide_example",
               "source_label": "Class42 p14-p19 综合大题：由零状态响应反求系统函数与差分方程",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch06_kp01",
                 "ss_ch06_kp03",
@@ -2350,23 +2246,10 @@
               "solution_md": "1. **求系统函数 $H(z)$ 与零极点**：\n   $$X(z) = \\frac{1}{1-z^{-1}},\\qquad |z|>1$$\n   $$Y_{zs}(z) = \\frac{3}{1-z^{-1}} - \\frac{3}{1-\\frac{1}{2}z^{-1}} + \\frac{1}{1-\\frac{1}{3}z^{-1}},\\qquad |z|>1$$\n   通分整理分子：\n   $$3\\left(1-\\frac{1}{2}z^{-1}\\right)\\left(1-\\frac{1}{3}z^{-1}\\right) - 3(1-z^{-1})\\left(1-\\frac{1}{3}z^{-1}\\right) + (1-z^{-1})\\left(1-\\frac{1}{2}z^{-1}\\right) = 1 - z^{-1}$$\n   因此约去 $(1-z^{-1})$ 后得：\n   $$H(z) = \\frac{Y_{zs}(z)}{X(z)} = \\frac{1}{\\left(1-\\frac{1}{2}z^{-1}\\right)\\left(1-\\frac{1}{3}z^{-1}\\right)} = \\frac{z^2}{\\left(z-\\frac{1}{2}\\right)\\left(z-\\frac{1}{3}\\right)},\\qquad |z|>\\frac{1}{2}$$\n   - **极点**：$p_1=\\frac{1}{2},\\ p_2=\\frac{1}{3}$；\n   - **零点**：二阶原点零点 $z=0$（二重）。\n\n2. **差分方程**：\n   展开分母得 $\\left(1 - \\frac{5}{6}z^{-1} + \\frac{1}{6}z^{-2}\\right)Y_{zs}(z) = X(z)$，两边取逆变换：\n   $$y[k] - \\frac{5}{6}y[k-1] + \\frac{1}{6}y[k-2] = x[k]$$\n\n3. **单位脉冲响应 $h[k]$ 与稳定性**：\n   部分分式展开：\n   $$H(z) = \\frac{3}{1-\\frac{1}{2}z^{-1}} - \\frac{2}{1-\\frac{1}{3}z^{-1}},\\qquad |z|>\\frac{1}{2}$$\n   反变换得：\n   $$h[k] = \\left[3\\left(\\frac{1}{2}\\right)^k - 2\\left(\\frac{1}{3}\\right)^k\\right]u[k]$$\n   因为该因果系统极点 $p_1=\\frac{1}{2},\\ p_2=\\frac{1}{3}$ 均严格位于单位圆内（ROC $|z|>\\frac{1}{2}$ 包含单位圆），所以系统**稳定**。"
             },
             {
-              "id": "ss_ch06_ex03",
-              "source_type": "slide_example",
-              "source_label": "Class42 p22, p28-p29 应用大题：回声消除的 z 域分析与逆系统设计",
-              "relevance": "core_match",
-              "linked_kp_ids": [
-                "ss_ch06_kp05",
-                "ss_ch06_kp08"
-              ],
-              "question_md": "某离散语音回声信号 $r[k]$ 由原始信号 $x[k]$ 与延迟 $N$ 个采样点、衰减系数为 $\\alpha\\,(0<\\alpha<1)$ 的回波叠加形成：\n$$r[k] = x[k] + \\alpha x[k-N]$$\n1. 求回声产生系统的系统函数 $H(z)$；\n2. 设计一个因果逆系统（回声消除系统）$H_i(z)$ 使总输出恢复为 $x[k]$，写出 $H_i(z)$ 及其收敛域，并说明它是否因果稳定；\n3. 写出回声消除系统的差分方程及递归计算式 $y[k]$；若 $N=3,\\ \\alpha=0.5$，当输入脉冲为 $x[k]=\\{1,2,3,4,5,6\\}\\,(k=0\\sim 5)$ 时，验证 $r[k]$ 经过递归消除后确实恢复 $x[k]$（计算 $k=0\\sim 5$）。",
-              "hint_md": "回声消除满足 $H(z)H_i(z)=1$；求极点模长时用到 $z^N=-\\alpha \\Rightarrow |z|=|\\alpha|^{1/N}$。",
-              "solution_md": "1. **回声产生系统**：\n   两边取 z 变换得 $R(z)=(1+\\alpha z^{-N})X(z)$，故\n   $$H(z) = \\frac{R(z)}{X(z)} = 1 + \\alpha z^{-N}$$\n\n2. **回声消除逆系统及因果稳定性**：\n   由 $H(z)H_i(z)=1$ 得：\n   $$H_i(z) = \\frac{1}{H(z)} = \\frac{1}{1+\\alpha z^{-N}},\\qquad |z| > |\\alpha|^{1/N}$$\n   极点满足 $1+\\alpha z^{-N}=0 \\Rightarrow |z|=|\\alpha|^{1/N}$。因 $0<\\alpha<1$ 且 $N\\ge 1$，故 $|\\alpha|^{1/N}<1$，所有极点均严格位于单位圆内（ROC 包含单位圆），所以该因果逆系统**既因果又稳定**。\n\n3. **差分方程与递归验证**：\n   由 $(1+\\alpha z^{-N})Y_{zs}(z)=R(z)$ 得差分方程 $y[k]+\\alpha y[k-N]=r[k]$，即递归式：\n   $$y[k] = r[k] - \\alpha y[k-N]$$\n   当 $N=3,\\ \\alpha=0.5$ 且因果零状态初始（$x[k]=y[k]=0,\\ k<0$）时：\n   - $r[0..5] = \\{1,\\ 2,\\ 3,\\ 4+0.5(1),\\ 5+0.5(2),\\ 6+0.5(3)\\} = \\{1,\\ 2,\\ 3,\\ 4.5,\\ 6,\\ 7.5\\}$；\n   - $y[0]=1,\\ y[1]=2,\\ y[2]=3$；\n   - $y[3]=4.5-0.5(1)=4$；$y[4]=6-0.5(2)=5$；$y[5]=7.5-0.5(3)=6$。\n   完美恢复 $x[k]=\\{1,2,3,4,5,6\\}$！"
-            },
-            {
               "id": "ss_ch06_ex04",
               "source_type": "slide_example",
               "source_label": "Class41 p12-p22 典型大题：二阶差分方程全响应的 z 域求解",
-              "relevance": "suspected_exam",
+              "relevance": "core_match",
               "linked_kp_ids": [
                 "ss_ch06_kp02",
                 "ss_ch06_kp03",
@@ -2377,23 +2260,10 @@
               "solution_md": "1. **单边 z 变换整理**：\n   $$Y(z) + 3\\big(z^{-1}Y(z)+y[-1]\\big) + 2\\big(z^{-2}Y(z)+z^{-1}y[-1]+y[-2]\\big) = X(z)$$\n   $$Y(z) = \\underbrace{\\frac{-3y[-1]-2z^{-1}y[-1]-2y[-2]}{1+3z^{-1}+2z^{-2}}}_{Y_{zi}(z)} + \\underbrace{\\frac{X(z)}{1+3z^{-1}+2z^{-2}}}_{Y_{zs}(z)}$$\n\n2. **求零输入响应 $y_{zi}[k]$**：\n   代入 $y[-1]=1,\\ y[-2]=3$：\n   $$Y_{zi}(z) = \\frac{-9-2z^{-1}}{1+3z^{-1}+2z^{-2}} = z\\cdot\\frac{-9z-2}{(z+1)(z+2)} = \\frac{7z}{z+1} - \\frac{16z}{z+2}$$\n   $$\\implies y_{zi}[k] = \\big[7(-1)^k - 16(-2)^k\\big]u[k]$$\n\n3. **求零状态响应 $y_{zs}[k]$**：\n   代入 $X(z)=\\frac{z}{z-4}$：\n   $$Y_{zs}(z) = \\frac{z^3}{(z+1)(z+2)(z-4)} = \\frac{-\\frac{1}{5}z}{z+1} + \\frac{\\frac{2}{3}z}{z+2} + \\frac{\\frac{8}{15}z}{z-4}$$\n   $$\\implies y_{zs}[k] = \\left[-\\frac{1}{5}(-1)^k + \\frac{2}{3}(-2)^k + \\frac{8}{15}(4)^k\\right]u[k]$$\n\n4. **合并得完全响应 $y[k]$**：\n   $$y[k] = y_{zi}[k] + y_{zs}[k] = \\left[-\\frac{46}{3}(-2)^k + \\frac{8}{15}(4)^k + \\frac{34}{5}(-1)^k\\right]u[k]$$\n   *注（勘误提醒）*：原课件 `Class41 p22` 打印时漏写了 $-\\frac{46}{3}$ 的负号；用 $k=0$ 验算：$-\\frac{46}{3}+\\frac{8}{15}+\\frac{34}{5}=\\frac{-230+8+102}{15}=-8$，与原方程 $y[0]=-3(1)-2(3)+1=-8$ 精确一致！"
             },
             {
-              "id": "ss_ch06_ex05",
-              "source_type": "slide_example",
-              "source_label": "Class41 p50-p53 大题：离散系统模拟框图（直接型、级联型、并联型）",
-              "relevance": "core_match",
-              "linked_kp_ids": [
-                "ss_ch06_kp03",
-                "ss_ch06_kp07"
-              ],
-              "question_md": "已知某离散时间 LTI 系统的系统函数为：\n$$H(z) = \\frac{1 - z^{-1} - 2z^{-2}}{1 - 0.5z^{-1} + 0.25z^{-2} - 0.125z^{-3}}$$\n试用文字精准写出以下三种模拟框图的分解式及全部延时单元/支路系数连接关系：\n1. 直接Ⅱ型（规范型）结构；\n2. 级联型结构（一阶 + 二阶实系数因子）；\n3. 并联型结构（一阶 + 二阶实系数部分分式）。",
-              "hint_md": "分母可按前两项和后两项分组因式分解：$(1-0.5z^{-1})+0.25z^{-2}(1-0.5z^{-1})=(1-0.5z^{-1})(1+0.25z^{-2})$。",
-              "solution_md": "1. **直接Ⅱ型结构（共用 3 个 $z^{-1}$ 延时单元）**：\n   设中间状态为 $W(z)$，则 $W(z)=X(z)+\\frac{1}{2}z^{-1}W(z)-\\frac{1}{4}z^{-2}W(z)+\\frac{1}{8}z^{-3}W(z)$，$Y(z)=W(z)-z^{-1}W(z)-2z^{-2}W(z)$。\n   - 反馈支路（接输入加法器，取反号）：$z^{-1}$ 抽头系数 $+\\frac{1}{2}$，$z^{-2}$ 抽头系数 $-\\frac{1}{4}$，$z^{-3}$ 抽头系数 $+\\frac{1}{8}$；\n   - 前馈支路（接输出加法器）：主节点 $1$，$z^{-1}$ 抽头 $-1$，$z^{-2}$ 抽头 $-2$。\n\n2. **级联型结构**：\n   分母因式分解得：\n   $$H(z) = \\underbrace{\\frac{1}{1-0.5z^{-1}}}_{H_1(z)} \\cdot \\underbrace{\\frac{1-z^{-1}-2z^{-2}}{1+0.25z^{-2}}}_{H_2(z)}$$\n   - 第 1 级 $H_1(z)$（1 个 $z^{-1}$）：反馈系数 $+\\frac{1}{2}$，前馈直通系数 $1$；\n   - 第 2 级 $H_2(z)$（2 个 $z^{-1}$）：反馈系数仅在 $z^{-2}$ 处为 $-\\frac{1}{4}$（$z^{-1}$ 处为 $0$），前馈系数依次为 $1,\\ -1,\\ -2$。\n   两级首尾串联即可。\n\n3. **并联型结构**：\n   设 $H(z) = \\frac{A}{1-0.5z^{-1}} + \\frac{Bz^{-1}+C}{1+0.25z^{-2}}$，通分比较系数：\n   - 令 $z^{-1}=2$ 得 $A = \\frac{1-2-8}{1+1} = -\\frac{9}{2} = -4.5$；\n   - 比较常数项：$A+C=1 \\Rightarrow C = 1+4.5 = 5.5 = \\frac{11}{2}$；\n   - 比较 $z^{-1}$ 项：$B - 0.5C = -1 \\Rightarrow B = -1+2.75 = 1.75 = \\frac{7}{4}$。\n   故分解式为：\n   $$H(z) = \\frac{-4.5}{1-0.5z^{-1}} + \\frac{5.5 + 1.75z^{-1}}{1+0.25z^{-2}}$$\n   - 支路 1（1 个 $z^{-1}$）：反馈 $+\\frac{1}{2}$，前馈 $-\\frac{9}{2}$；\n   - 支路 2（2 个 $z^{-1}$）：$z^{-2}$ 处反馈 $-\\frac{1}{4}$，前馈系数为主节点 $\\frac{11}{2}$、$z^{-1}$ 抽头 $\\frac{7}{4}$；\n   两条支路共用输入 $X(z)$，输出经加法器相加得 $Y(z)$。\n\n![直接Ⅱ型离散模拟框图参考解（Class41 p51）](assets/ch06/ex05_c41_dir.png)\n![级联型离散模拟框图参考解（Class41 p52）](assets/ch06/ex05_c41_cas.png)\n![并联型离散模拟框图参考解（Class41 p53）](assets/ch06/ex05_c41_par.png)"
-            },
-            {
               "id": "ss_ch06_ex06",
               "source_type": "slide_example",
               "source_label": "Class43 非 MATLAB 精选计算题（p44, p51, p55, p56 改写为计算题）",
-              "relevance": "suspected_exam",
+              "relevance": "extended",
               "linked_kp_ids": [
                 "ss_ch06_kp04",
                 "ss_ch06_kp05",
@@ -2429,6 +2299,20 @@
               "question_md": "对下面给出的各差分方程、输入 $x[n]$ 和初始条件，利用单边 $z$ 变换求零输入响应 $y_{zi}[n]$ 和零状态响应 $y_{zs}[n]$（$n\\ge 0$）：\n- **(a)** $y[n] + 3y[n-1] = x[n]$， $x[n] = \\left(\\dfrac{1}{2}\\right)^n u[n]$， $y[-1]=1$\n- **(b)** $y[n] - \\dfrac{1}{2}y[n-1] = x[n] - \\dfrac{1}{2}x[n-1]$， $x[n] = u[n]$， $y[-1]=0$\n- **(c)** $y[n] - \\dfrac{1}{2}y[n-1] = x[n] - \\dfrac{1}{2}x[n-1]$， $x[n] = u[n]$， $y[-1]=1$",
               "hint_md": "注意 (b)(c) 的系统函数 $H(z)$ 发生零极点对消 $H(z)=1$，但 (c) 的非零初值 $y[-1]=1$ 依然会产生零输入响应！",
               "solution_md": "**(a)** 两边取单边 $z$ 变换：\n$$Y(z) + 3\\big(z^{-1}Y(z)+y[-1]\\big) = X(z) \\implies Y(z) = \\underbrace{\\frac{-3}{1+3z^{-1}}}_{Y_{zi}(z)} + \\underbrace{\\frac{X(z)}{1+3z^{-1}}}_{Y_{zs}(z)}$$\n- 零输入响应：$y_{zi}[n] = -3(-3)^n u[n] = (-3)^{n+1}u[n]$；\n- 零状态响应：$X(z)=\\frac{1}{1-\\frac{1}{2}z^{-1}}$，展开得\n  $$Y_{zs}(z) = \\frac{1}{(1+3z^{-1})\\left(1-\\frac{1}{2}z^{-1}\\right)} = \\frac{6/7}{1+3z^{-1}} + \\frac{1/7}{1-\\frac{1}{2}z^{-1}}$$\n  $$\\implies y_{zs}[n] = \\left[\\frac{6}{7}(-3)^n + \\frac{1}{7}\\left(\\frac{1}{2}\\right)^n\\right]u[n]$$\n\n**(b)** 因 $x[n]=u[n]$ 故 $x[-1]=0$，两边取单边 $z$ 变换：\n$$Y(z) - \\frac{1}{2}\\big(z^{-1}Y(z)+y[-1]\\big) = \\left(1-\\frac{1}{2}z^{-1}\\right)X(z)$$\n$$Y(z) = \\underbrace{\\frac{\\frac{1}{2}y[-1]}{1-\\frac{1}{2}z^{-1}}}_{Y_{zi}(z)} + \\underbrace{\\frac{1-\\frac{1}{2}z^{-1}}{1-\\frac{1}{2}z^{-1}}X(z)}_{Y_{zs}(z)}$$\n代入 $y[-1]=0$ 得：\n- 零输入响应：$y_{zi}[n] = 0$；\n- 零状态响应：$H(z)=1 \\implies Y_{zs}(z)=X(z) \\implies y_{zs}[n] = u[n]$。\n\n**(c)** 同 (b) 式，但代入非零初值 $y[-1]=1$：\n- 零输入响应：$Y_{zi}(z) = \\dfrac{1/2}{1-\\frac{1}{2}z^{-1}} \\implies y_{zi}[n] = \\left(\\dfrac{1}{2}\\right)^{n+1}u[n]$；\n- 零状态响应：$Y_{zs}(z) = X(z) \\implies y_{zs}[n] = u[n]$。\n*提醒*：即便 $H(z)$ 发生零极点对消简化为 $1$，求解零输入响应时仍然依赖原差分方程的特征极点 $z=\\frac{1}{2}$！"
+            },
+            {
+              "id": "ss_ch06_ex09",
+              "source_type": "textbook",
+              "source_label": "奥本海姆2e 习题10.21 & 10.23（PDF p536，去年第3题原题型）：Z 正变换（含 ROC）与部分分式/长除法 Z 逆变换",
+              "relevance": "suspected_exam",
+              "linked_kp_ids": [
+                "ss_ch06_kp01",
+                "ss_ch06_kp03",
+                "ss_ch06_kp04"
+              ],
+              "question_md": "**习题 10.21（精选，求下列序列的 $z$ 变换、ROC 并判断其傅里叶变换 DTFT 是否存在）**：\n- (c) $(-1)^n u[n]$\n- (d) $\\left(\\dfrac{1}{2}\\right)^{n+1}u[n+3]$\n- (e) $\\left(-\\dfrac{1}{3}\\right)^n u[-n-2]$\n- (g) $2^n u[-n] + \\left(\\dfrac{1}{4}\\right)^n u[n-1]$\n- (h) $\\left(\\dfrac{1}{3}\\right)^{n-2}u[n-2]$\n\n**习题 10.23（精选，分别用部分分式展开法和长除法求逆变换）**：\n1. $X(z) = \\dfrac{1-z^{-1}}{1-\\frac{1}{4}z^{-2}}$，分别求 ROC 为 $|z|>\\frac{1}{2}$ 与 $|z|<\\frac{1}{2}$ 的 $x[n]$；\n2. $X(z) = \\dfrac{z^{-1}-\\frac{1}{2}}{1-\\frac{1}{2}z^{-1}}$，分别求 ROC 为 $|z|>\\frac{1}{2}$ 与 $|z|<\\frac{1}{2}$ 的 $x[n]$；\n3. $X(z) = \\dfrac{z^{-1}-\\frac{1}{2}}{\\left(1-\\frac{1}{2}z^{-1}\\right)^2}$，分别求 ROC 为 $|z|>\\frac{1}{2}$ 与 $|z|<\\frac{1}{2}$ 的 $x[n]$。",
+              "hint_md": "10.21 先判断 DTFT 是否存在只需看 ROC 是否包含单位圆 $|z|=1$！10.23 右边序列（$|z|>1/2$）按 $z^{-1}$ 升幂做长除；左边序列（$|z|<1/2$）按 $z$ 升幂做长除，并熟记重极点左边对 $\\frac{1}{(1-az^{-1})^2}\\leftrightarrow -(n+1)a^n u[-n-1]$。",
+              "solution_md": "**习题 10.21（Z 正变换与 ROC）**：\n- **(c)** $X(z) = \\dfrac{1}{1+z^{-1}} = \\dfrac{z}{z+1}$，ROC：$|z|>1$；单位圆不在 ROC 内（极点在 $z=-1$），DTFT 常规绝对可和不存在。\n- **(d)** 改写为 $4\\left(\\frac{1}{2}\\right)^{n+3}u[n+3]$，由双边移位：\n  $$X(z) = \\frac{4z^3}{1-\\frac{1}{2}z^{-1}},\\qquad \\frac{1}{2}<|z|<\\infty$$\n  （因 $n=-3,-2,-1$ 有值，ROC 不含 $\\infty$；含单位圆 $|z|=1$，**DTFT 存在**。）\n- **(e)** 令 $m=-n-2\\ge 0$（即 $n=-m-2$）：\n  $$X(z) = \\sum_{m=0}^{\\infty}\\left(-\\frac{1}{3}\\right)^{-m-2}z^{m+2} = 9z^2\\sum_{m=0}^{\\infty}(-3z)^m = \\frac{9z^2}{1+3z} = \\frac{3z}{1+\\frac{1}{3}z^{-1}},\\qquad |z|<\\frac{1}{3}$$\n  （不含单位圆，DTFT 不存在。）\n- **(g)** 分两项求和：\n  - $\\sum_{n=-\\infty}^{0}2^n z^{-n} = \\sum_{m=0}^{\\infty}(z/2)^m = \\dfrac{1}{1-\\frac{1}{2}z},\\ |z|<2$；\n  - $\\sum_{n=1}^{\\infty}\\left(\\frac{1}{4}\\right)^n z^{-n} = \\dfrac{\\frac{1}{4}z^{-1}}{1-\\frac{1}{4}z^{-1}},\\ |z|>\\frac{1}{4}$。\n  公共 ROC 为圆环 **$\\frac{1}{4}<|z|<2$**（含单位圆，**DTFT 存在**），合并得：\n  $$X(z) = \\frac{1}{1-\\frac{1}{2}z} + \\frac{\\frac{1}{4}z^{-1}}{1-\\frac{1}{4}z^{-1}} = \\frac{-\\frac{7}{4}z}{(z-2)\\left(z-\\frac{1}{4}\\right)},\\qquad \\frac{1}{4}<|z|<2$$\n- **(h)** 由双边移位：\n  $$X(z) = \\frac{z^{-2}}{1-\\frac{1}{3}z^{-1}},\\qquad |z|>\\frac{1}{3}$$\n  （含单位圆，**DTFT 存在**。）\n\n**习题 10.23（部分分式 + 长除法验证）**：\n1. $X(z) = \\dfrac{1-z^{-1}}{1-\\frac{1}{4}z^{-2}} = \\dfrac{3/2}{1+\\frac{1}{2}z^{-1}} - \\dfrac{1/2}{1-\\frac{1}{2}z^{-1}}$：\n   - **ROC $|z|>\\frac{1}{2}$**：$x[n] = \\left[\\frac{3}{2}\\left(-\\frac{1}{2}\\right)^n - \\frac{1}{2}\\left(\\frac{1}{2}\\right)^n\\right]u[n]$。长除法验证：$X(z)=1-z^{-1}+\\frac{1}{4}z^{-2}-\\frac{1}{4}z^{-3}+\\frac{1}{16}z^{-4}-\\cdots$（对应 $n=0..4$: $1, -1, 0.25, -0.25, 0.0625$）。\n   - **ROC $|z|<\\frac{1}{2}$**：$x[n] = \\left[-\\frac{3}{2}\\left(-\\frac{1}{2}\\right)^n + \\frac{1}{2}\\left(\\frac{1}{2}\\right)^n\\right]u[-n-1]$。按 $z$ 升幂长除：$X(z)=\\frac{-4z+4z^2}{1-4z^2}=-4z+4z^2-16z^3+16z^4-\\cdots$（对应 $n=-1..-4$: $-4, 4, -16, 16$）。\n2. $X(z) = \\dfrac{z^{-1}-\\frac{1}{2}}{1-\\frac{1}{2}z^{-1}} = -2 + \\dfrac{3/2}{1-\\frac{1}{2}z^{-1}}$（假分式先长除！）：\n   - **ROC $|z|>\\frac{1}{2}$**：$x[n] = -2\\delta[n] + \\frac{3}{2}\\left(\\frac{1}{2}\\right)^n u[n]$。长除法验证：$-0.5 + 0.75z^{-1} + 0.375z^{-2} + 0.1875z^{-3} + \\cdots$。\n   - **ROC $|z|<\\frac{1}{2}$**：$x[n] = -2\\delta[n] - \\frac{3}{2}\\left(\\frac{1}{2}\\right)^n u[-n-1]$。按 $z$ 升幂长除：$\\frac{-(2-z)}{1-2z}=-2-3z-6z^2-12z^3-\\cdots$（对应 $n=0,-1,-2,-3$: $-2, -3, -6, -12$）。\n3. $X(z) = \\dfrac{z^{-1}-\\frac{1}{2}}{\\left(1-\\frac{1}{2}z^{-1}\\right)^2} = \\dfrac{3/2}{\\left(1-\\frac{1}{2}z^{-1}\\right)^2} - \\dfrac{2}{1-\\frac{1}{2}z^{-1}}$：\n   - **ROC $|z|>\\frac{1}{2}$**（用 $(n+1)a^n u[n]$）：\n     $$x[n] = \\left[\\frac{3}{2}(n+1)-2\\right]\\left(\\frac{1}{2}\\right)^n u[n] = \\left(\\frac{3}{2}n-\\frac{1}{2}\\right)\\left(\\frac{1}{2}\\right)^n u[n]$$\n     长除法验证：$-0.5 + 0.5z^{-1} + 0.625z^{-2} + 0.5z^{-3} + 0.34375z^{-4} + \\cdots$。\n   - **ROC $|z|<\\frac{1}{2}$**（左边重极点对 $\\frac{1}{(1-az^{-1})^2}\\leftrightarrow -(n+1)a^n u[-n-1]$）：\n     $$x[n] = \\left[-\\frac{3}{2}(n+1)+2\\right]\\left(\\frac{1}{2}\\right)^n u[-n-1] = \\left(\\frac{1}{2}-\\frac{3}{2}n\\right)\\left(\\frac{1}{2}\\right)^n u[-n-1]$$\n     按 $z$ 升幂长除：$\\frac{4z-2z^2}{(1-2z)^2}=4z+14z^2+40z^3+104z^4+\\cdots$（对应 $n=-1..-4$: $4, 14, 40, 104$）。"
             }
           ],
           "excluded_audit": [
@@ -12080,8 +11964,8 @@
       }
     }
   ],
-  "published_at": "2026-12-29T06:50:38.265Z",
-  "published_full": "2026-12-29 14:50:38",
-  "published_label": "12-29 14:50",
-  "published_tag": "20261229145038"
+  "published_at": "2027-01-01T02:27:15.383Z",
+  "published_full": "2027-01-01 10:27:15",
+  "published_label": "01-01 10:27",
+  "published_tag": "20270101102715"
 }
